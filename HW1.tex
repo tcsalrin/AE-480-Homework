@@ -1,0 +1,111 @@
+\documentclass[12pt]{article}
+
+% ---------- Core layout ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+
+% ---------- Colors, sections, boxes ----------
+\usepackage[svgnames]{xcolor}
+\usepackage{sectsty}
+\sectionfont{\color{black}}
+\subsectionfont{\color{black}}
+
+\usepackage{tcolorbox}
+\usepackage{indentfirst}
+\usepackage{colortbl}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+
+% ---------- Math & tables ----------
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+% ---------- Code listings ----------
+\usepackage{listings} % load BEFORE hyperref/cleveref
+\lstdefinestyle{report}{
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny,
+  numbersep=8pt,
+  showstringspaces=false,
+  tabsize=2,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black},
+  keywordstyle=\bfseries\color{MidnightBlue},
+  commentstyle=\itshape\color{DimGray},
+  stringstyle=\color{SeaGreen},
+  captionpos=b
+}
+\lstset{style=report}
+
+% ---------- Hyperlinks then clever references ----------
+\usepackage[
+  breaklinks=true,
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+]{hyperref}
+
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{multirow}
+\crefname{listing}{Listing}{Listings}
+\Crefname{listing}{Listing}{Listings}
+
+% ---------- Title ----------
+\title{MSE 485 Homework 5 Report}
+\author{Tyler C Salrin}
+\date{\today}
+
+\begin{document}
+\maketitle
+% \tableofcontents
+% \newpage
+\section*{Task 1}
+
+\subsection*{Question 1}
+
+\subsection*{Question 2}
+
+\subsection*{Question 3}
+
+\subsection*{Question 4}
+
+\subsection*{Question 5}
+
+\subsection*{Question 6}
+
+\begin{table}
+    \centering
+    \caption{Comparison of Average Potential Energy from MD and MC Simulations}
+    \label{tab:energy_comparison}
+    \begin{tabular}{ccc}
+        \toprule
+        Temperature ($T^*$) & Energy (MD) ($U^*_{MD}$) & Energy (MC) ($U^*_{MC}$) \\
+        \midrule
+        0.25 & - & -347.5497 \\
+        0.50 & -308.6750 & - \\
+        0.75 & -267.5793 & - \\
+        1.00 & -248.9417 & -305.9078 \\
+        2.00 & -189.3242 & -191.3139 \\
+        4.00 & -60.8270 & - \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection*{Question 7}
+
+\section*{P2: "Smarter" MC, Force-bias move}
+
+\subsection*{Question 1}
+
+\subsection*{Question 2 and 3}
+
+\end{document}
