@@ -1,115 +1,173 @@
-\documentclass[12pt]{article}
+\documentclass[11pt]{article}
 
-% ---------- Core layout ----------
-\usepackage[margin=1in]{geometry}
+% ---------- Core layout & geometry ----------
+\usepackage[margin=0.75in]{geometry}
 \usepackage{graphicx}
-
-% ---------- Colors, sections, boxes ----------
-\usepackage[svgnames]{xcolor}
-\usepackage{sectsty}
-\sectionfont{\color{black}}
-\subsectionfont{\color{black}}
-
-\usepackage{tcolorbox}
-\usepackage{indentfirst}
-\usepackage{colortbl}
-
-% ---------- Lists ----------
-\usepackage{enumitem}
-\setlist{itemsep=2pt, topsep=4pt}
-
-% ---------- Math & tables ----------
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{caption}
-\usepackage{subcaption}
-\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[svgnames]{xcolor}
 
-% ---------- Code listings ----------
-\usepackage{listings} % load BEFORE hyperref/cleveref
-\lstdefinestyle{report}{
-  basicstyle=\ttfamily\small,
-  numbers=left,
-  numberstyle=\tiny,
-  numbersep=8pt,
-  showstringspaces=false,
-  tabsize=2,
-  breaklines=true,
-  frame=single,
-  rulecolor=\color{black},
-  keywordstyle=\bfseries\color{MidnightBlue},
-  commentstyle=\itshape\color{DimGray},
-  stringstyle=\color{SeaGreen},
-  captionpos=b
-}
-\lstset{style=report}
-
-% ---------- Hyperlinks then clever references ----------
+% ---------- Hyperlinks & Cleveref ----------
 \usepackage[
   breaklinks=true,
   colorlinks=true,
-  linkcolor=black,
-  citecolor=black,
-  urlcolor=black
+  linkcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue
 ]{hyperref}
-
 \usepackage[nameinlink,capitalise]{cleveref}
-\usepackage{multirow}
-\crefname{listing}{Listing}{Listings}
-\Crefname{listing}{Listing}{Listings}
 
-% ---------- Title ----------
-\title{AE 480 Homework 1 Report}
-\author{Tyler C Salrin}
-\date{\today}
+% ---------- Compact Spacing Controls ----------
+\setlist{nosep, leftmargin=1.4em, topsep=2pt, partopsep=0pt}
+\titlespacing*{\section}{0pt}{5pt plus 1pt minus 1pt}{2pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt minus 1pt}{1pt plus 1pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+
+% Allow floats to take up to 85% of the page to prevent whitespace gaps
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.80}
+
+% ---------- Title Metadata ----------
+\title{\vspace{-1.5em}\Large\textbf{AE 480 HW 1: Why Is Mach 10 Difficult?}\vspace{-0.6em}}
+\author{\textbf{Tyler C. Salrin}}
+\date{\vspace{-0.4em}\small September 11, 2026\vspace{-1.0em}}
 
 \begin{document}
 \maketitle
-% \tableofcontents
-% \newpage
 
-Sustained hypersonic atmospheric cruise is a challenging frontier in modern aerospace engineering. While ballistic and boost-glide systems operate primarily along unpowered entry trajectories, sustained atmospheric flight at extreme Mach numbers presents challenging propulsive and aerothermodynamic challenges.
+Sustained atmospheric hypersonic cruise represents a premier grand challenge in aerospace engineering. While ballistic systems follow a trans-atmospheric trajectory, continuous atmospheric flight at extreme Mach numbers imposes severe, aerothermodynamic and propulsive penalties. This investigation examines a conceptual Mach 10 vehicle cruising in the lower stratosphere ($h = 20\text{ km}$, $\text{Ma}_\infty = 10$) against a conventional subsonic airliner ($520\text{ mph}$ at $h = 6\text{ km}$), quantifying differences in maneuver kinematics, kinetic energy, aerodynamic loading, propulsive power, and surface heating. The study further assesses whether ascending across $h = 20\text{--}60\text{ km}$ resolves these challenges and identifies the breakdown of the calorically perfect gas model.
 
-This analysis focuses on contrasting the physical and operational barriers of a hypersonic vehicle cruising in the lower stratosphere ($h=20km$) at Mach 10 ($Ma_{\infty}=10$) with a conventional subsonic airliner ($520mph$ at $h=6km$). The focus is specifically evaluating the scaling penalties associated with hypersonic speeds across vehicle maneuverability, kinetic energy management, vehicle drag and power demand, and aerothermal surface heating. Throughout this comparison, the limitations of the approximations and models used will be incorporated. Finally, this investigation examines whether ascending to higher altitudes ($h = 20$ to $60 km$) alleviates these aerothermal constraint. 
+Ambient atmospheric properties ($T_\infty, p_\infty, \rho_\infty, \mu_\infty$) are calculated via the 1976 U.S. Standard Atmosphere\cite{us_standard_atmosphere_1976}. Unless investigating high-temperature real-gas effects, air is treated as a calorically perfect diatomic gas ($\gamma = 1.4$, $R = 287.0\text{ J}/(\text{kg}\cdot\text{K})$), yielding a speed of sound of $a_\infty = \sqrt{\gamma R T_\infty}$. Cruise masses and reference areas are prescribed as $m_{\text{sub}} = 60\,000\text{ kg}$, $A_{\text{sub}} = 140\text{ m}^2$, $m_{\text{hyp}} = 185\,000\text{ kg}$, and $A_{\text{hyp}} = 30\text{ m}^2$. A baseline unit drag coefficient ($C_D = 1.0$) is adopted to isolate velocity and planform scaling.
 
-Engineering-level calculations and relations are used to predict expected flight conditions. The 1976 U.S. Standard Atmosphere model provides the freestream ambient temperature, pressure, density, and dynamic viscosity at different altitudes. Except for addressing the more realistic high-temperature gas of Task 4, atmospheric air is treated as a calorically perfect, diatomic ideal gas with specific heat ratio $\gamma=1.4$ and specific gas constant $R=287.0 J/(Kg\cdot K)$. Following from the assumption of an ideal gas, the freestream speed of sound is defined as $a_{\infty}=\sqrt{\gamma R T_{\infty}}$. Additionally,
+\section*{Task 1: Maneuvering at Hypersonic Speed}
 
-\section*{Task 1}
+At $h = 6\text{ km}$ ($T_\infty = 249.15\text{ K}$), the subsonic velocity is $U_{\infty,\text{sub}} = 520\text{ mph} \times 0.44704 = 232.46\text{ m/s}$. At $h = 20\text{ km}$ ($T_\infty = 216.65\text{ K}$), the local speed of sound and Mach 10 cruise speed are:
+\begin{equation}
+a_{\infty,\text{hyp}} = \sqrt{1.4 \times 287.0 \times 216.65} = 295.04\text{ m/s}, \qquad U_{\infty,\text{hyp}} = 10\,a_{\infty,\text{hyp}} = 2950.42\text{ m/s} \quad (2.95\text{ km/s})
+\end{equation}
 
 \subsection*{a. Reaction Distance}
+Accounting for pilot perception latency ($\Delta t_{\text{pilot}} = 0.2\text{ s}$) and control actuator latency ($\Delta t_{\text{control}} = 1.0\text{ s}$), the total lag before control surface actuation is $\Delta t = 1.2\text{ s}$. The distance traversed along the uncorrected path ($\Delta x = U_\infty \Delta t$) is:
+\begin{equation}
+\Delta x_{\text{sub}} = 232.46\text{ m/s} \times 1.2\text{ s} = \mathbf{278.95\text{ m}}, \qquad \Delta x_{\text{hyp}} = 2950.42\text{ m/s} \times 1.2\text{ s} = 3540.50\text{ m} \approx \mathbf{3.54\text{ km}}
+\end{equation}
+\noindent\textbf{Significance:} Distance scales linearly with velocity ($\Delta x \propto U_\infty$). While the airliner covers roughly four fuselage lengths, the hypersonic craft travels over $3.5\text{ km}$, $12.69\times$ larger distance, before the trajectory begins changing. Human reaction times makes piloting such a craft physically unviable for collision avoidance or guidance corrections at Mach 10, requiring autonomous control systems with multi-kilometer sensors and vision.
 
 \subsection*{b. Turning Radius and Maneuver Time}
+Constraining centrifugal acceleration to $a_c = U_\infty^2 / R = g = 9.80665\text{ m/s}^2$, the turn radius and time to complete a $90^\circ$ ($\Delta\theta = \pi/2$) turn ($t_{90^\circ} = \frac{\pi R}{2 U_\infty} = \frac{\pi U_\infty}{2 g}$) are:
+\begin{align}
+R &= \frac{U_\infty^2}{g} \implies R_{\text{sub}} = \mathbf{5.51\text{ km}}, \qquad R_{\text{hyp}} = \mathbf{887.66\text{ km}} \\
+t_{90^\circ} &= \frac{\pi U_\infty}{2g} \implies t_{90^\circ,\text{sub}} = \mathbf{37.23\text{ s}}, \qquad t_{90^\circ,\text{hyp}} = 472.59\text{ s} \approx \mathbf{7.88\text{ min}}
+\end{align}
+\noindent\textbf{Discussion:} Because centripetal acceleration scales quadratically ($R \propto U_\infty^2$), the $12.69\times$ velocity ratio magnifies the hypersonic turning radius by $(12.69)^2 \approx 161.1\times$. An $887.7\text{ km}$ turn radius spans entire regional landmasses, ruling out conventional air-traffic vectoring. Moreover, completing a single $90^\circ$ turn requires nearly 8 minutes, about $18\%$ of an average 45-minute transatlantic flight.
 
-\section*{Task 2}
+\section*{Task 2: Energy, Aerodynamic Loading, Power, and Heating}
 
 \subsection*{a. Kinetic Energy}
+Translational kinetic energy ($KE = \frac{1}{2}m U_\infty^2$) and the analog of $1\text{ ton TNT} \approx 4.184\text{ GJ}$ evaluate to:
+\begin{align}
+KE_{\text{sub}} &= \tfrac{1}{2}(60\,000)(232.46)^2 = \mathbf{1.62\text{ GJ}} \quad (\mathbf{0.387\text{ tons TNT}}) \\
+KE_{\text{hyp}} &= \tfrac{1}{2}(185\,000)(2950.42)^2 = \mathbf{805.21\text{ GJ}} \quad (\mathbf{192.45\text{ tons TNT}})
+\end{align}
+\noindent\textbf{Discussion:} The hypersonic aircraft stores nearly $500\times$ more kinetic energy than the airliner. Its $805.21\text{ GJ}$ of energy is comparable to a small nuclear warhead, posing significant ground hazards upon failure and demanding enormous energy dissipation during descent or abort.
 
-\subsection*{b. Dynamic Pressure and Drag}
+\subsection*{b. Dynamic Pressure and Drag Force}
+At $\rho_{\infty,\text{sub}} = 0.6603\text{ kg/m}^3$ ($6\text{ km}$) and $\rho_{\infty,\text{hyp}} = 0.08891\text{ kg/m}^3$ ($20\text{ km}$), dynamic pressure $q_\infty = \frac{1}{2}\rho_\infty U_\infty^2$ and drag $D = q_\infty C_D A$ (with $C_D = 1.0$) are:
+\begin{equation}
+q_{\infty,\text{sub}} = \mathbf{17.84\text{ kPa}}, \quad D_{\text{sub}} = \mathbf{2.50\text{ MN}}; \qquad q_{\infty,\text{hyp}} = \mathbf{386.98\text{ kPa}}, \quad D_{\text{hyp}} = \mathbf{11.61\text{ MN}}
+\end{equation}
+\noindent\textbf{Discussion:} Although the hypersonic vehicle cruises in air that is $7.4\times$ less dense and features a reference area $4.7\times$ smaller (a combined reduction of $\sim 35\times$), its velocity squared introduces a factor of $(12.69)^2 \approx 161.1\times$. Because velocity scales quadratically, this term easily overwhelms geometry and density benefits, producing $4.64\times$ higher total drag.
 
-\subsection*{c. Propulsive Power}
+\subsection*{c. Propulsive Power Requirements}
+For steady horizontal cruise ($T = D$), the mechanical propulsive power required is $P = D U_\infty$:
+\begin{equation}
+P_{\text{sub}} = (2.50 \times 10^6)(232.46) = \mathbf{0.58\text{ GW}} \quad (580.45\text{ MW}), \qquad P_{\text{hyp}} = (1.161 \times 10^7)(2950.42) = \mathbf{34.25\text{ GW}}
+\end{equation}
+\noindent\textbf{Discussion:} Relative to a commercial nuclear plant ($P_{\text{plant}} \approx 1\text{ GW}$), hypersonic cruise demands the continuous output of $\mathbf{34.25\text{ power plants}}$. Because propulsive power scales cubically with velocity ($P \propto U_\infty^3$), sustained flight at $20\text{ km}$ is unviable without advanced methods for sustaining such a power demand.
 
-\subsection*{d. Aerodynamic heating}
+\subsection*{d. Aerodynamic Heating}
+Using the convective scaling relation $\dot{q}_w \approx C \rho_\infty U_\infty^3$ with $C = 10^{-2}$:
+\begin{equation}
+\dot{q}_{w,\text{sub}} = 10^{-2}(0.6603)(232.46)^3 = \mathbf{0.083\text{ MW/m}^2}, \qquad \dot{q}_{w,\text{hyp}} = 10^{-2}(0.08891)(2950.42)^3 = \mathbf{22.84\text{ MW/m}^2}
+\end{equation}
+\noindent\textbf{Discussion:} The cubic velocity dependence ($\dot{q}_w \propto U_\infty^3$) originates directly from the kinetic energy flux of the freestream: $\Phi_k = \dot{m}'' e_k = (\rho_\infty U_\infty)(\frac{1}{2}U_\infty^2) = \frac{1}{2}\rho_\infty U_\infty^3$. The resulting $22.84\text{ MW/m}^2$ thermal load mandates extensive temperature management requirements.
 
-\section*{Task 3}
+\section*{Task 3: Is Higher Altitude the Solution?}
+
+Cruise conditions for $\text{Ma}_\infty = 10$ are evaluated across $h \in [20, 60]\text{ km}$ using $L = 1.0\text{ m}$ via:
+\begin{equation}
+U_\infty = 10\sqrt{\gamma R T_\infty}, \quad q_\infty = \frac{1}{2}\rho_\infty U_\infty^2, \quad Re_L = \frac{\rho_\infty U_\infty L}{\mu_\infty}, \quad D = q_\infty C_D A_{\text{hyp}}, \quad P = D U_\infty, \quad \dot{q}_w \approx 10^{-2} \rho_\infty U_\infty^3 \label{eq:t3_eqs}
+\end{equation}
+Results are summarized in \cref{tab:task3_altitude} and plotted in \cref{fig:task3_altitude}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Cruise conditions and aerothermal parameters for $Ma_\infty = 10$ across altitudes ($L = 1\text{ m}$).}
+  \small
+  \caption{Cruise aerothermal parameters for $\text{Ma}_\infty = 10$ across altitudes ($L = 1.0\text{ m}$, $C_D = 1.0$, $A = 30\text{ m}^2$).}
   \label{tab:task3_altitude}
-  \input{table_task3.tex}
+  \begin{tabular}{cccccccc}
+    \toprule
+    $h\text{ (km)}$ & $U_\infty\text{ (km/s)}$ & $q_\infty\text{ (kPa)}$ & $Re_L$ & $D\text{ (MN)}$ & $P\text{ (GW)}$ & $\dot{q}_w\text{ (MW/m}^2\text{)}$ & $T_0\text{ (K)}$ \\
+    \midrule
+    20 & 2.95 & 386.98 & $1.85 \times 10^7$ & 11.61 & 34.25 & 22.84 & 4549.6 \\
+    30 & 3.02 & 83.78  & $3.76 \times 10^6$ & 2.51  & 7.58  & 5.05  & 4756.7 \\
+    40 & 3.17 & 20.10  & $7.92 \times 10^5$ & 0.60  & 1.91  & 1.27  & 5257.3 \\
+    50 & 3.30 & 5.58   & $1.99 \times 10^5$ & 0.17  & 0.55  & 0.37  & 5683.6 \\
+    60 & 3.15 & 1.54   & $6.16 \times 10^4$ & 0.05  & 0.15  & 0.10  & 5187.4 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{fig_task3.pdf}
-  \caption{Variation of aerothermal cruise parameters with altitude for $Ma_\infty = 10$: (a) dynamic pressure $q_\infty$, (b) Reynolds number $Re_L$ for $L=1\text{ m}$, (c) propulsive power required $P$, and (d) surface convective heat flux $\dot{q}_w$.}
+  \includegraphics[width=0.85
+  \linewidth]{fig_task3.pdf}
+  \caption{Variation of Mach 10 aerothermal parameters with altitude: (a) dynamic pressure $q_\infty$, (b) Reynolds number $Re_L$, (c) propulsive power $P$, and (d) surface heat flux $\dot{q}_w$.}
   \label{fig:task3_altitude}
 \end{figure}
 
-\section*{Task 4}
+\paragraph{Engineering Assessment: Does Higher Altitude Solve the Challenges?}
+While higher altitude alleviates structural and thermal loads, it creates severe new aerothermal and propulsive bottlenecks:
+\begin{itemize}
+    \item \textbf{Dramatic Improvements:} Dynamic pressure $q_\infty$, drag $D$, power $P$, and heat flux $\dot{q}_w$ scale directly with freestream density $\rho_\infty$. Because density decays exponentially, ascending from $20\text{ km}$ to $60\text{ km}$ cuts $q_\infty$ by $99.6\%$ (from $386.98\text{ kPa}$ to $1.54\text{ kPa}$). Drag and propulsive power collapse by $99.6\%$ (power drops from $34.25\text{ GW}$ to $0.15\text{ GW}$), while convective heat flux drops over two orders of magnitude (from $22.84\text{ MW/m}^2$ to $0.10\text{ MW/m}^2$), bringing thermal loads within reach of existing heat shields.
+    \item \textbf{Moderate Changes:} True airspeed $U_\infty$ varies by only $11.9\%$ ($2.95\text{ to }3.30\text{ km/s}$) because it depends solely on $\sqrt{T_\infty}$. Consequently, kinematic limitations ($\Delta x \propto U_\infty$, $R \propto U_\infty^2$) do not improve with altitude and slightly worsen near the stratopause ($50\text{ km}$). Furthermore, the perfect-gas stagnation temperature remains above $4500\text{ K}$ everywhere (peaking at $5683.6\text{ K}$ at $50\text{ km}$): stagnation enthalpy is an intrinsic velocity property that altitude cannot dampen.
+    \item \textbf{New Issues:} 
+    1) \textit{Lift Deficiency:} Sustained level flight requires $L = q_\infty C_L A = W$. At $60\text{ km}$, the $250\times$ drop in $q_\infty$ demands massive wing expansion or excessive angles of attack, which induce severe wave drag and control degradation. 
+    2)Air-breathing engines depend on mass intake ($\dot{m} = \rho_\infty U_\infty A_{\text{inlet}}$) and sufficient static pressure to achieve combustion within millisecond residence times. At $60\text{ km}$, low density inhibits ignition, extinguishing this thrust. 
+    3) \textit{Viscous Displacement:} As $Re_L$ falls from $1.85 \times 10^7$ to $6.16 \times 10^4$, laminar boundary layers grow thick ($\delta/L \propto \text{Ma}_\infty^2/\sqrt{Re_L}$), causing significant shock-boundary layer interactions.
+\end{itemize}
 
-\subsection*{a. Perfect-gas Stagnation Temperature and Model Limitations}
+\section*{Task 4: Interpretation and Engineering Assessment}
 
-\subsection*{b. Principal Engineering Challenges }
+\subsection*{a. Perfect-Gas Stagnation Temperature and Model Limitations}
+Under the calorically perfect gas model ($\gamma = 1.4$), the total stagnation temperature is:
+\begin{equation}
+T_0 = T_\infty\left(1 + \frac{\gamma - 1}{2}\text{Ma}_\infty^2\right) = 21\,T_\infty \implies T_0 \in [4549.6\text{ K},\, 5683.6\text{ K}] \quad \text{for } h \in [20,\, 60\text{ km}] \label{eq:t0}
+\end{equation}
+
+\noindent\textbf{Physical Reality of Predicted Values:} These extreme $T_0$ values in \cref{tab:task3_altitude} do not represent the actual physical temperatures achieved in the stagnation region. Instead, they are mathematical artifacts of holding specific heats ($c_p, c_v$) constant across multi-thousand-degree enthalpy rises. In reality, equilibrium stagnation temperatures at Mach 10 are closer to $2500\text{--}3500\text{ K}$.
+
+\noindent\textbf{Neglected High-Temperature Real-Gas Processes:} As freestream air decelerates across the shock layer, its enormous kinetic energy is absorbed by intramolecular modes such as vibrational excitation, oxygen dissociation, and nitrogen dissociation at extreme temperatures. These intramolecular modes act as severe energy sinks, effectively lowering $\gamma$ locking energy into chemical bonds and buffering the translational gas temperature compared to the values seen here.
+
+\noindent\textbf{Model Limitations:} Assuming $\gamma = 1.4$ severely overestimates shock temperatures while underestimating post-shock density. This thin shock layer intensifies velocity and temperature gradients, substantially increasing peak convective heat transfer over ideal predictions.
+
+\subsection*{b. Principal Engineering Challenges}
+\begin{enumerate}
+    \item \textbf{Aerothermal Heating and Thermal Protection:} While wall heat flux scales with density ($\dot{q}_w \propto \rho_\infty U_\infty^3$) and can be mitigated by altitude ($22.84\text{ MW/m}^2$ at $20\text{ km}$ vs. $0.10\text{ MW/m}^2$ at $60\text{ km}$), stagnation enthalpy ($h_0 \approx \frac{1}{2}U_\infty^2 \approx 4.35\text{ MJ/kg}$) is an inherent velocity penalty.
+    \item \textbf{Propulsion and Cruise Dynamic Pressure Corridor:} Overcoming cruise drag at $20\text{ km}$ demands $34.25\text{ GW}$ of thrust power. While power scales with density and is \textit{mitigated by altitude} ($150\text{ MW}$ at $60\text{ km}$), high altitude flight starves engines of oxygen mass flux ($\dot{m} \propto \rho_\infty$) and destroys aerodynamic lift ($L \propto q_\infty$). Vehicles are trapped in a narrow dynamic pressure corridor ($q_\infty \approx 20\text{--}80\text{ kPa}$ at $h \approx 25\text{--}35\text{ km}$), balancing combustion pressure limits against severe drag and heating.
+    \item \textbf{Trajectory Kinematics and Autonomous Guidance:} Constrained by passenger tolerances ($a_c \le 1.0g$), the massive turn radius ($R = 887.7\text{ km}$) and reaction distance ($\Delta x = 3.54\text{ km}$ in $1.2\text{ s}$) scale strictly with speed ($R \propto U_\infty^2$, $\Delta x \propto U_\infty$) and cannot be mitigated by altitude. Combined with an enormous kinetic energy of $805.2\text{ GJ}$ ($192.5\text{ t TNT}$), tactical maneuvering is impossible, mandating fully autonomous flight control with multi-kilometer predictive guidance systems.
+\end{enumerate}
+
+\bibliographystyle{aiaa} % or plain, IEEEtran, etc.
+\bibliography{references}
 
 \end{document}
