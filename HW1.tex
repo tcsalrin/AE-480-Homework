@@ -59,7 +59,7 @@
 \Crefname{listing}{Listing}{Listings}
 
 % ---------- Title ----------
-\title{MSE 485 Homework 5 Report}
+\title{AE 480 Homework 1 Report}
 \author{Tyler C Salrin}
 \date{\today}
 
@@ -67,45 +67,42 @@
 \maketitle
 % \tableofcontents
 % \newpage
+
+Sustained hypersonic atmospheric cruise is a challenging frontier in modern aerospace engineering. While ballistic and boost-glide systems operate primarily along unpowered entry trajectories, sustained atmospheric flight at extreme Mach numbers presents challenging propulsive and aerothermodynamic challenges.
+
+This analysis focuses on contrasting the physical and operational barriers of a hypersonic vehicle cruising in the lower stratosphere ($h=20km$) at Mach 10 ($Ma_{\infty}=10$) with a conventional subsonic airliner ($520mph$ at $h=6km$). The focus is specifically evaluating the scaling penalties associated with hypersonic speeds across vehicle maneuverability, kinetic energy management, vehicle drag and power demand, and aerothermal surface heating. Throughout this comparison, the limitations of the approximations and models used will be incorporated. Finally, this investigation examines whether ascending to higher altitudes ($h = 20$ to $60 km$) alleviates these aerothermal constraint. 
+
+Engineering-level calculations and relations are used to predict expected flight conditions. The 1976 U.S. Standard Atmosphere model provides the freestream ambient temperature, pressure, density, and dynamic viscosity at different altitudes. Except for addressing the more realistic high-temperature gas of Task 4, atmospheric air is treated as a calorically perfect, diatomic ideal gas with specific heat ratio $\gamma=1.4$ and specific gas constant $R=287.0 J/(Kg\cdot K)$. Following from the assumption of an ideal gas, the freestream speed of sound is defined as $a_{\infty}=\sqrt{\gamma R T_{\infty}}$. Additionally,
+
 \section*{Task 1}
 
-\subsection*{Question 1}
+\subsection*{a. Reaction Distance}
 
-\subsection*{Question 2}
+\subsection*{b. Turning Radius and Maneuver Time}
 
-\subsection*{Question 3}
+\section*{Task 2}
 
-\subsection*{Question 4}
+\subsection*{a. Kinetic Energy}
 
-\subsection*{Question 5}
+\subsection*{b. Dynamic Pressure and Drag}
 
-\subsection*{Question 6}
+\subsection*{c. Propulsive Power}
 
-\begin{table}
-    \centering
-    \caption{Comparison of Average Potential Energy from MD and MC Simulations}
-    \label{tab:energy_comparison}
-    \begin{tabular}{ccc}
-        \toprule
-        Temperature ($T^*$) & Energy (MD) ($U^*_{MD}$) & Energy (MC) ($U^*_{MC}$) \\
-        \midrule
-        0.25 & - & -347.5497 \\
-        0.50 & -308.6750 & - \\
-        0.75 & -267.5793 & - \\
-        1.00 & -248.9417 & -305.9078 \\
-        2.00 & -189.3242 & -191.3139 \\
-        4.00 & -60.8270 & - \\
-        \bottomrule
-    \end{tabular}
+\subsection*{d. Aerodynamic heating}
+
+\section*{Task 3}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cruise conditions and aerothermal parameters for $Ma_\infty = 10$ across altitudes ($L = 1\text{ m}$).}
+  \label{tab:task3_altitude}
+  \input{table_task3.tex}
 \end{table}
 
+\section*{Task 4}
 
-\subsection*{Question 7}
+\subsection*{a. Perfect-gas Stagnation Temperature and Model Limitations}
 
-\section*{P2: "Smarter" MC, Force-bias move}
-
-\subsection*{Question 1}
-
-\subsection*{Question 2 and 3}
+\subsection*{b. Principal Engineering Challenges }
 
 \end{document}
