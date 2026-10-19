@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+
+% ---------- Core layout & geometry ----------
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[svgnames]{xcolor}
+
+% ---------- Hyperlinks & Cleveref ----------
+\usepackage[
+  breaklinks=true,
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue
+]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------- Compact Spacing Controls ----------
+\setlist{nosep, leftmargin=1.4em, topsep=2pt, partopsep=0pt}
+\titlespacing*{\section}{0pt}{5pt plus 1pt minus 1pt}{2pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt minus 1pt}{1pt plus 1pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+
+% Allow floats to take up to 85% of the page to prevent whitespace gaps
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.80}
+
+% ---------- Title Metadata ----------
+\title{\vspace{-1.5em}\Large\textbf{AE 480 HW 3: Compressible Boundary Layers}\vspace{-0.6em}}
+\author{\textbf{Tyler C. Salrin}}
+\date{\vspace{-0.4em}\small October 19, 2026\vspace{-1.0em}}
+
+\begin{document}
+\maketitle
+
+This study examines the effects of compressibility, viscous dissipation, and wall thermal boundary conditions on a steady, two-dimensional, laminar boundary layer over a flat plate with zero streamwise pressure gradient. Air is modeled as a calorically perfect gas ($\gamma = 1.4$, $\text{Pr} = 0.72$, $R = 287.0\text{ J}/(\text{kg}\cdot\text{K})$) obeying a power-law viscosity relation $\mu/\mu_e = (T/T_e)^\sigma$ with $\sigma = 0.75$. Unless varied in the Mach-number sweep, the prescribed boundary-layer edge conditions are $\text{Ma}_e = 5$, $T_e = 223\text{ K}$, $p_e = 1000\text{ Pa}$, $\mu_e = 1.2 \times 10^{-5}\text{ Pa}\cdot\text{s}$, and $Re_{e,x} = 10\,000$.
+
+The self-similar nondimensional velocity $f'(\eta) = u/U_e$ and static temperature $g(\eta) = T/T_e$ satisfy the coupled momentum and energy ordinary differential equations:
+\begin{equation}
+(C f'')' + f f'' = 0, \qquad (C g')' + \text{Pr}\,f g' + \text{Pr}\,C(\gamma - 1)\text{Ma}_e^2 (f'')^2 = 0 \label{eq:gov_compact}
+\end{equation}
+where $C = \rho\mu/(\rho_e\mu_e) = g^{\sigma - 1}$ is the Chapman--Rubesin parameter and primes denote differentiation with respect to the similarity coordinate $\eta$. Expanding the derivatives yields the explicit five-state first-order system integrated numerically for $\mathbf{F} = (f, f', f'', g, g')$:
+\begin{equation}
+f''' = -\frac{f''}{g^{\sigma-1}}\left[(\sigma-1)g^{\sigma-2}g' + f\right], \qquad g'' = -\frac{1}{g^{\sigma-1}}\left[(\sigma-1)g^{\sigma-2}(g')^2 + \text{Pr}\,f g' + \text{Pr}\,g^{\sigma-1}(\gamma-1)\text{Ma}_e^2(f'')^2\right] \label{eq:gov_expanded}
+\end{equation}
+At the wall ($\eta = 0$), no-slip and impermeability require $f(0) = 0$ and $f'(0) = 0$, paired with either $g'(0) = 0$ (adiabatic wall) or $g(0) = g_w = T_w/T_e$ (isothermal wall). At the boundary-layer edge ($\eta \to \infty$), $f'(\infty) = 1$ and $g(\infty) = 1$. A Newton--Raphson shooting procedure adjusts the two unknown wall values—$[f''(0),\, g(0)]$ for an adiabatic wall or $[f''(0),\, g'(0)]$ for an isothermal wall—while integrating to $\eta_{\max} = 15$ with high-order Runge--Kutta tolerances until the outer edge conditions are satisfied.
+
+To recover physical coordinates and dimensional profiles at the station $x = Re_{e,x}\mu_e/(\rho_e U_e)$ (where $\rho_e = p_e/(R T_e)$ and $U_e = \text{Ma}_e\sqrt{\gamma R T_e}$), the inverse Illingworth--Levy transformation and energy definitions are applied:
+\begin{equation}
+y(\eta) = x\sqrt{\frac{2}{Re_{e,x}}}\int_0^\eta g(s)\,ds, \qquad u(y) = U_e f'(\eta), \qquad T(y) = T_e g(\eta), \qquad T_0(y) = T(y) + \frac{u(y)^2}{2c_p} \label{eq:dim_transform}
+\end{equation}
+where $c_p = \gamma R / (\gamma - 1) = 1004.5\text{ J}/(\text{kg}\cdot\text{K})$.
+
+\section*{Task 1: Self-Similar Boundary Layer Solution}
+
+Self-similar boundary-layer profiles at $\text{Ma}_e = 5$ are computed for an adiabatic wall ($g'(0) = 0$) and a hot isothermal wall ($g_w = T_w/T_e = 6$). The converged shooting parameters and resulting dimensional wall temperatures are reported in \cref{tab:task1_wall}, and the nondimensional profiles $f'(\eta)$ and $g(\eta)$ are plotted in \cref{fig:task1}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Converged shooting parameters and wall temperatures for Task 1 at $\text{Ma}_e = 5$ ($T_e = 223\text{ K}$).}
+  \label{tab:task1_wall}
+  \begin{tabular}{lcccc}
+    \toprule
+    Wall Condition & $f''(0)$ & $g(0) = T_w/T_e$ & $g'(0)$ & $T_w\text{ (K)}$ \\
+    \midrule
+    Adiabatic ($g'(0) = 0$) & $\mathbf{0.60035}$ & $\mathbf{5.20624}$ & $0.00000$ & $\mathbf{1161.0}$ \\
+    Isothermal ($T_w/T_e = 6$) & $\mathbf{0.61490}$ & $6.00000$ & $\mathbf{-0.43854}$ & $\mathbf{1338.0}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{fig_task1.pdf}
+  \caption{Self-similar boundary-layer profiles at $\text{Ma}_e = 5$ for adiabatic and isothermal ($T_w/T_e = 6$) walls: (left) nondimensional velocity $u/U_e = f'(\eta)$ and (right) nondimensional temperature $T/T_e = g(\eta)$.}
+  \label{fig:task1}
+\end{figure}
+
+\noindent\textbf{Physical Interpretation:} Both solutions smoothly approach unity ($f'(\eta) \to 1$, $g(\eta) \to 1$) well before $\eta = 15$, confirming that the computational domain captures the asymptotic freestream edge. For the adiabatic wall, the converged wall temperature ratio is $g_{aw} = T_{aw}/T_e = 5.20624$, corresponding to an adiabatic recovery temperature of $T_{aw} = \mathbf{1161.0\text{ K}}$ (recovery factor $r = (g_{aw}-1)/[\frac{\gamma-1}{2}\text{Ma}_e^2] \approx 0.841 \approx \sqrt{\text{Pr}}$). The adiabatic wall temperature substantially exceeds the freestream static temperature ($T_e = 223\text{ K}$) because strong velocity gradients near the wall irreducibly convert high freestream kinetic energy into internal thermal energy via viscous dissipation, while the insulated boundary condition ($g'(0) = 0$) prevents heat conduction into the solid surface. For the isothermal case ($T_w = 1338.0\text{ K} > T_{aw}$), the wall is hotter than the natural adiabatic recovery temperature, resulting in a negative wall temperature gradient ($g'(0) = -0.43854 < 0$) and net heat transfer from the wall into the gas.
+
+\section*{Task 2: Dimensional Velocity and Temperature Profiles}
+
+At the specified edge state ($\rho_e = 0.01562\text{ kg/m}^3$, $a_e = 299.33\text{ m/s}$, $U_e = 1496.66\text{ m/s}$, $T_{0,e} = 1343.0\text{ K}$, and $x = 5.134\text{ mm}$), self-similar solutions are mapped to physical wall-normal coordinates $y$ via \cref{eq:dim_transform} for three wall conditions: adiabatic, cooled isothermal ($T_w/T_e = 4$, $T_w = 892\text{ K}$), and super-adiabatic isothermal ($T_w/T_e = 8$, $T_w = 1784\text{ K}$). Converged wall parameters and physical boundary-layer thicknesses are listed in \cref{tab:task2_dim}, with dimensional temperature and velocity profiles shown in \cref{fig:task2_temp,fig:task2_vel}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Converged wall parameters and dimensional boundary-layer thicknesses ($f'(\eta) = 0.99$) at $\text{Ma}_e = 5$, $Re_{e,x} = 10\,000$.}
+  \label{tab:task2_dim}
+  \begin{tabular}{lccccc}
+    \toprule
+    Wall Condition & $f''(0)$ & $g(0) = T_w/T_e$ & $g'(0)$ & $T_w\text{ (K)}$ & $\delta_{99}\text{ (mm)}$ \\
+    \midrule
+    Isothermal ($T_w/T_e = 4$) & $0.58087$ & $4.00000$ & $+0.74600$ & $892.0$  & $\mathbf{0.892}$ \\
+    Adiabatic ($g'(0) = 0$)    & $0.60035$ & $5.20624$ & $0.00000$  & $1161.0$ & $\mathbf{1.015}$ \\
+    Isothermal ($T_w/T_e = 8$) & $0.64095$ & $8.00000$ & $-1.48204$ & $1784.0$ & $\mathbf{1.284}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{fig_task2_temp.pdf}
+  \caption{Dimensional static temperature $T(y)$ (solid) and stagnation temperature $T_0(y)$ (dashed) across the boundary layer at $\text{Ma}_e = 5$ for adiabatic, $T_w/T_e = 4$, and $T_w/T_e = 8$ wall conditions.}
+  \label{fig:task2_temp}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{fig_task2_vel.pdf}
+  \caption{Dimensional streamwise velocity profiles $u(y)$ at $\text{Ma}_e = 5$ for adiabatic, $T_w/T_e = 4$, and $T_w/T_e = 8$ wall conditions.}
+  \label{fig:task2_vel}
+\end{figure}
+
+\noindent\textbf{Discussion of Compressibility and Viscous Heating:}
+\begin{itemize}
+    \item \textbf{Boundary-Layer Thickening with Wall Heating:} Because static pressure is constant across the boundary layer ($p = p_e$), the ideal-gas law dictates $\rho_e/\rho = T/T_e = g(\eta)$. Increasing the wall temperature from $T_w/T_e = 4$ to $8$ reduces near-wall gas density and expands the vertical coordinate mapping $dy \propto g(\eta)\,d\eta$. Consequently, the physical velocity boundary-layer thickness $\delta_{99}$ grows by $44\%$ (from $0.892\text{ mm}$ to $1.284\text{ mm}$), reducing the dimensional wall velocity gradient $\partial u/\partial y|_w$ even though $f''(0)$ increases slightly in similarity space.
+    \item \textbf{Non-Monotonic Static Temperature Profile ($T_w/T_e = 4$):} For the cooled wall ($T_w = 892\text{ K} < T_{aw} = 1161\text{ K}$), $T(y)$ exhibits a distinct non-monotonic interior peak of $T_{\max} \approx \mathbf{957.9\text{ K}}$ at $y \approx 0.15\text{ mm}$ ($\eta \approx 0.54$) before decaying to $T_e = 223\text{ K}$. Viscous dissipation $(\mu (\partial u/\partial y)^2)$ generates intense thermal energy within the lower shear layer; because the wall is held below $T_{aw}$, heat conducts simultaneously \textit{into} the cold wall ($\partial T/\partial y|_w > 0$) and \textit{outward} toward the cold freestream ($\partial T/\partial y < 0$ for $y > 0.15\text{ mm}$). By contrast, for $T_w/T_e = 8$ ($T_w > T_{aw}$) and the adiabatic wall, $T(y)$ decreases monotonically from the wall to the edge.
+    \item \textbf{Stagnation Temperature Overshoot:} Because $\text{Pr} = 0.72 < 1$, thermal diffusion outpaces momentum diffusion slightly, redistributing total enthalpy across streamlines. For the adiabatic and $T_w/T_e = 4$ cases, viscous work done by faster inner layers on adjacent outer layers produces a slight stagnation temperature overshoot ($T_0(y) > T_{0,e} = 1343\text{ K}$) in the outer boundary layer to conserve integrated total enthalpy flux.
+\end{itemize}
+
+\section*{Task 3: Mach Number Sweep}
+
+Adiabatic-wall solutions ($g'(0) = 0$) are computed across $\text{Ma}_e \in \{2, 5, 10, 15\}$. Using the wall shear stress $\tau_w = \mu_w (\partial u/\partial y)_w$ and the similarity transformation, the scaled local skin-friction parameter evaluates to:
+\begin{equation}
+C_f\sqrt{Re_{e,x}} = \frac{\tau_w}{\tfrac{1}{2}\rho_e U_e^2}\sqrt{Re_{e,x}} = \sqrt{2}\,C_w f''(0) = \sqrt{2}\,\left[g(0)\right]^{\sigma - 1} f''(0) \label{eq:cf_rel}
+\end{equation}
+Quantitative results are compiled in \cref{tab:task3_mach}, while the self-similar profiles and skin-friction trend are plotted in \cref{fig:task3_profiles,fig:task3_cf}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Adiabatic-wall boundary-layer quantities and scaled skin-friction coefficients across Mach numbers.}
+  \label{tab:task3_mach}
+  \begin{tabular}{cccccc}
+    \toprule
+    $\text{Ma}_e$ & $f''(0)$ & $g_{aw} = T_{aw}/T_e$ & $T_{aw}\text{ (K)}$ & $C_w = g_{aw}^{\sigma - 1}$ & $C_f\sqrt{Re_{e,x}}$ \\
+    \midrule
+    2  & $0.49004$ & $1.67316$ & $373.1$  & $0.87923$ & $\mathbf{0.60930}$ \\
+    5  & $0.60035$ & $5.20624$ & $1161.0$ & $0.66208$ & $\mathbf{0.56209}$ \\
+    10 & $0.84003$ & $17.82402$ & $3974.8$ & $0.48692$ & $\mathbf{0.57845}$ \\
+    15 & $1.10665$ & $38.85358$ & $8664.3$ & $0.40081$ & $\mathbf{0.62729}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{fig_task3_profiles.pdf}
+  \caption{Adiabatic-wall self-similar profiles for $\text{Ma}_e = 2, 5, 10, 15$: (left) velocity $u/U_e = f'(\eta)$ and (right) static temperature $T/T_e = g(\eta)$.}
+  \label{fig:task3_profiles}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_task3_cf.pdf}
+  \caption{Variation of the adiabatic-wall scaled skin-friction coefficient $C_f\sqrt{Re_{e,x}}$ with edge Mach number $\text{Ma}_e$.}
+  \label{fig:task3_cf}
+\end{figure}
+
+\noindent\textbf{Discussion:} In similarity coordinates, increasing $\text{Ma}_e$ intensifies the viscous dissipation source term $\text{Pr}\,C(\gamma-1)\text{Ma}_e^2(f'')^2$, causing $g_{aw}$ to scale quadratically with Mach number (reaching $g_{aw} = 38.85$ at $\text{Ma}_e = 15$). Because $C = g^{\sigma-1} = g^{-0.25}$ decreases near the hot wall, the momentum equation $(g^{-0.25}f'')' + f f'' = 0$ requires a steeper similarity velocity slope $f''(0)$ at the wall to balance outer momentum transport, shifting the $f'(\eta)$ curves toward fuller near-wall shapes in $\eta$-space. In the skin-friction relation $C_f\sqrt{Re_{e,x}} = \sqrt{2}\,g_{aw}^{-0.25}f''(0)$, the decrease in the Chapman--Rubesin factor $g_{aw}^{-0.25}$ initially outweighs the rise in $f''(0)$ between $\text{Ma}_e = 2$ and $5$ (dropping $C_f\sqrt{Re_{e,x}}$ from $0.6093$ to $0.5621$), whereas for $\text{Ma}_e \ge 5$ the rapid growth of $f''(0)$ dominates, causing $C_f\sqrt{Re_{e,x}}$ to increase slightly to $0.6273$ at $\text{Ma}_e = 15$. (Note that for a more realistic high-temperature power law $\sigma \approx 0.65\text{--}0.70$ or Sutherland's law as in Van Driest\cite{van_driest_1952}, $C_w$ decays faster and $C_f\sqrt{Re_{e,x}}$ decreases monotonically with $\text{Ma}_e$.)
+
+\section*{Task 4: Insulated and Isothermal Wall Stanton Numbers}
+
+\subsection*{1. L'H\^opital's Rule Derivation for the Insulated-Wall Limit}
+For a calorically perfect gas with $\mu/\mu_e = (T/T_e)^\sigma$, the scaled Stanton number is defined as:
+\begin{equation}
+\text{St}\sqrt{Re_{e,x}} = \frac{q_w}{\rho_e U_e c_p (T_{aw} - T_w)}\sqrt{Re_{e,x}} = \frac{1}{\sqrt{2}}\frac{g_w^{\sigma-1}}{\text{Pr}}\frac{g'(0; g_w)}{g_{aw} - g_w} \label{eq:st_def}
+\end{equation}
+where $g_w = T_w/T_e$ and $g_{aw} = T_{aw}/T_e$. As $g_w \to g_{aw}$, the wall heat flux vanishes ($g'(0; g_{aw}) = 0$) and the temperature driving potential $(g_{aw} - g_w) \to 0$, yielding the indeterminate form $0/0$. Treating $g_{aw}$ as fixed at a given $\text{Ma}_e$ and differentiating numerator and denominator with respect to $g_w$ via L'H\^opital's rule gives:
+\begin{equation}
+\left.\text{St}\sqrt{Re_{e,x}}\right|_{\text{ad}} = \lim_{g_w \to g_{aw}} \frac{g_w^{\sigma-1}}{\sqrt{2}\,\text{Pr}} \frac{\frac{d}{dg_w}\left[g'(0; g_w)\right]}{\frac{d}{dg_w}\left(g_{aw} - g_w\right)} = \frac{g_{aw}^{\sigma-1}}{\sqrt{2}\,\text{Pr}} \frac{\left.\frac{dg'(0)}{dg_w}\right|_{g_w = g_{aw}}}{-1} = \mathbf{-\frac{g_{aw}^{\sigma-1}}{\sqrt{2}\,\text{Pr}}\left.\frac{dg'(0)}{dg_w}\right|_{g_w = g_{aw}}} \label{eq:st_lhopital}
+\end{equation}
+
+\subsection*{2. Numerical Evaluation and Mach / Wall-Temperature Sweep}
+The derivative $dg'(0)/dg_w|_{g_w = g_{aw}}$ is approximated via one-sided finite differences using nearby isothermal solutions at $g_w = g_{aw} - \epsilon$:
+\begin{equation}
+\left.\frac{dg'(0)}{dg_w}\right|_{g_w = g_{aw}} \approx \frac{g'(0; g_{aw}) - g'(0; g_{aw} - \epsilon)}{\epsilon} = -\frac{g'(0; g_{aw} - \epsilon)}{\epsilon} \implies \left.\text{St}\sqrt{Re_{e,x}}\right|_{\text{ad}} \approx \frac{g_{aw}^{\sigma-1}}{\sqrt{2}\,\text{Pr}}\frac{g'(0; g_{aw}-\epsilon)}{\epsilon}
+\end{equation}
+Testing $\epsilon \in \{10^{-2}, 10^{-3}, 10^{-4}\}$ confirms 5-digit convergence (e.g., at $\text{Ma}_e = 5$, $\text{St}\sqrt{Re_{e,x}}|_{\text{ad}} = 0.34843, 0.34841, 0.34841$). Using $\epsilon = 10^{-3}$ for the insulated limit alongside exact evaluations of \cref{eq:st_def} for isothermal walls $T_w/T_e \in \{1, 2, 4, 6\}$, the resulting scaled Stanton numbers and wall heat-flux directions ($q_w = -k_w \partial T/\partial y|_w \propto -g'(0)$) are summarized in \cref{tab:task4_st} and plotted in \cref{fig:task4_st}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Scaled Stanton numbers $\text{St}\sqrt{Re_{e,x}}$ (top) and converged wall temperature gradients $g'(0)$ with heat-transfer direction (bottom) across $\text{Ma}_e$ and $T_w/T_e$.}
+  \label{tab:task4_st}
+  \begin{tabular}{cccccc}
+    \toprule
+    $\text{Ma}_e$ & Insulated Limit ($T_w \to T_{aw}$) & $T_w/T_e = 1$ & $T_w/T_e = 2$ & $T_w/T_e = 4$ & $T_w/T_e = 6$ \\
+    \midrule
+    \multicolumn{6}{c}{\textit{Scaled Stanton Number} $\text{St}\sqrt{Re_{e,x}}$} \\
+    2  & $\mathbf{0.37698}$ & $0.38866$ & $0.37241$ & $0.35479$ & $0.34353$ \\
+    5  & $\mathbf{0.34841}$ & $0.37888$ & $0.36795$ & $0.35361$ & $0.34394$ \\
+    10 & $\mathbf{0.35789}$ & $0.35268$ & $0.36270$ & $0.36544$ & $0.36462$ \\
+    15 & $\mathbf{0.38800}$ & $0.32639$ & $0.35634$ & $0.37728$ & $0.38534$ \\
+    \midrule
+    \multicolumn{6}{c}{\textit{Wall Temperature Gradient} $g'(0)$ \textit{and Direction of Heat Flow}} \\
+    2  & $0.00000$ (Zero flux) & $+0.26604$ (Into wall) & $-0.14568$ (\textbf{Out of wall}) & $-1.17435$ (\textbf{Out of wall}) & $-2.32775$ (\textbf{Out of wall}) \\
+    5  & $0.00000$ (Zero flux) & $+1.62270$ (Into wall) & $+1.40468$ (Into wall) & $+0.74600$ (Into wall) & $-0.43854$ (\textbf{Out of wall}) \\
+    10 & $0.00000$ (Zero flux) & $+6.04224$ (Into wall) & $+6.82807$ (Into wall) & $+7.10726$ (Into wall) & $+6.94246$ (Into wall) \\
+    15 & $0.00000$ (Zero flux) & $+12.58777$ (Into wall) & $+15.59571$ (Into wall) & $+18.43106$ (Into wall) & $+19.65521$ (Into wall) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.70\linewidth]{fig_task4_st.pdf}
+  \caption{Variation of the scaled Stanton number $\text{St}\sqrt{Re_{e,x}}$ with edge Mach number $\text{Ma}_e$ for the insulated-wall limit and isothermal wall ratios $T_w/T_e = 1, 2, 4, 6$.}
+  \label{fig:task4_st}
+\end{figure}
+
+\noindent\textbf{Physical Interpretation and Comparison with Anderson / Van Driest:}
+\begin{itemize}
+    \item \textbf{Direction of Heat Transfer vs. Positive Stanton Number:} By Fourier's law, heat flows \textit{into} the solid wall from the gas when $\partial T/\partial y|_w > 0$ ($g'(0) > 0$, occurring whenever $T_w < T_{aw}$) and \textit{out of} the wall into the gas when $\partial T/\partial y|_w < 0$ ($g'(0) < 0$, occurring whenever $T_w > T_{aw}$). Specifically, heat flows \textbf{out of the wall} into the gas for $\text{Ma}_e = 2$ with $T_w/T_e \in \{2, 4, 6\}$ (since $g_{aw} = 1.673 < g_w$) and for $\text{Ma}_e = 5$ with $T_w/T_e = 6$ (since $g_{aw} = 5.206 < 6$), and flows \textbf{into the wall} for all remaining isothermal cases in \cref{tab:task4_st}. Despite this reversal in heat-flux direction, $\text{St}\sqrt{Re_{e,x}}$ remains strictly positive across all cases because it is defined as a transfer conductance normalized by $(T_{aw} - T_w)$: whenever $T_w > T_{aw}$, both $g'(0)$ and $(g_{aw} - g_w)$ become negative, canceling signs so that $\text{St} > 0$. Thus, a positive Stanton number measures the magnitude of the heat-transfer coefficient, whereas the sign of $(T_{aw} - T_w)$ dictates the physical direction of heat flow.
+    \item \textbf{Effects of Wall Temperature and Mach Number (Comparison with Anderson Fig. 6.12\cite{anderson_1989} / Van Driest Fig. 4\cite{van_driest_1952}):} Consistent with Reynolds' analogy ($\text{St} \approx C_f / (2\,\text{Pr}^{2/3})$), the insulated-wall Stanton number curve mirrors the $C_f\sqrt{Re_{e,x}}$ trend from Task 3, satisfying $\text{St}\sqrt{Re_{e,x}} / (C_f\sqrt{Re_{e,x}}) \approx 0.619 \approx \frac{1}{2}\text{Pr}^{-2/3}$. At low-to-moderate Mach numbers ($\text{Ma}_e \le 5$), cooling the wall (lowering $T_w/T_e$) increases $\text{St}\sqrt{Re_{e,x}}$ because higher near-wall density increases the Chapman--Rubesin parameter $C_w = g_w^{-0.25}$, matching the classical ordering of the $T_w/T_e$ curves in Van Driest\cite{van_driest_1952} and Anderson\cite{anderson_1989}. At extreme Mach numbers ($\text{Ma}_e \ge 10$) under the fixed power-law exponent $\sigma = 0.75$, extreme cold-wall density gradients slightlyinvert the curve ordering relative to Sutherland-viscosity charts, while the overall magnitude $\text{St}\sqrt{Re_{e,x}} \approx 0.33\text{--}0.39$ remains in close agreement with classical laminar compressible boundary-layer theory.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{anderson_1989}
+Anderson, J. D., \textit{Hypersonic and High Temperature Gas Dynamics}, AIAA, 1989.
+
+\bibitem{van_driest_1952}
+Van Driest, E. R., ``Investigation of Laminar Boundary Layer in Compressible Fluids Using the Crocco Method,'' NACA TN-2597, 1952.
+\end{thebibliography}
+
+\end{document}
