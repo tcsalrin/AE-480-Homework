@@ -137,7 +137,7 @@ Adiabatic-wall solutions ($g'(0) = 0$) are computed across $\text{Ma}_e \in \{2,
 \begin{equation}
 C_f\sqrt{Re_{e,x}} = \frac{\tau_w}{\tfrac{1}{2}\rho_e U_e^2}\sqrt{Re_{e,x}} = \sqrt{2}\,C_w f''(0) = \sqrt{2}\,\left[g(0)\right]^{\sigma - 1} f''(0) \label{eq:cf_rel}
 \end{equation}
-Quantitative results are compiled in \cref{tab:task3_mach}, while the self-similar profiles and skin-friction trend are plotted in \cref{fig:task3_profiles,fig:task3_cf}.
+Quantitative results are compiled in \cref{tab:task3_mach}, while the self-similar profiles and skin-friction trend are plotted in \cref{fig:task3_profiles}.
 
 \begin{table}[htbp]
   \centering
@@ -159,15 +159,8 @@ Quantitative results are compiled in \cref{tab:task3_mach}, while the self-simil
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.88\linewidth]{fig_task3_profiles.pdf}
-  \caption{Adiabatic-wall self-similar profiles for $\text{Ma}_e = 2, 5, 10, 15$: (left) velocity $u/U_e = f'(\eta)$ and (right) static temperature $T/T_e = g(\eta)$.}
+  \caption{Adiabatic-wall self-similar profiles for $\text{Ma}_e = 2, 5, 10, 15$: (left) velocity $u/U_e = f'(\eta)$ and (center) static temperature $T/T_e = g(\eta)$. (Right) Variation of the adiabatic-wall scaled skin-friction coefficient $C_f\sqrt{Re_{e,x}}$ with edge Mach number $\text{Ma}_e$.}
   \label{fig:task3_profiles}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.62\linewidth]{fig_task3_cf.pdf}
-  \caption{Variation of the adiabatic-wall scaled skin-friction coefficient $C_f\sqrt{Re_{e,x}}$ with edge Mach number $\text{Ma}_e$.}
-  \label{fig:task3_cf}
 \end{figure}
 
 \noindent\textbf{Discussion:} In similarity coordinates, increasing $\text{Ma}_e$ intensifies the viscous dissipation source term $\text{Pr}\,C(\gamma-1)\text{Ma}_e^2(f'')^2$, causing $g_{aw}$ to scale quadratically with Mach number (reaching $g_{aw} = 38.85$ at $\text{Ma}_e = 15$). Because $C = g^{\sigma-1} = g^{-0.25}$ decreases near the hot wall, the momentum equation $(g^{-0.25}f'')' + f f'' = 0$ requires a steeper similarity velocity slope $f''(0)$ at the wall to balance outer momentum transport, shifting the $f'(\eta)$ curves toward fuller near-wall shapes in $\eta$-space. In the skin-friction relation $C_f\sqrt{Re_{e,x}} = \sqrt{2}\,g_{aw}^{-0.25}f''(0)$, the decrease in the Chapman--Rubesin factor $g_{aw}^{-0.25}$ initially outweighs the rise in $f''(0)$ between $\text{Ma}_e = 2$ and $5$ (dropping $C_f\sqrt{Re_{e,x}}$ from $0.6093$ to $0.5621$), whereas for $\text{Ma}_e \ge 5$ the rapid growth of $f''(0)$ dominates, causing $C_f\sqrt{Re_{e,x}}$ to increase slightly to $0.6273$ at $\text{Ma}_e = 15$. (Note that for a more realistic high-temperature power law $\sigma \approx 0.65\text{--}0.70$ or Sutherland's law as in Van Driest\cite{van_driest_1952}, $C_w$ decays faster and $C_f\sqrt{Re_{e,x}}$ decreases monotonically with $\text{Ma}_e$.)
