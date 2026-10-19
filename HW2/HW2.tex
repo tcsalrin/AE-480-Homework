@@ -1,0 +1,1512 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \IfFileExists{alphabeta.sty}{
+              \usepackage{alphabeta}
+          }{
+              \usepackage[mathletters]{ucs}
+              \usepackage[utf8x]{inputenc}
+          }
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{HW2}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+\usepackage{geometry}
+\newcounter{none}
+\geometry{margin=0.5in}
+\title{\vspace{-1.5em}\Large\textbf{AE 480 HW 2: Inviscid Aerodynamics of a Hypersonic System}\vspace{-0.6em}}
+\author{\textbf{Tyler C. Salrin}}
+\date{\vspace{-0.4em}\small September 21, 2026\vspace{-1.0em}}
+
+\begin{document}
+    \maketitle
+    
+    
+
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{1}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{numpy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{np}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{scienceplots}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{ussa1976}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{compute}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{pandas}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{pd}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{IPython}\PY{n+nn}{.}\PY{n+nn}{display}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{Markdown}\PY{p}{,} \PY{n}{display}\PY{p}{,} \PY{n}{Image}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{constants}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{g}\PY{p}{,} \PY{n}{pi}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{optimize}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{brentq}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{style}\PY{o}{.}\PY{n}{use}\PY{p}{(}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{default}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{science}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{no\PYZhy{}latex}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+\PY{n}{gamma} \PY{o}{=} \PY{l+m+mf}{1.4}
+\PY{n}{R} \PY{o}{=} \PY{l+m+mf}{287.0}  \PY{c+c1}{\PYZsh{} J/(kg*K)}
+
+\PY{c+c1}{\PYZsh{} Hypersonic Aircraft}
+\PY{n}{h\PYZus{}hyp} \PY{o}{=} \PY{l+m+mf}{29e3}  \PY{c+c1}{\PYZsh{} m}
+\PY{n}{Ma\PYZus{}inf} \PY{o}{=} \PY{l+m+mf}{9.6}
+
+\PY{n}{alpha} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{deg2rad}\PY{p}{(}\PY{l+m+mi}{13}\PY{p}{)}  \PY{c+c1}{\PYZsh{} Angle of attack in radians}
+\PY{n}{theta\PYZus{}LE} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{deg2rad}\PY{p}{(}\PY{l+m+mi}{10}\PY{p}{)}  \PY{c+c1}{\PYZsh{} Leading edge angle in radians}
+
+\PY{n}{L\PYZus{}wind} \PY{o}{=} \PY{l+m+mi}{2}  \PY{c+c1}{\PYZsh{} Windward length in meters}
+\PY{n}{L\PYZus{}lee} \PY{o}{=} \PY{l+m+mf}{1.8} \PY{o}{*} \PY{n}{L\PYZus{}wind}  \PY{c+c1}{\PYZsh{} Leeward length in meters}
+
+\PY{n}{span} \PY{o}{=} \PY{l+m+mf}{1.0}
+\PY{n}{S\PYZus{}ref} \PY{o}{=} \PY{n}{L\PYZus{}wind} \PY{o}{*} \PY{n}{span}
+
+\PY{c+c1}{\PYZsh{} Atmospheric state at the nominal cruise condition}
+\PY{n}{atm} \PY{o}{=} \PY{n}{compute}\PY{p}{(}\PY{n}{z}\PY{o}{=}\PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{n}{h\PYZus{}hyp}\PY{p}{]}\PY{p}{)}\PY{p}{,} \PY{n}{variables}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rho}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+\PY{n}{p\PYZus{}inf} \PY{o}{=} \PY{n}{atm}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{values}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+\PY{n}{rho\PYZus{}inf} \PY{o}{=} \PY{n}{atm}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rho}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{values}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+\PY{n}{T\PYZus{}inf} \PY{o}{=} \PY{n}{atm}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{values}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+\PY{n}{U\PYZus{}inf} \PY{o}{=} \PY{n}{Ma\PYZus{}inf} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{n}{gamma} \PY{o}{*} \PY{n}{R} \PY{o}{*} \PY{n}{T\PYZus{}inf}\PY{p}{)}
+\PY{n}{q\PYZus{}inf} \PY{o}{=} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{n}{rho\PYZus{}inf} \PY{o}{*} \PY{n}{U\PYZus{}inf}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}
+
+\PY{c+c1}{\PYZsh{} Oblique\PYZhy{}shock solve}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{oblique\PYZus{}shock\PYZus{}beta}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{)}\PY{p}{:}
+    \PY{n}{f} \PY{o}{=} \PY{k}{lambda} \PY{n}{beta}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{tan}\PY{p}{(}\PY{n}{delta}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{l+m+mi}{2} \PY{o}{/} \PY{n}{np}\PY{o}{.}\PY{n}{tan}\PY{p}{(}\PY{n}{beta}\PY{p}{)} \PY{o}{*} \PY{p}{(}\PY{n}{M1}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{beta}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}
+        \PY{n}{M1}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{n}{np}\PY{o}{.}\PY{n}{cos}\PY{p}{(}\PY{l+m+mi}{2} \PY{o}{*} \PY{n}{beta}\PY{p}{)}\PY{p}{)} \PY{o}{+} \PY{l+m+mi}{2}
+    \PY{p}{)}
+    \PY{n}{beta\PYZus{}low} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1} \PY{o}{/} \PY{n}{M1}\PY{p}{)} \PY{o}{+} \PY{l+m+mf}{1e\PYZhy{}6}
+    \PY{n}{beta\PYZus{}high} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{pi} \PY{o}{/} \PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mf}{1e\PYZhy{}6}
+
+    \PY{c+c1}{\PYZsh{} Find the intervals containing the two roots.}
+    \PY{n}{beta\PYZus{}grid} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{n}{beta\PYZus{}low}\PY{p}{,} \PY{n}{beta\PYZus{}high}\PY{p}{,} \PY{l+m+mi}{10\PYZus{}000}\PY{p}{)}
+    \PY{n}{sign\PYZus{}grid} \PY{o}{=} \PY{n}{f}\PY{p}{(}\PY{n}{beta\PYZus{}grid}\PY{p}{)}
+    \PY{n}{crossings} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{where}\PY{p}{(}\PY{n}{sign\PYZus{}grid}\PY{p}{[}\PY{p}{:}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{*} \PY{n}{sign\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]} \PY{o}{\PYZlt{}} \PY{l+m+mi}{0}\PY{p}{)}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+
+    \PY{c+c1}{\PYZsh{} First interval contains the weak (small\PYZhy{}angle) shock solution}
+    \PY{k}{return} \PY{n}{brentq}\PY{p}{(}\PY{n}{f}\PY{p}{,} \PY{n}{beta\PYZus{}grid}\PY{p}{[}\PY{n}{crossings}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{]}\PY{p}{,} \PY{n}{beta\PYZus{}grid}\PY{p}{[}\PY{n}{crossings}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{shock\PYZus{}state}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{)}\PY{p}{:}
+    \PY{n}{beta} \PY{o}{=} \PY{n}{oblique\PYZus{}shock\PYZus{}beta}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{)}
+    \PY{n}{M1n} \PY{o}{=} \PY{n}{M1} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{beta}\PY{p}{)}
+    \PY{n}{p\PYZus{}ratio} \PY{o}{=} \PY{l+m+mi}{1} \PY{o}{+} \PY{l+m+mi}{2} \PY{o}{*} \PY{n}{gamma} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{p}{(}\PY{n}{M1n}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}
+    \PY{n}{rho\PYZus{}ratio} \PY{o}{=} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{M1n}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{/} \PY{p}{(}\PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{M1n}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{+} \PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{T\PYZus{}ratio} \PY{o}{=} \PY{n}{p\PYZus{}ratio} \PY{o}{/} \PY{n}{rho\PYZus{}ratio}
+    \PY{n}{M2n} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{p}{(}\PY{l+m+mi}{1} \PY{o}{+} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{M1n}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{*} \PY{n}{M1n}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+    \PY{n}{M2} \PY{o}{=} \PY{n}{M2n} \PY{o}{/} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{beta} \PY{o}{\PYZhy{}} \PY{n}{delta}\PY{p}{)}
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{beta}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{M2}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{p\PYZus{}ratio}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rho\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{rho\PYZus{}ratio}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{T\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{T\PYZus{}ratio}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{prandtl\PYZus{}meyer}\PY{p}{(}\PY{n}{M}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}\PY{p}{:}
+    \PY{k}{return} \PY{p}{(}
+        \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}
+        \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{arctan}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{p}{(}\PY{n}{M}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+        \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{arctan}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{n}{M}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}
+    \PY{p}{)}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{expansion\PYZus{}state}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{)}\PY{p}{:}
+    \PY{n}{nu1} \PY{o}{=} \PY{n}{prandtl\PYZus{}meyer}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}
+    \PY{n}{nu2} \PY{o}{=} \PY{n}{nu1} \PY{o}{+} \PY{n}{delta}
+    \PY{n}{gfun} \PY{o}{=} \PY{k}{lambda} \PY{n}{M}\PY{p}{:} \PY{n}{prandtl\PYZus{}meyer}\PY{p}{(}\PY{n}{M}\PY{p}{,} \PY{n}{gamma}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{n}{nu2}
+    \PY{n}{M2} \PY{o}{=} \PY{n}{brentq}\PY{p}{(}\PY{n}{gfun}\PY{p}{,} \PY{n}{M1} \PY{o}{+} \PY{l+m+mf}{1e\PYZhy{}6}\PY{p}{,} \PY{l+m+mf}{1e3}\PY{p}{)}
+    \PY{n}{T\PYZus{}ratio} \PY{o}{=} \PY{p}{(}\PY{l+m+mi}{1} \PY{o}{+} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{M1}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mi}{1} \PY{o}{+} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{M2}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{p\PYZus{}ratio} \PY{o}{=} \PY{n}{T\PYZus{}ratio}\PY{o}{*}\PY{o}{*}\PY{p}{(}\PY{n}{gamma} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}
+    \PY{k}{return} \PY{p}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{M2}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{p\PYZus{}ratio}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nu1\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{nu1}\PY{p}{)}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nu2\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{nu2}\PY{p}{)}\PY{p}{\PYZcb{}}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{coeff\PYZus{}from\PYZus{}pressure\PYZus{}ratio}\PY{p}{(}\PY{n}{p\PYZus{}ratio}\PY{p}{,} \PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}\PY{p}{:}
+    \PY{k}{return} \PY{p}{(}\PY{n}{p\PYZus{}ratio} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mf}{0.5} \PY{o}{*} \PY{n}{gamma} \PY{o}{*} \PY{n}{Ma}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{dynamic\PYZus{}pressure}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}\PY{p}{:}
+    \PY{k}{return} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{n}{gamma} \PY{o}{*} \PY{n}{p\PYZus{}inf} \PY{o}{*} \PY{n}{Ma}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}
+
+\PY{c+c1}{\PYZsh{} Geometry}
+\PY{n}{delta\PYZus{}wind} \PY{o}{=} \PY{n}{alpha}
+\PY{n}{delta\PYZus{}lee} \PY{o}{=} \PY{n}{theta\PYZus{}LE} \PY{o}{\PYZhy{}} \PY{n}{alpha}
+\PY{n}{L\PYZus{}base} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{n}{L\PYZus{}wind}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{+} \PY{n}{L\PYZus{}lee}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{\PYZhy{}} \PY{l+m+mi}{2} \PY{o}{*} \PY{n}{L\PYZus{}wind} \PY{o}{*} \PY{n}{L\PYZus{}lee} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{cos}\PY{p}{(}\PY{n}{theta\PYZus{}LE}\PY{p}{)}\PY{p}{)}
+\PY{n}{theta\PYZus{}TE} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{theta\PYZus{}LE}\PY{p}{)} \PY{o}{/} \PY{n}{L\PYZus{}base} \PY{o}{*} \PY{n}{L\PYZus{}wind}\PY{p}{)}
+\PY{n}{theta\PYZus{}B} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{theta\PYZus{}LE}\PY{p}{)} \PY{o}{/} \PY{n}{L\PYZus{}base} \PY{o}{*} \PY{n}{L\PYZus{}lee}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Geometry:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}wind = }\PY{l+s+si}{\PYZob{}}\PY{n}{L\PYZus{}wind}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ m}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}lee = }\PY{l+s+si}{\PYZob{}}\PY{n}{L\PYZus{}lee}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ m}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}base = }\PY{l+s+si}{\PYZob{}}\PY{n}{L\PYZus{}base}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ m}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}LE = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{theta\PYZus{}LE}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}TE = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{theta\PYZus{}TE}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}B = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{theta\PYZus{}B}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Freestream conditions:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Ma\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{Ma\PYZus{}inf}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gamma = }\PY{l+s+si}{\PYZob{}}\PY{n}{gamma}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{T\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{T\PYZus{}inf}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ K}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{rho\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{rho\PYZus{}inf}\PY{l+s+si}{:}\PY{l+s+s2}{.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ kg/m\PYZca{}3}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}inf}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ Pa}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{q\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{q\PYZus{}inf}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ Pa}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Geometry:
+L\_wind = 2.000 m
+L\_lee = 3.600 m
+L\_base = 1.667 m
+theta\_LE = 10.000 deg
+theta\_TE = 12.025 deg
+theta\_B = 22.025 deg
+
+Freestream conditions:
+Ma\_inf = 9.600
+gamma = 1.400
+T\_inf = 225.518 K
+rho\_inf = 0.02148 kg/m\^{}3
+p\_inf = 1390.417 Pa
+q\_inf = 89682.061 Pa
+    \end{Verbatim}
+
+    \section*{Task 1 -- Reference Shock--Expansion
+Solution}\label{task-1-reference-shockexpansion-solution}
+
+The X-43 vehicle is modeled as a two-dimensional body of unit span in
+steady, inviscid flow. Air is calorically perfect with \(\gamma=1.4\)
+and \(R=287\,\mathrm{J\,kg^{-1}K^{-1}}\). ``Exact'' below means the full
+oblique-shock and Prandtl--Meyer solution within these assumptions;
+viscous and real-gas effects are excluded. Surface pressures are uniform
+on each straight face.
+
+    \subsection*{Task 1a: Geometry and Wave Structure
+Sketch}\label{task-1a-geometry-and-wave-structure-sketch}
+
+The windward and leeward lengths are \(L_w=2.0\,\mathrm{m}\) and
+\(L_\ell=3.6\,\mathrm{m}\), separated by \(\theta_{LE}=10^\circ\).
+Taking the freestream as \(+x\), their tangent angles are
+\(\phi_w=-13^\circ\) and \(\phi_\ell=-3^\circ\). Thus, the leading edge
+produces a \(13^\circ\) windward compression and a \(3^\circ\) leeward
+expansion.
+
+The cosine and sine rules give \[
+L_b=\sqrt{L_w^2+L_\ell^2-2L_wL_\ell\cos\theta_{LE}}=1.667\,\mathrm{m},\qquad
+\theta_{TE}=\sin^{-1}\!\left(\frac{L_w\sin\theta_{LE}}{L_b}\right)=12.025^\circ.
+\] The windward-to-base expansion turns the flow through
+\(\delta_b=\theta_{LE}+\theta_{TE}=22.025^\circ\), so
+\(\phi_b=9.025^\circ\).
+
+\textbf{Figure 1.} Schematic of the attached windward oblique shock,
+leeward Prandtl--Meyer fan, base expansion fan, and streamlines (not to
+scale).
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{2}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{display}\PY{p}{(}\PY{n}{Image}\PY{p}{(}\PY{n}{filename}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ae 480 hw.png}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{width}\PY{o}{=}\PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{HW2_files/HW2_3_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \subsection*{Task 1b: Exact surface flow
+states}\label{task-1b-exact-surface-flow-states}
+
+The U.S. Standard Atmosphere at \(h=29\,\mathrm{km}\) gives
+\(T_\infty=225.52\,\mathrm{K}\),
+\(\rho_\infty=0.02148\,\mathrm{kg/m^3}\), and
+\(p_\infty=1.3904\,\mathrm{kPa}\). At \(M_\infty=9.6\),
+\(U_\infty=M_\infty\sqrt{\gamma RT_\infty}=2889.8\,\mathrm{m/s}\) and
+\(q_\infty = 89.68\,\mathrm{kPa}\).
+
+The weak attached-shock root of the full \(\theta\)--\(\beta\)--\(M\)
+relation gives \(\beta=17.838^\circ\). Normal-shock relations applied to
+\(M_\infty\sin\beta\) determine the windward state. Each expansion
+satisfies \(\nu(M_d)-\nu(M_u)=\delta\) and \[
+\frac{p_d}{p_u}=\left[\frac{1+(\gamma-1)M_u^2/2}{1+(\gamma-1)M_d^2/2}\right]^{\gamma/(\gamma-1)}.
+\] The base expansion starts from the post-shock windward state, so
+\(\frac{p_b}{p_\infty}=\frac{p_w}{p_\infty}\frac{p_b}{p_w}\). All
+surface coefficients use \(C_p=\frac{p-p_\infty}{q_\infty}\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Surface & Mach number & \(p/p_\infty\) & \(C_p\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Windward & 5.677 & 9.923 & 0.13831 \\
+Leeward & 10.738 & 0.474 & −0.00816 \\
+Base & 10.934 & 0.1448 & −0.01326 \\
+\end{longtable}
+}
+
+For the leeward fan, \(\nu\) increases from \(101.188^\circ\) to
+\(104.188^\circ\); for the base fan, it increases from \(82.621^\circ\)
+to \(104.646^\circ\). The corresponding fan head/tail directions
+relative to \(+x\) are \(5.979^\circ/2.344^\circ\) and
+\(-23.146^\circ/3.778^\circ\), respectively. Compression raises pressure
+and reduces Mach number; both expansions accelerate the flow and produce
+suction relative to the freestream. Calculations for the base-state are
+given below.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{3}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Flow on the windward and leeward surfaces}
+\PY{n}{wind} \PY{o}{=} \PY{n}{shock\PYZus{}state}\PY{p}{(}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta\PYZus{}wind}\PY{p}{)}
+\PY{n}{lee} \PY{o}{=} \PY{n}{expansion\PYZus{}state}\PY{p}{(}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n+nb}{abs}\PY{p}{(}\PY{n}{delta\PYZus{}lee}\PY{p}{)}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Pressure coefficients relative to freestream}
+\PY{n}{Cp\PYZus{}wind} \PY{o}{=} \PY{p}{(}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{p}{(}\PY{l+m+mi}{2} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{*} \PY{n}{Ma\PYZus{}inf}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}
+\PY{n}{Cp\PYZus{}lee} \PY{o}{=} \PY{p}{(}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{p}{(}\PY{l+m+mi}{2} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{*} \PY{n}{Ma\PYZus{}inf}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Nominal condition:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Ma\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{Ma\PYZus{}inf}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{h = }\PY{l+s+si}{\PYZob{}}\PY{n}{h\PYZus{}hyp}\PY{o}{/}\PY{l+m+mf}{1e3}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ km}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{U\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{U\PYZus{}inf}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ m/s}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{q\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{q\PYZus{}inf}\PY{o}{/}\PY{l+m+mf}{1e3}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ kPa}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Windward compression wave:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{shock angle beta = }\PY{l+s+si}{\PYZob{}}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Ma1 (windward) = }\PY{l+s+si}{\PYZob{}}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p2/p\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Cp,wind = }\PY{l+s+si}{\PYZob{}}\PY{n}{Cp\PYZus{}wind}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Leeward expansion wave:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Ma2 (leeward) = }\PY{l+s+si}{\PYZob{}}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p2/p\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Cp,lee = }\PY{l+s+si}{\PYZob{}}\PY{n}{Cp\PYZus{}lee}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Turning angles: delta\PYZus{}wind = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{delta\PYZus{}wind}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, delta\PYZus{}lee = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{delta\PYZus{}lee}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Leeward Prandtl\PYZhy{}Meyer angles: nu1 = }\PY{l+s+si}{\PYZob{}}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nu1\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, nu2 = }\PY{l+s+si}{\PYZob{}}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nu2\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Leeward Mach angles: mu1 = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{Ma\PYZus{}inf}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, mu2 = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Leeward fan rays relative to +x: head = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{Ma\PYZus{}inf}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, tail = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{delta\PYZus{}lee}\PY{+w}{ }\PY{o}{+}\PY{+w}{ }\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Nominal condition:
+Ma\_inf = 9.6
+h = 29.0 km
+U\_inf = 2889.8 m/s
+q\_inf = 89.68 kPa
+
+Windward compression wave:
+shock angle beta = 17.84 deg
+Ma1 (windward) = 5.677
+p2/p\_inf = 9.923
+Cp,wind = 0.138
+
+Leeward expansion wave:
+Ma2 (leeward) = 10.738
+p2/p\_inf = 0.474
+Cp,lee = -0.008
+
+Turning angles: delta\_wind = 13.0 deg, delta\_lee = -3.0 deg
+Leeward Prandtl-Meyer angles: nu1 = 101.188 deg, nu2 = 104.188 deg
+Leeward Mach angles: mu1 = 5.979 deg, mu2 = 5.344 deg
+Leeward fan rays relative to +x: head = 5.979 deg, tail = 2.344 deg
+    \end{Verbatim}
+
+    \subsection*{Task 1c: Surface forces, lift, and
+drag}\label{task-1c-surface-forces-lift-and-drag}
+
+For each surface, the force per unit span is
+\(\mathbf F'_i=(p_i-p_\infty)L_i\mathbf n_{\mathrm{in},i}\), where
+\(\mathbf n_{\mathrm{in},i}\) points into the body. Drag and lift are
+the summed \(x\) and \(z\) components. With
+\(S_{ref}=L_w(1\,\mathrm{m})=2\,\mathrm{m^2}\), \[
+C_L=\frac{L}{q_\infty S_{ref}},\qquad C_D=\frac{D}{q_\infty S_{ref}},\qquad \frac LD=\frac{C_L}{C_D}.
+\] The surface-force table below gives \(L'=24.85\,\mathrm{kN/m}\) and
+\(D'=6.030\,\mathrm{kN/m}\), hence \(C_L=0.13852\), \(C_D=0.03362\), and
+\(L/D=4.12087\).
+
+The windward face supplies \(24.18\,\mathrm{kN/m}\) of lift and
+\(5.582\,\mathrm{kN/m}\) of drag, an order of magnitude larger than the
+other sides and approximately 95\% of the net lift and drag totals.
+Leeward suction adds \(2.632\,\mathrm{kN/m}\) of lift, while base
+suction removes \(1.958\,\mathrm{kN/m}\), canceling about most of that
+addition. Both suction contributions add positive drag. Thus the
+windward face dominates, but the other faces influence the force ratio.
+\textbf{Figure 2.} Force vector contributions on each of the three faces
+of the vehicle (not to scale).
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{4}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Tangent angles, measured from the freestream (+x) direction}
+\PY{n}{phi\PYZus{}wind} \PY{o}{=} \PY{o}{\PYZhy{}}\PY{n}{alpha}
+\PY{n}{phi\PYZus{}lee} \PY{o}{=} \PY{n}{delta\PYZus{}lee}
+\PY{n}{phi\PYZus{}base} \PY{o}{=} \PY{n}{phi\PYZus{}wind} \PY{o}{+} \PY{n}{theta\PYZus{}B}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{force\PYZus{}from\PYZus{}cp}\PY{p}{(}\PY{n}{cp}\PY{p}{,} \PY{n}{length}\PY{p}{,} \PY{n}{phi}\PY{p}{,} \PY{n}{interior\PYZus{}on\PYZus{}left}\PY{p}{,} \PY{n}{q\PYZus{}inf\PYZus{}local}\PY{p}{)}\PY{p}{:}
+    \PY{k}{if} \PY{n}{interior\PYZus{}on\PYZus{}left}\PY{p}{:}
+        \PY{n}{normal\PYZus{}into\PYZus{}body} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{phi}\PY{p}{)}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{cos}\PY{p}{(}\PY{n}{phi}\PY{p}{)}\PY{p}{]}\PY{p}{)}
+    \PY{k}{else}\PY{p}{:}
+        \PY{n}{normal\PYZus{}into\PYZus{}body} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{phi}\PY{p}{)}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{cos}\PY{p}{(}\PY{n}{phi}\PY{p}{)}\PY{p}{]}\PY{p}{)}
+    \PY{k}{return} \PY{n}{cp} \PY{o}{*} \PY{n}{q\PYZus{}inf\PYZus{}local} \PY{o}{*} \PY{n}{length} \PY{o}{*} \PY{n}{span} \PY{o}{*} \PY{n}{normal\PYZus{}into\PYZus{}body}
+
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{cp\PYZus{}wind}\PY{p}{,} \PY{n}{cp\PYZus{}lee}\PY{p}{,} \PY{n}{cp\PYZus{}base}\PY{p}{,} \PY{o}{*}\PY{p}{,} \PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}Integrate freestream\PYZhy{}referenced Cp for the fixed vehicle geometry.\PYZdq{}\PYZdq{}\PYZdq{}}
+    \PY{n}{q\PYZus{}local} \PY{o}{=} \PY{n}{dynamic\PYZus{}pressure}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}
+    \PY{n}{F\PYZus{}wind} \PY{o}{=} \PY{n}{force\PYZus{}from\PYZus{}cp}\PY{p}{(}\PY{n}{cp\PYZus{}wind}\PY{p}{,} \PY{n}{L\PYZus{}wind}\PY{p}{,} \PY{n}{phi\PYZus{}wind}\PY{p}{,} \PY{k+kc}{True}\PY{p}{,} \PY{n}{q\PYZus{}local}\PY{p}{)}
+    \PY{n}{F\PYZus{}lee} \PY{o}{=} \PY{n}{force\PYZus{}from\PYZus{}cp}\PY{p}{(}\PY{n}{cp\PYZus{}lee}\PY{p}{,} \PY{n}{L\PYZus{}lee}\PY{p}{,} \PY{n}{phi\PYZus{}lee}\PY{p}{,} \PY{k+kc}{False}\PY{p}{,} \PY{n}{q\PYZus{}local}\PY{p}{)}
+    \PY{n}{F\PYZus{}base} \PY{o}{=} \PY{n}{force\PYZus{}from\PYZus{}cp}\PY{p}{(}\PY{n}{cp\PYZus{}base}\PY{p}{,} \PY{n}{L\PYZus{}base}\PY{p}{,} \PY{n}{phi\PYZus{}base}\PY{p}{,} \PY{k+kc}{True}\PY{p}{,} \PY{n}{q\PYZus{}local}\PY{p}{)}
+    \PY{n}{D}\PY{p}{,} \PY{n}{L} \PY{o}{=} \PY{n}{F\PYZus{}wind} \PY{o}{+} \PY{n}{F\PYZus{}lee} \PY{o}{+} \PY{n}{F\PYZus{}base}
+    \PY{n}{CL} \PY{o}{=} \PY{n}{L} \PY{o}{/} \PY{p}{(}\PY{n}{q\PYZus{}local} \PY{o}{*} \PY{n}{S\PYZus{}ref}\PY{p}{)}
+    \PY{n}{CD} \PY{o}{=} \PY{n}{D} \PY{o}{/} \PY{p}{(}\PY{n}{q\PYZus{}local} \PY{o}{*} \PY{n}{S\PYZus{}ref}\PY{p}{)}
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{F\PYZus{}wind}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{F\PYZus{}wind}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{F\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{F\PYZus{}lee}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{F\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{F\PYZus{}base}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{D}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{L}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{CL}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{CD}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{CL}\PY{o}{/}\PY{n}{CD}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{q\PYZus{}inf}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{q\PYZus{}local}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+\PY{n}{base\PYZus{}relative} \PY{o}{=} \PY{n}{expansion\PYZus{}state}\PY{p}{(}\PY{n}{wind}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{M2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+\PY{n}{p\PYZus{}base\PYZus{}ratio} \PY{o}{=} \PY{n}{wind}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}ratio}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{*} \PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}ratio}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+\PY{n}{Cp\PYZus{}base} \PY{o}{=} \PY{l+m+mi}{2} \PY{o}{*} \PY{p}{(}\PY{n}{p\PYZus{}base\PYZus{}ratio} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{*} \PY{n}{Ma\PYZus{}inf}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+
+\PY{n}{aero\PYZus{}coeff} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}
+    \PY{n}{Cp\PYZus{}wind}\PY{p}{,} \PY{n}{Cp\PYZus{}lee}\PY{p}{,} \PY{n}{Cp\PYZus{}base}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma}
+\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Exact base\PYZhy{}expansion state:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  theta\PYZus{}B = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{theta\PYZus{}B}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Ma3 = }\PY{l+s+si}{\PYZob{}}\PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  p\PYZus{}base/p\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}base\PYZus{}ratio}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Cp,base = }\PY{l+s+si}{\PYZob{}}\PY{n}{Cp\PYZus{}base}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{Total aerodynamic force per unit span:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Drag, D = }\PY{l+s+si}{\PYZob{}}\PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ N}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Lift, L = }\PY{l+s+si}{\PYZob{}}\PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ N}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{Aerodynamic coefficients:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  CL = }\PY{l+s+si}{\PYZob{}}\PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  CD = }\PY{l+s+si}{\PYZob{}}\PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  L/D = }\PY{l+s+si}{\PYZob{}}\PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Base PM angles: nu1 = }\PY{l+s+si}{\PYZob{}}\PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nu1\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, nu2 = }\PY{l+s+si}{\PYZob{}}\PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nu2\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Base Mach angles: mu1 = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, mu2 = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Base fan rays relative to +x: head = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{phi\PYZus{}wind}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg, tail = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{phi\PYZus{}base}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{np}\PY{o}{.}\PY{n}{arcsin}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{surface\PYZus{}forces} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}\PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{F\PYZus{}wind}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{/}\PY{n}{span}\PY{p}{,} \PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{F\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{/}\PY{n}{span}\PY{p}{,} \PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{F\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{/}\PY{n}{span}\PY{p}{]}\PY{p}{,}
+    \PY{n}{index}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Windward}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Leeward}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{D [N/m]}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L [N/m]}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+\PY{p}{)}
+\PY{n}{display}\PY{p}{(}\PY{n}{Markdown}\PY{p}{(}\PY{n}{surface\PYZus{}forces}\PY{o}{.}\PY{n}{round}\PY{p}{(}\PY{l+m+mi}{3}\PY{p}{)}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+\PY{n}{display}\PY{p}{(}\PY{n}{Image}\PY{p}{(}\PY{n}{filename}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{AE480Fig2.png}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{width}\PY{o}{=}\PY{l+m+mi}{1000}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Exact base-expansion state:
+  theta\_B = 22.025 deg
+  Ma3 = 10.9343
+  p\_base/p\_inf = 0.1448
+  Cp,base = -0.0133
+
+Total aerodynamic force per unit span:
+  Drag, D = 6030.456 N
+  Lift, L = 24850.705 N
+
+Aerodynamic coefficients:
+  CL = 0.13852
+  CD = 0.03362
+  L/D = 4.12087
+Base PM angles: nu1 = 82.621 deg, nu2 = 104.646 deg
+Base Mach angles: mu1 = 10.146 deg, mu2 = 5.247 deg
+Base fan rays relative to +x: head = -23.146 deg, tail = 3.778 deg
+    \end{Verbatim}
+
+    {\setlength{\tabcolsep}{14pt}
+\def\LTcaptype{none}
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Surface & Drag, $D'$ [N/m] & Lift, $L'$ [N/m] \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Windward & 5581.600 & 24176.600 \\
+Leeward  &  137.923 &  2631.720 \\
+Base     &  310.932 & -1957.590 \\
+\end{longtable}
+}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{HW2_files/HW2_7_2.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \section*{Task 2 -- Hypersonic-limit
+approximation}\label{task-2-hypersonic-limit-approximation}
+
+The geometry and force integration are unchanged. Compression uses the
+strong-shock, small-angle limits \[
+\beta_H=\frac{\gamma+1}{2}\alpha,\qquad
+C_{p,w,H}=\frac{4}{\gamma+1}\sin^2\beta_H,\qquad
+Ma_{w,H}=\frac{\sqrt{(\gamma-1)/(2\gamma)}}{\sin(\beta_H-\alpha)}.
+\] For each expansion through a positive angle \(\delta\) (in radians),
+\[
+\frac{1}{Ma_d}=\frac{1}{Ma_u}-\frac{\gamma-1}{2}\delta,\qquad
+\frac{p_d}{p_u}\simeq\left(\frac{Ma_u}{Ma_d}\right)^{2\gamma/(\gamma-1)}.
+\] The base expansion uses the hypersonic post-shock state and
+\(p_w/p_\infty\simeq[2\gamma/(\gamma+1)]Ma_\infty^2\sin^2\beta_H\).
+Expansion-face coefficients retain
+\(C_p=2(p/p_\infty-1)/(\gamma Ma_\infty^2)\); the leading-order windward
+coefficient above drops the finite-Mach subtraction
+\(2/(\gamma Ma_\infty^2)\). These are the asymptotic conventions
+implemented below, so the retained windward pressure ratio and
+leading-order \(C_p\) are not an exactly consistent finite-Mach pair.
+
+The comparison table reports absolute relative errors
+\(100|Q_H-Q_{ex}|/|Q_{ex}|\). At \(Ma_\infty=9.6\), the shock angle and
+windward \(C_p\) are underpredicted by 12.55\% and 12.86\%, whereas
+leeward \(C_p\) differs by only 0.53\%. The base expansion is less
+accurate: \(Ma_b\) rises from 10.93 to 23.18 and \(p_b/p_\infty\) falls
+from 0.1448 to 0.0060. Its \(C_p\) changes more modestly, from −0.01326
+to −0.01541, because pressure is already near the vacuum bound.
+
+Lift and drag are underpredicted by 13.84\% and 11.07\%, respectively.
+These similar errors partially cancel in the ratio: \[
+\frac{(L/D)_H}{(L/D)_{ex}}=\frac{1-0.138}{1-0.111} = 0.97.
+\] Consequently, \(L/D=3.99261\) is only 3.11\% low. The approximation
+meets a 5\% requirement for \(L/D\) at this condition, despite
+appreciably larger errors in the individual forces and base flow state.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{5}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{hypersonic\PYZus{}shock\PYZus{}state}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{)}\PY{p}{:}
+    \PY{n}{beta} \PY{o}{=} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{delta}
+    \PY{n}{M2n} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mi}{2} \PY{o}{*} \PY{n}{gamma}\PY{p}{)}\PY{p}{)}
+    \PY{n}{M2} \PY{o}{=} \PY{n}{M2n} \PY{o}{/} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{beta} \PY{o}{\PYZhy{}} \PY{n}{delta}\PY{p}{)}
+    \PY{n}{p\PYZus{}ratio} \PY{o}{=} \PY{p}{(}
+        \PY{l+m+mi}{2} \PY{o}{*} \PY{n}{gamma} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)}
+        \PY{o}{*} \PY{n}{M1}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}
+        \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{beta}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}
+    \PY{p}{)}
+
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{beta\PYZus{}rad}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{beta}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{beta\PYZus{}deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{beta}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{M2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{M2}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}ratio}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ratio}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{hypersonic\PYZus{}expansion\PYZus{}state}\PY{p}{(}\PY{n}{M1}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{delta}\PY{p}{)}\PY{p}{:}
+    \PY{n}{denominator} \PY{o}{=} \PY{l+m+mi}{1} \PY{o}{/} \PY{n}{M1} \PY{o}{\PYZhy{}} \PY{l+m+mf}{0.5} \PY{o}{*} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{delta}
+    \PY{k}{if} \PY{n}{denominator} \PY{o}{\PYZlt{}}\PY{o}{=} \PY{l+m+mi}{0}\PY{p}{:}
+        \PY{k}{raise} \PY{n+ne}{ValueError}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Expansion exceeds the finite\PYZhy{}Mach hypersonic PM limit.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n}{M2} \PY{o}{=} \PY{l+m+mi}{1} \PY{o}{/} \PY{n}{denominator}
+    \PY{n}{p\PYZus{}ratio} \PY{o}{=} \PY{p}{(}\PY{n}{M1} \PY{o}{/} \PY{n}{M2}\PY{p}{)} \PY{o}{*}\PY{o}{*} \PY{p}{(}\PY{l+m+mi}{2} \PY{o}{*} \PY{n}{gamma} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{)}
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{M2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{M2}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}ratio}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ratio}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{hypersonic\PYZus{}limit\PYZus{}coefficients}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}\PY{p}{:}
+\PY{+w}{    }\PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}Course Eqs. (33), (37), (48), (56), and (57).\PYZdq{}\PYZdq{}\PYZdq{}}
+    \PY{n}{wind} \PY{o}{=} \PY{n}{hypersonic\PYZus{}shock\PYZus{}state}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{alpha}\PY{p}{)}
+    \PY{n}{lee} \PY{o}{=} \PY{n}{hypersonic\PYZus{}expansion\PYZus{}state}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n+nb}{abs}\PY{p}{(}\PY{n}{theta\PYZus{}LE} \PY{o}{\PYZhy{}} \PY{n}{alpha}\PY{p}{)}\PY{p}{)}
+    \PY{n}{base} \PY{o}{=} \PY{n}{hypersonic\PYZus{}expansion\PYZus{}state}\PY{p}{(}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+    \PY{n}{p\PYZus{}base} \PY{o}{=} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{*} \PY{n}{base}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{c+c1}{\PYZsh{} Eq. (48) discards the finite\PYZhy{}Mach \PYZhy{}2/(gamma*Ma**2) term.}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{l+m+mi}{4} \PY{o}{/} \PY{p}{(}\PY{n}{gamma} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{coeff\PYZus{}from\PYZus{}pressure\PYZus{}ratio}\PY{p}{(}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{coeff\PYZus{}from\PYZus{}pressure\PYZus{}ratio}\PY{p}{(}\PY{n}{p\PYZus{}base}\PY{p}{,} \PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{p\PYZus{}base}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M3}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{base}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+
+\PY{n}{hyp\PYZus{}nom} \PY{o}{=} \PY{n}{hypersonic\PYZus{}limit\PYZus{}coefficients}\PY{p}{(}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+\PY{n}{Cp\PYZus{}wind\PYZus{}hyp} \PY{o}{=} \PY{n}{hyp\PYZus{}nom}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+\PY{n}{Cp\PYZus{}lee\PYZus{}hyp} \PY{o}{=} \PY{n}{hyp\PYZus{}nom}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+\PY{n}{Cp\PYZus{}base\PYZus{}hyp} \PY{o}{=} \PY{n}{hyp\PYZus{}nom}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+\PY{n}{p\PYZus{}base\PYZus{}hyp} \PY{o}{=} \PY{n}{hyp\PYZus{}nom}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+\PY{n}{aero\PYZus{}hyp} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}
+    \PY{n}{Cp\PYZus{}wind\PYZus{}hyp}\PY{p}{,} \PY{n}{Cp\PYZus{}lee\PYZus{}hyp}\PY{p}{,} \PY{n}{Cp\PYZus{}base\PYZus{}hyp}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma}
+\PY{p}{)}
+
+\PY{n}{comparison} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{[}
+            \PY{n}{wind}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{beta\PYZus{}deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+            \PY{n}{Cp\PYZus{}wind}\PY{p}{,}
+            \PY{n}{Cp\PYZus{}lee}\PY{p}{,}
+            \PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+            \PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+            \PY{n}{aero\PYZus{}coeff}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+        \PY{p}{]}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Hypersonic limit}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{[}
+            \PY{n}{hyp\PYZus{}nom}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{beta\PYZus{}deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+            \PY{n}{Cp\PYZus{}wind\PYZus{}hyp}\PY{p}{,}
+            \PY{n}{Cp\PYZus{}lee\PYZus{}hyp}\PY{p}{,}
+            \PY{n}{aero\PYZus{}hyp}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+            \PY{n}{aero\PYZus{}hyp}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+            \PY{n}{aero\PYZus{}hyp}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+        \PY{p}{]}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{n}{index}\PY{o}{=}\PY{p}{[}
+        \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{beta\PYZdl{} [deg]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{p,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}wind\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{p,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}lee\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}L\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}D\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}L/D\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{p}{]}\PY{p}{,}
+\PY{p}{)}
+
+\PY{n}{comparison}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Relative error [}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{=} \PY{p}{(}
+    \PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}
+        \PY{p}{(}\PY{n}{comparison}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Hypersonic limit}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{comparison}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{)}
+        \PY{o}{/} \PY{n}{comparison}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+    \PY{p}{)}
+    \PY{o}{*} \PY{l+m+mi}{100}
+\PY{p}{)}
+
+\PY{n}{display}\PY{p}{(}\PY{n}{Markdown}\PY{p}{(}\PY{n}{comparison}\PY{o}{.}\PY{n}{round}\PY{p}{(}\PY{l+m+mi}{4}\PY{p}{)}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+
+
+\PY{c+c1}{\PYZsh{} Optional detailed output for your report/checking}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Exact base state:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Ma3 = }\PY{l+s+si}{\PYZob{}}\PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  p\PYZus{}base/p\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}base\PYZus{}ratio}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Cp,base = }\PY{l+s+si}{\PYZob{}}\PY{n}{Cp\PYZus{}base}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{Hypersonic\PYZhy{}limit base state:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Ma3,H = }\PY{l+s+si}{\PYZob{}}\PY{n}{hyp\PYZus{}nom}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M3}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  p\PYZus{}base,H/p\PYZus{}inf = }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}base\PYZus{}hyp}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Cp,base,H = }\PY{l+s+si}{\PYZob{}}\PY{n}{Cp\PYZus{}base\PYZus{}hyp}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    {\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3108}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1216}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2703}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2973}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Hypersonic limit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Relative error {[}\%{]}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\beta\) {[}deg{]} & 17.8381 & 15.6 & 12.5467 \\
+\(C_{p,\mathrm{wind}}\) & 0.1383 & 0.1205 & 12.8557 \\
+\(C_{p,\mathrm{lee}}\) & -0.0082 & -0.0081 & 0.5342 \\
+\(C_L\) & 0.1385 & 0.1193 & 13.8419 \\
+\(C_D\) & 0.0336 & 0.0299 & 11.0743 \\
+\(L/D\) & 4.1209 & 3.9926 & 3.1124 \\
+\end{longtable}
+}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+Exact base state:
+  Ma3 = 10.9343
+  p\_base/p\_inf = 0.1448
+  Cp,base = -0.0133
+
+Hypersonic-limit base state:
+  Ma3,H = 23.1820
+  p\_base,H/p\_inf = 0.0060
+  Cp,base,H = -0.0154
+    \end{Verbatim}
+
+    \section*{Task 3 -- Standard Newtonian
+theory}\label{task-3-standard-newtonian-theory}
+
+\subsection*{Task 3a: Aerodynamic
+prediction}\label{task-3a-aerodynamic-prediction}
+
+Standard Newtonian theory sets \(C_{p,w}=2\sin^2\alpha=0.10\) on the
+exposed windward face and \(C_{p,\ell}=C_{p,b}=0\) on the shadowed
+faces. Only the windward force remains, giving \[
+C_L=2\sin^2\alpha\cos\alpha=0.09861,\qquad
+C_D=2\sin^3\alpha=0.02277,\qquad
+L/D=\cot\alpha=4.33148.
+\] The table below compares all three models. Newtonian theory predicts
+smaller lift and drag than both alternatives. Relative to the exact
+solution, its \(L/D\) is 5.11\% high, whereas the hypersonic-limit
+prediction is 3.11\% low. A close force ratio therefore does not imply
+equally accurate individual forces.
+
+\subsection*{Task 3b: Physical
+interpretation}\label{task-3b-physical-interpretation}
+
+For a surface inclined by \(\alpha\), the mass flux per area is
+\(\rho_\infty U_\infty\sin\alpha\). Removing the incident normal
+velocity \(U_\infty\sin\alpha\) gives
+\(p-p_\infty\approx\rho_\infty U_\infty^2\sin^2\alpha\). Division by
+\(q_\infty=\rho_\infty U_\infty^2/2\) yields \(C_p=2\sin^2\alpha\) and
+\(C_{p,max}=2\) at normal incidence.
+
+The model estimates integrated forces through momentum transfer without
+resolving detailed waves. It is useful here because the exposed-face
+loading dominates, but the model cannot predict shock angle, post-shock
+Mach number, or the leeward and base expansion suction. Omitting those
+suction forces also explains why its \(L/D\) differs from the reference
+result.
+
+For calorically perfect air at fixed \(\gamma=1.4\), the
+normal-shock-plus-stagnation high-Mach pressure coefficient tends to
+approximately 1.839. The value 2 is recovered in the additional limit
+\(\gamma\to1\); high Mach number alone does not make standard Newtonian
+pressures exact.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{6}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Exact, hypersonic approximation, and Newtonian model comparison}
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{exact\PYZus{}coefficients}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}\PY{p}{:}
+    \PY{n}{wind} \PY{o}{=} \PY{n}{shock\PYZus{}state}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{alpha}\PY{p}{)}
+    \PY{n}{lee} \PY{o}{=} \PY{n}{expansion\PYZus{}state}\PY{p}{(}\PY{n}{Ma}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n+nb}{abs}\PY{p}{(}\PY{n}{theta\PYZus{}LE} \PY{o}{\PYZhy{}} \PY{n}{alpha}\PY{p}{)}\PY{p}{)}
+    \PY{n}{base\PYZus{}relative} \PY{o}{=} \PY{n}{expansion\PYZus{}state}\PY{p}{(}\PY{n}{wind}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{M2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+    \PY{n}{p\PYZus{}base\PYZus{}ratio} \PY{o}{=} \PY{n}{wind}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}ratio}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{*} \PY{n}{base\PYZus{}relative}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{p\PYZus{}ratio}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+    \PY{n}{cp\PYZus{}w} \PY{o}{=} \PY{p}{(}\PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mf}{0.5} \PY{o}{*} \PY{n}{gamma} \PY{o}{*} \PY{n}{Ma}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{cp\PYZus{}lee} \PY{o}{=} \PY{p}{(}\PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mf}{0.5} \PY{o}{*} \PY{n}{gamma} \PY{o}{*} \PY{n}{Ma}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{cp\PYZus{}base} \PY{o}{=} \PY{p}{(}\PY{n}{p\PYZus{}base\PYZus{}ratio} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mf}{0.5} \PY{o}{*} \PY{n}{gamma} \PY{o}{*} \PY{n}{Ma}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{beta\PYZus{}deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{cp\PYZus{}w}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{cp\PYZus{}lee}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{p\PYZus{}ratio}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{wind}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lee}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{M2}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{cp\PYZus{}base}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{newtonian\PYZus{}coefficients}\PY{p}{(}\PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{)}\PY{p}{:}
+    \PY{k}{return} \PY{p}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{l+m+mi}{2} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{alpha}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{l+m+mf}{0.0}\PY{p}{\PYZcb{}}
+
+
+\PY{n}{exact\PYZus{}nom} \PY{o}{=} \PY{n}{exact\PYZus{}coefficients}\PY{p}{(}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+\PY{n}{hyp\PYZus{}nom} \PY{o}{=} \PY{n}{hypersonic\PYZus{}limit\PYZus{}coefficients}\PY{p}{(}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+\PY{n}{newt\PYZus{}nom} \PY{o}{=} \PY{n}{newtonian\PYZus{}coefficients}\PY{p}{(}\PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{)}
+\PY{n}{nominal\PYZus{}rows} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{k}{for} \PY{n}{name}\PY{p}{,} \PY{n}{model} \PY{o+ow}{in} \PY{p}{[}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{exact\PYZus{}nom}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Hypersonic limit}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{hyp\PYZus{}nom}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Newtonian}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{newt\PYZus{}nom}\PY{p}{)}\PY{p}{]}\PY{p}{:}
+    \PY{n}{forces} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}
+        \PY{n}{model}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{model}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{model}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{n}{Ma\PYZus{}inf}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma}
+    \PY{p}{)}
+    \PY{n}{nominal\PYZus{}rows}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Model}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{name}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Cp,wind}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{model}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Cp,lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{model}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Cp,base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{model}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{forces}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{forces}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L/D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{forces}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{)}
+\PY{n}{nominal\PYZus{}comparison} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{nominal\PYZus{}rows}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Model}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{display}\PY{p}{(}\PY{n}{Markdown}\PY{p}{(}\PY{n}{nominal\PYZus{}comparison}\PY{o}{.}\PY{n}{round}\PY{p}{(}\PY{l+m+mi}{5}\PY{p}{)}\PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    {\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2338}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1299}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1169}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1169}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1169}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cp,wind
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cp,lee
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cp,base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+CL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+CD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+L/D
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Exact & 0.13831 & -0.00816 & -0.01326 & 0.13852 & 0.03362 & 4.12087 \\
+Hypersonic limit & 0.12053 & -0.00812 & -0.01541 & 0.11935 & 0.02989 &
+3.99261 \\
+Newtonian & 0.10121 & 0 & 0 & 0.09861 & 0.02277 & 4.33148 \\
+\end{longtable}
+}
+
+    
+    \section*{Task 4 -- When are the simplified models
+adequate?}\label{task-4-when-are-the-simplified-models-adequate}
+
+The following calculations hold geometry and \(p_\infty\) fixed and use
+\(q_\infty=\gamma p_\infty M_\infty^2/2\) for each case. The Mach study
+uses \(\gamma=1.4\); the specific-heat-ratio study uses \(M_\infty=25\).
+Newtonian coefficients and \(L/D\) depend only on geometry. Low-Mach
+evaluations of the hypersonic model are also included because it helps
+to show failure of its asymptotic assumptions.
+
+\textbf{Figure 3.} Lift-to-drag ratio versus freestream Mach number
+(left) and absolute relative error against the exact solution (right),
+at \(\alpha=13^\circ\), \(\theta_{LE}=10^\circ\), and \(\gamma=1.4\).
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{7}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{Ma\PYZus{}list} \PY{o}{=} \PY{p}{[}\PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{,} \PY{l+m+mf}{7.5}\PY{p}{,} \PY{l+m+mf}{9.6}\PY{p}{,} \PY{l+m+mi}{15}\PY{p}{,} \PY{l+m+mi}{25}\PY{p}{]}
+\PY{n}{results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{k}{for} \PY{n}{M} \PY{o+ow}{in} \PY{n}{Ma\PYZus{}list}\PY{p}{:}
+    \PY{n}{exact} \PY{o}{=} \PY{n}{exact\PYZus{}coefficients}\PY{p}{(}\PY{n}{M}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+    \PY{n}{hyp} \PY{o}{=} \PY{n}{hypersonic\PYZus{}limit\PYZus{}coefficients}\PY{p}{(}\PY{n}{M}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+    \PY{n}{newt} \PY{o}{=} \PY{n}{newtonian\PYZus{}coefficients}\PY{p}{(}\PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{)}
+
+    \PY{n}{exact\PYZus{}force} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{n}{M}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma}\PY{p}{)}
+    \PY{n}{hyp\PYZus{}force} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{n}{M}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma}\PY{p}{)}
+    \PY{n}{newt\PYZus{}force} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{n}{M}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma}\PY{p}{)}
+
+    \PY{n}{results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{M}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{err\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{l+m+mi}{100} \PY{o}{*} \PY{n+nb}{abs}\PY{p}{(}\PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)} \PY{o}{/} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{err\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{l+m+mi}{100} \PY{o}{*} \PY{n+nb}{abs}\PY{p}{(}\PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)} \PY{o}{/} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{)}
+
+\PY{n}{summary} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{results}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s1}{Mach study summary:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{display}\PY{p}{(}
+    \PY{n}{Markdown}\PY{p}{(}
+        \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{summary}\PY{p}{)}
+        \PY{o}{.}\PY{n}{round}\PY{p}{(}\PY{l+m+mi}{4}\PY{p}{)}
+        \PY{o}{.}\PY{n}{rename}\PY{p}{(}
+            \PY{n}{columns}\PY{o}{=}\PY{p}{\PYZob{}}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Ma}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}Ma\PYZus{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{infty\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{L,}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{D,}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{L,}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{D,}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{L,}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{D,}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{err\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}Err\PYZcb{}}\PY{l+s+s2}{\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{err\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{\PYZpc{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}Err\PYZcb{}}\PY{l+s+s2}{\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+            \PY{p}{\PYZcb{}}
+        \PY{p}{)}
+        \PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    \PY{p}{)}
+\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Plot L/D comparison}
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{,} \PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{10}\PY{p}{,} \PY{l+m+mf}{4.5}\PY{p}{)}\PY{p}{)}
+
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Exact shock\PYZhy{}expansion}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{s\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Hypersonic limit}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZca{}\PYZhy{}.}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Newtonian}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}xscale}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{log}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}Ma\PYZus{}}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{infty\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}L/D\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{grid}\PY{p}{(}\PY{k+kc}{True}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.4}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{err\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{s\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Hyp limit relative error}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Ma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{summary}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{err\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZca{}\PYZhy{}.}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Newtonian relative error}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}xscale}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{log}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}Ma\PYZus{}}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{infty\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Relative error [}\PY{l+s+s1}{\PYZpc{}}\PY{l+s+s1}{]}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{grid}\PY{p}{(}\PY{k+kc}{True}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.4}\PY{p}{)}
+\PY{n}{ax}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{fig}\PY{o}{.}\PY{n}{suptitle}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Figure 3: L/D Comparison and Relative Errors}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{tight\PYZus{}layout}\PY{p}{(}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Specific\PYZhy{}heat ratio study at Ma = 25}
+\PY{n}{gamma\PYZus{}list} \PY{o}{=} \PY{p}{[}\PY{l+m+mf}{1.4}\PY{p}{,} \PY{l+m+mf}{1.3}\PY{p}{,} \PY{l+m+mf}{1.2}\PY{p}{,} \PY{l+m+mf}{1.1}\PY{p}{]}
+\PY{n}{ratio\PYZus{}results} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{k}{for} \PY{n}{gamma\PYZus{}local} \PY{o+ow}{in} \PY{n}{gamma\PYZus{}list}\PY{p}{:}
+    \PY{n}{exact} \PY{o}{=} \PY{n}{exact\PYZus{}coefficients}\PY{p}{(}\PY{l+m+mi}{25}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma\PYZus{}local}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+    \PY{n}{hyp} \PY{o}{=} \PY{n}{hypersonic\PYZus{}limit\PYZus{}coefficients}\PY{p}{(}\PY{l+m+mi}{25}\PY{p}{,} \PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{,} \PY{n}{gamma\PYZus{}local}\PY{p}{,} \PY{n}{theta\PYZus{}B}\PY{p}{)}
+    \PY{n}{newt} \PY{o}{=} \PY{n}{newtonian\PYZus{}coefficients}\PY{p}{(}\PY{n}{alpha}\PY{p}{,} \PY{n}{theta\PYZus{}LE}\PY{p}{)}
+    \PY{n}{exact\PYZus{}force} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{l+m+mi}{25}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma\PYZus{}local}\PY{p}{)}
+    \PY{n}{hyp\PYZus{}force} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{l+m+mi}{25}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma\PYZus{}local}\PY{p}{)}
+    \PY{n}{newt\PYZus{}force} \PY{o}{=} \PY{n}{aerodynamic\PYZus{}coefficients}\PY{p}{(}\PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}lee}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}base}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,} \PY{n}{Ma}\PY{o}{=}\PY{l+m+mi}{25}\PY{p}{,} \PY{n}{gamma}\PY{o}{=}\PY{n}{gamma\PYZus{}local}\PY{p}{)}
+    \PY{n}{ratio\PYZus{}results}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{gamma}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{gamma\PYZus{}local}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Cp\PYZus{}w\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Cp\PYZus{}w\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Cp\PYZus{}w\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{cp\PYZus{}w}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}exact}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{exact\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}hyp}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{hyp\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CL}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{CD}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+        \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D\PYZus{}newt}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{newt\PYZus{}force}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{L\PYZus{}D}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s1}{Specific\PYZhy{}heat\PYZhy{}ratio comparison at Ma = 25:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ratio\PYZus{}column\PYZus{}map} \PY{o}{=} \PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gamma}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{gamma\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Cp\PYZus{}w\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{p,w,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Cp\PYZus{}w\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{p,w,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Cp\PYZus{}w\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{p,w,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{L,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{D,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZdl{}\PYZus{}D\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D\PYZus{}exact}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}ex\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{L,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{D,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D\PYZus{}hyp}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}hyp\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CL\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{L,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{CD\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}C\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{D,}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}D\PYZus{}newt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}(L/D)\PYZus{}}\PY{l+s+s2}{\PYZob{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{text}\PY{l+s+si}{\PYZob{}newt\PYZcb{}}\PY{l+s+s2}{\PYZcb{}\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{\PYZcb{}}
+
+\PY{n}{display}\PY{p}{(}
+    \PY{n}{Markdown}\PY{p}{(}
+        \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{ratio\PYZus{}results}\PY{p}{)}
+        \PY{o}{.}\PY{n}{round}\PY{p}{(}\PY{l+m+mi}{4}\PY{p}{)}
+        \PY{o}{.}\PY{n}{rename}\PY{p}{(}\PY{n}{columns}\PY{o}{=}\PY{n}{ratio\PYZus{}column\PYZus{}map}\PY{p}{)}
+        \PY{o}{.}\PY{n}{to\PYZus{}markdown}\PY{p}{(}\PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+    \PY{p}{)}
+\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+Mach study summary:
+    \end{Verbatim}
+
+    {\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0495}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0742}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0742}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0813}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0777}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0777}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0848}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0813}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0813}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0883}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1131}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1166}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(M_\infty\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{L,\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{D,\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((L/D)_{\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{L,\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{D,\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((L/D)_{\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{L,\text{newt}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{D,\text{newt}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((L/D)_{\text{newt}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\% \text{Err}_{\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\% \text{Err}_{\text{newt}}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 0.2237 & 0.0673 & 3.3243 & 0.044 & 0.0508 & 0.8651 & 0.0986 & 0.0228
+& 4.3315 & 73.9764 & 30.2987 \\
+5 & 0.1689 & 0.0457 & 3.6939 & 0.1027 & 0.0363 & 2.8323 & 0.0986 &
+0.0228 & 4.3315 & 23.3243 & 17.26 \\
+7.5 & 0.147 & 0.0369 & 3.9826 & 0.1165 & 0.0315 & 3.703 & 0.0986 &
+0.0228 & 4.3315 & 7.0201 & 8.7613 \\
+9.6 & 0.1385 & 0.0336 & 4.1209 & 0.1193 & 0.0299 & 3.9926 & 0.0986 &
+0.0228 & 4.3315 & 3.1124 & 5.1108 \\
+15 & 0.1289 & 0.0302 & 4.2721 & 0.1203 & 0.0283 & 4.242 & 0.0986 &
+0.0228 & 4.3315 & 0.7062 & 1.3891 \\
+25 & 0.1231 & 0.0284 & 4.3295 & 0.1193 & 0.0276 & 4.3224 & 0.0986 &
+0.0228 & 4.3315 & 0.1636 & 0.0454 \\
+\end{longtable}
+}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{HW2_files/HW2_13_2.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+Specific-heat-ratio comparison at Ma = 25:
+    \end{Verbatim}
+
+    {\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0417}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0799}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0868}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0729}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0729}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0799}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0764}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0764}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0799}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0799}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0868}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(\gamma\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{p,w,\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{p,w,\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{p,w,\text{newt}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{L,\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{D,\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((L/D)_{\text{ex}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{L,\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{D,\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((L/D)_{\text{hyp}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{L,\text{newt}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(C_{D,\text{newt}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((L/D)_{\text{newt}}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1.4 & 0.1244 & 0.1205 & 0.1012 & 0.1231 & 0.0284 & 4.3295 & 0.1193 &
+0.0276 & 4.3224 & 0.0986 & 0.0228 & 4.3315 \\
+1.3 & 0.1193 & 0.1157 & 0.1012 & 0.1182 & 0.0273 & 4.3232 & 0.1146 &
+0.0265 & 4.3157 & 0.0986 & 0.0228 & 4.3315 \\
+1.2 & 0.1143 & 0.1109 & 0.1012 & 0.1132 & 0.0262 & 4.3135 & 0.1098 &
+0.0255 & 4.3064 & 0.0986 & 0.0228 & 4.3315 \\
+1.1 & 0.1093 & 0.1061 & 0.1012 & 0.1082 & 0.0252 & 4.2997 & 0.105 &
+0.0245 & 4.2945 & 0.0986 & 0.0228 & 4.3315 \\
+\end{longtable}
+}
+
+    
+    \subsection*{Task 4a: Mach-number
+trends}\label{task-4a-mach-number-trends}
+
+The exact \(L/D\) increases from 3.3243 at \(M_\infty=3\) to 4.3295 at
+25. The hypersonic prediction approaches it from below, with errors
+decreasing from 73.98\% to 0.16\%. Because of its simplifications,
+Newtonian theory is independent of \(Ma_\infty\) and remains at
+\(\cot13^\circ=4.3315\), and its error decreases from 30.30\% to 0.045\%
+over the sampled range.
+
+Increasing Mach number improves the strong-shock approximation and
+reduces the importance of finite-Mach terms. Expansion-face suction
+coefficients are bounded below by \(-2/(\gamma M_\infty^2)\), so their
+influence generally weakens relative to windward loading. When the
+windward force dominates, its magnitude cancels from \(L/D\), leaving
+approximately \(\cot\alpha\). This explains why the models can agree
+closely in \(L/D\) while differing in pressure and force magnitude.
+Small-angle and post-shock expansion approximations can still leave
+residual errors at fixed geometry and \(\gamma\).
+
+\subsection*{\texorpdfstring{Task 4b: Combined high-Mach and
+low-\(\gamma\)
+limit}{Task 4b: Combined high-Mach and low-\textbackslash gamma limit}}\label{task-4b-combined-high-mach-and-low-gamma-limit}
+
+At \(M_\infty=25\), decreasing \(\gamma\) from 1.4 to 1.1 reduces exact
+windward \(C_p\) from 0.1244 to 0.1093 and the hypersonic value from
+0.1205 to 0.1061. Both approach the Newtonian value 0.1012. In the
+strong-shock limit, the density ratio \((\gamma+1)/(\gamma-1)\) grows
+without bound as \(\gamma\to1\), and \(\beta_H\to\alpha\). Thus \[
+C_{p,w,H}=\frac{4}{\gamma+1}\sin^2\!\left(\frac{\gamma+1}{2}\alpha\right)\longrightarrow2\sin^2\alpha.
+\] The combined limits support Newtonian windward loading more closely
+than increasing Mach number at fixed \(\gamma\) alone.
+
+The finite-mach force ratio does not show monotonic convergence toward
+the Newtonian result as \(\gamma\) decreases: exact \(L/D\) falls from
+4.3295 to 4.2997, and the hypersonic value from 4.3224 to 4.2945, while
+Newtonian \(L/D\) stays at 4.3315. Residual leeward/base pressures and
+finite-Mach effects still affect the ratio. The pressure trend supports
+the asymptotic argument, but this finite-mach \(=25\) study is not the
+strict combined limit.
+
+\subsection*{Task 4c: Engineering
+recommendation}\label{task-4c-engineering-recommendation}
+
+For an allowable \(L/D\) error of \(\pm5\%\), the sampled results give:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+\(M_\infty\) & Hypersonic error {[}\%{]} & Newtonian error {[}\%{]} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 73.98 & 30.30 \\
+5 & 23.32 & 17.26 \\
+7.5 & 7.02 & 8.76 \\
+9.6 & 3.11 & 5.11 \\
+15 & 0.71 & 1.39 \\
+25 & 0.16 & 0.045 \\
+\end{longtable}
+}
+
+I would recommend the hypersonic-limit model over the tested range
+\(9.6\le M_\infty\le25\), supported by the \(M_\infty=\) 9.6, 15, and 25
+test case results. I would recommend the even simpler standard Newtonian
+theory over a tighter range of \(15\le M_\infty\le25\), supported by th
+\(M_\infty=\) 15 and 25 test cases. Newtonian theory narrowly fails at
+the nominal Mach 9.6 condition, so its likely Newtonian theory could be
+viable at mach numbers lower than \(M_\infty=15\) too, but locating
+precise thresholds would require a finer sweep. Use the full
+shock--expansion model at all lower sampled Mach numbers to ensure
+accuracy in calculations. Finally, note that these recommendations apply
+to \(L/D\) for this geometry and \(\gamma=1.4\), relative to the stated
+inviscid perfect-gas reference. They do not establish 5\% accuracy for
+individual pressures, lift, or drag.
+
+\textbf{Atmospheric reference:} NOAA, NASA, and USAF, \emph{U.S.
+Standard Atmosphere, 1976}, U.S. Government Printing Office (1976),
+evaluated using \texttt{ussa1976}.
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}
