@@ -92,23 +92,8 @@ Both solutions smoothly approach unity well before $\eta = 15$, confirming that 
 
 \section*{Task 2: Dimensional Velocity and Temperature Profiles}
 
-At the specified edge state ($\rho_e = 0.01562\text{ kg/m}^3$, $a_e = 299.33\text{ m/s}$, $U_e = 1496.66\text{ m/s}$, $T_{0,e} = 1343.0\text{ K}$, and $x = 5.134\text{ mm}$), self-similar solutions are mapped to physical wall-normal coordinates $y$ via \cref{eq:dim_transform} for three wall conditions: adiabatic, isothermal $T_w/T_e = 4$, isothermal $T_w/T_e = 8$. Converged wall parameters and physical boundary-layer thicknesses are listed in \cref{tab:task2_dim}, with dimensional temperature and velocity profiles shown in \cref{fig:task2_temp,fig:task2_vel}.
+At the specified edge state ($\rho_e = 0.01562\text{ kg/m}^3$, $a_e = 299.33\text{ m/s}$, $U_e = 1496.66\text{ m/s}$, $T_{0,e} = 1338\text{ K}$, and $x = 5.131\text{ mm}$), self-similar solutions are mapped to physical wall-normal coordinates $y$ via \cref{eq:dim_transform} for three wall conditions: adiabatic, isothermal $T_w/T_e = 4$, isothermal $T_w/T_e = 8$. Converged dimensional temperature and velocity profiles are shown in \cref{fig:task2_temp,fig:task2_vel}.
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption{Converged wall parameters and dimensional boundary-layer thicknesses for Task 2 analysis.}
-  \label{tab:task2_dim}
-  \begin{tabular}{lccccc}
-    \toprule
-    Wall Condition & $f''(0)$ & $g(0) = T_w/T_e$ & $g'(0)$ & $T_w\text{ (K)}$ \\
-    \midrule
-    Isothermal ($T_w/T_e = 4$) & $0.58087$ & $4.00000$ & $+0.74600$ & $892.0$ \\
-    Adiabatic ($g'(0) = 0$)    & $0.60035$ & $5.20624$ & $0.00000$  & $1161.0$ \\
-    Isothermal ($T_w/T_e = 8$) & $0.64095$ & $8.00000$ & $-1.48204$ & $1784.0$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \begin{figure}[htbp]
   \centering
@@ -124,12 +109,11 @@ At the specified edge state ($\rho_e = 0.01562\text{ kg/m}^3$, $a_e = 299.33\tex
   \label{fig:task2_vel}
 \end{figure}
 
-Because static pressure is constant across the boundary layer ($p = p_e$), the ideal-gas law dictates $\rho_e/\rho = T/T_e = g(\eta)$. Increasing the wall temperature from $T_w/T_e = 4$ to $8$ reduces near-wall gas density and expands the vertical coordinate mapping $dy \propto g(\eta)\,d\eta$. Consequently, the physical velocity boundary-layer thickness grows (from $0.892\text{ mm}$ to $1.284\text{ mm}$), reducing the dimensional wall velocity gradient $\partial u/\partial y|_w$ even though $f''(0)$ increases slightly in similarity space.
+Because static pressure is constant across the boundary layer ($p = p_e$), the ideal-gas law dictates $\rho_e/\rho = T/T_e = g(\eta)$. Increasing the wall temperature from $T_w/T_e = 4$ to $8$ reduces near-wall gas density and expands the vertical coordinate mapping $dy \propto g(\eta)\,d\eta$. Consequently, the physical velocity boundary-layer thickness grows, reducing the dimensional wall velocity gradient $\partial u/\partial y|_w$ even though $f''(0)$ increases slightly in similarity space.
 
- For the cooled wall ($T_w = 892\text{ K} < T_{aw} = 1161\text{ K}$), $T(y)$ exhibits a distinct non-monotonic interior peak of $T_{\max} \approx 958\text{ K}$ at $y \approx 0.15\text{ mm}$ ($\eta \approx 0.54$) before decaying to $T_e = 223\text{ K}$. Viscous dissipation $(\mu (\partial u/\partial y)^2)$ generates intense thermal energy within the lower shear layer; because the wall is held below $T_{aw}$, heat conducts simultaneously into the cold wall ($\partial T/\partial y|_w > 0$) and outward toward the cold freestream ($\partial T/\partial y < 0$ for $y > 0.15\text{ mm}$). By contrast, for $T_w/T_e = 8$ ($T_w > T_{aw}$) and the adiabatic wall, $T(y)$ decreases monotonically from the wall to the edge.
+ For the cooled wall ($T_w = 892\text{ K} < T_{aw} = 1161\text{ K}$), $T(y)$ exhibits a distinct non-monotonic interior peak of $T_{\max} \approx 910\text{ K}$ at $y \approx 0.077\text{ mm}$ ($\eta \approx 0.262$) before decaying to $T_e = 223\text{ K}$. Viscous dissipation $(\mu (\partial u/\partial y)^2)$ generates intense thermal energy within the lower shear layer; because the wall is held below $T_{aw}$, heat conducts simultaneously into the cold wall ($\partial T/\partial y|_w > 0$) and outward toward the cold freestream ($\partial T/\partial y < 0$ for $y > 0.077\text{ mm}$). By contrast, for $T_w/T_e = 8$ ($T_w > T_{aw}$) and the adiabatic wall, $T(y)$ decreases monotonically from the wall to the edge.
  
- Finally, because $\text{Pr} = 0.72 < 1$, thermal diffusion outpaces momentum diffusion
- slightly, redistributing total enthalpy across streamlines. For the adiabatic and $T_w/T_e = 4$ cases, viscous work done by faster inner layers on adjacent outer layers produces a slight stagnation temperature overshoot ($T_0(y) > T_{0,e} = 1343\text{ K}$) in the outer boundary layer to conserve integrated total enthalpy flux.
+ Finally, because $\text{Pr} = 0.72 < 1$, thermal diffusion outpaces momentum diffusion slightly, redistributing total enthalpy across streamlines. For the adiabatic and $T_w/T_e=4$ cases, viscous work and heat conduction redistribute total enthalpy across the boundary layer, producing a slight interior stagnation-temperature overshoot above $T_{0,e}=1338$ K.
 
 \section*{Task 3: Mach Number Sweep}
 
@@ -148,10 +132,10 @@ Quantitative results are compiled in \cref{tab:task3_mach}, while the self-simil
     \toprule
     $\text{Ma}_e$ & $f''(0)$ & $g_{aw} = T_{aw}/T_e$ & $T_{aw}\text{ (K)}$ & $C_w = g_{aw}^{\sigma - 1}$ & $C_f\sqrt{Re_{e,x}}$ \\
     \midrule
-    2  & $0.49004$ & $1.67316$ & $373.1$  & $0.87923$ & $\mathbf{0.60930}$ \\
-    5  & $0.60035$ & $5.20624$ & $1161.0$ & $0.66208$ & $\mathbf{0.56209}$ \\
-    10 & $0.84003$ & $17.82402$ & $3974.8$ & $0.48692$ & $\mathbf{0.57845}$ \\
-    15 & $1.10665$ & $38.85358$ & $8664.3$ & $0.40081$ & $\mathbf{0.62729}$ \\
+    2  & $0.50921$ & $1.67638$  & $373.8$  & $0.87883$ & $0.63287$ \\
+    5  & $0.60035$ & $5.20624$  & $1161.0$ & $0.66202$ & $0.56206$ \\
+    10 & $0.70797$ & $17.76311$ & $3961.2$ & $0.48710$ & $0.48770$ \\
+    15 & $0.78286$ & $38.66273$ & $8621.8$ & $0.40103$ & $0.44399$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -163,7 +147,17 @@ Quantitative results are compiled in \cref{tab:task3_mach}, while the self-simil
   \label{fig:task3_profiles}
 \end{figure}
 
-Increasing $\text{Ma}_e$ intensifies the viscous dissipation source term $\text{Pr}\,C(\gamma-1)\text{Ma}_e^2(f'')^2$, causing $g_{aw}$ quadratic scaling with Mach number (reaching $g_{aw} = 38.85$ at $\text{Ma}_e = 15$). Because $C = g^{\sigma-1} = g^{-0.25}$ decreases near the hot wall, the momentum equation $(g^{-0.25}f'')' + f f'' = 0$ requires a steeper similarity velocity slope $f''(0)$ at the wall to balance outer momentum transport, shifting the $f'(\eta)$ curves toward fuller near-wall shapes in $\eta$-space. In the skin-friction relation $C_f\sqrt{Re_{e,x}} = \sqrt{2}\,g_{aw}^{-0.25}f''(0)$, the decrease in the Chapman--Rubesin factor $g_{aw}^{-0.25}$ initially outweighs the rise in $f''(0)$ between $\text{Ma}_e = 2$ and $5$ (dropping $C_f\sqrt{Re_{e,x}}$ from $0.6093$ to $0.5621$), whereas for $\text{Ma}_e \ge 5$ the rapid growth of $f''(0)$ dominates, causing $C_f\sqrt{Re_{e,x}}$ to increase slightly to $0.6273$ at $\text{Ma}_e = 15$. 
+Increasing $\text{Ma}_e$ strengthens viscous dissipation, raising the
+adiabatic wall temperature ratio from $g_{aw}=1.6764$ at $\text{Ma}_e=2$
+to $38.6627$ at $\text{Ma}_e=15$. The temperature profiles show increasingly
+strong near-wall heating while approaching $T/T_e=1$ at the edge.
+The nondimensional velocity profiles become fuller in similarity
+space, with $f''(0)$ increasing from $0.50921$ to $0.78286$.
+However, the decrease in the Chapman--Rubesin parameter
+$C_w=g_{aw}^{-0.25}$ outweighs this increase in wall slope.
+Consequently, $C_f\sqrt{Re_{e,x}}=\sqrt{2}\,C_w f''(0)$ decreases
+monotonically from $0.63287$ to $0.44399$ across the Mach-number
+sweep. Because $Re_{e,x}$ is fixed, $C_f$ also decreases.
 
 \section*{Task 4: Insulated and Isothermal Wall Stanton Numbers}
 
@@ -182,28 +176,21 @@ The derivative $dg'(0)/dg_w|_{g_w = g_{aw}}$ is approximated via one-sided finit
 \begin{equation}
 \left.\frac{dg'(0)}{dg_w}\right|_{g_w = g_{aw}} \approx \frac{g'(0; g_{aw}) - g'(0; g_{aw} - \epsilon)}{\epsilon} = -\frac{g'(0; g_{aw} - \epsilon)}{\epsilon} \implies \left.\text{St}\sqrt{Re_{e,x}}\right|_{\text{ad}} \approx \frac{g_{aw}^{\sigma-1}}{\sqrt{2}\,\text{Pr}}\frac{g'(0; g_{aw}-\epsilon)}{\epsilon}
 \end{equation}
-Testing $\epsilon \in \{10^{-2}, 10^{-3}, 10^{-4}\}$ confirms 5-digit convergence (e.g., at $\text{Ma}_e = 5$, $\text{St}\sqrt{Re_{e,x}}|_{\text{ad}} = 0.34843, 0.34841, 0.34841$). Using $\epsilon = 10^{-3}$ for the insulated limit alongside exact evaluations of \cref{eq:st_def} for isothermal walls $T_w/T_e \in \{1, 2, 4, 6\}$, the resulting scaled Stanton numbers and wall heat-flux directions ($q_w = -k_w \partial T/\partial y|_w \propto -g'(0)$) are summarized in \cref{tab:task4_st} and plotted in \cref{fig:task4_st}.
+Testing $\epsilon \in \{10^{-3}, 10^{-4}, 10^{-5}\}$ confirms 4-digit convergence. Using $\epsilon = 10^{-3}$ for the insulated limit alongside exact evaluations of \cref{eq:st_def} for isothermal walls $T_w/T_e \in \{1, 2, 4, 6\}$, the resulting scaled Stanton numbers are summarized in \cref{tab:task4_st} and plotted in \cref{fig:task4_st}.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Scaled Stanton numbers $\text{St}\sqrt{Re_{e,x}}$ (top) and converged wall temperature gradients $g'(0)$ with heat-transfer direction (bottom) across $\text{Ma}_e$ and $T_w/T_e$.}
+  \caption{Scaled Stanton numbers $\text{St}\sqrt{Re_{e,x}}$ }
   \label{tab:task4_st}
   \begin{tabular}{cccccc}
     \toprule
     $\text{Ma}_e$ & Insulated Limit ($T_w \to T_{aw}$) & $T_w/T_e = 1$ & $T_w/T_e = 2$ & $T_w/T_e = 4$ & $T_w/T_e = 6$ \\
     \midrule
-    \multicolumn{6}{c}{\textit{Scaled Stanton Number} $\text{St}\sqrt{Re_{e,x}}$} \\
-    2  & $\mathbf{0.37698}$ & $0.38866$ & $0.37241$ & $0.35479$ & $0.34353$ \\
-    5  & $\mathbf{0.34841}$ & $0.37888$ & $0.36795$ & $0.35361$ & $0.34394$ \\
-    10 & $\mathbf{0.35789}$ & $0.35268$ & $0.36270$ & $0.36544$ & $0.36462$ \\
-    15 & $\mathbf{0.38800}$ & $0.32639$ & $0.35634$ & $0.37728$ & $0.38534$ \\
-    \midrule
-    \multicolumn{6}{c}{\textit{Wall Temperature Gradient} $g'(0)$ \textit{and Direction of Heat Flow}} \\
-    2  & $0.00000$ (Zero flux) & $+0.26604$ (Into wall) & $-0.14568$ (\textbf{Out of wall}) & $-1.17435$ (\textbf{Out of wall}) & $-2.32775$ (\textbf{Out of wall}) \\
-    5  & $0.00000$ (Zero flux) & $+1.62270$ (Into wall) & $+1.40468$ (Into wall) & $+0.74600$ (Into wall) & $-0.43854$ (\textbf{Out of wall}) \\
-    10 & $0.00000$ (Zero flux) & $+6.04224$ (Into wall) & $+6.82807$ (Into wall) & $+7.10726$ (Into wall) & $+6.94246$ (Into wall) \\
-    15 & $0.00000$ (Zero flux) & $+12.58777$ (Into wall) & $+15.59571$ (Into wall) & $+18.43106$ (Into wall) & $+19.65521$ (Into wall) \\
+    2  & $0.3928$ & $0.4056$ & $0.3880$ & $0.3670$ & $0.3536$ \\
+    5  & $0.3506$ & $0.3852$ & $0.3734$ & $0.3576$ & $0.3467$ \\
+    10 & $0.3050$ & $0.3490$ & $0.3437$ & $0.3353$ & $0.3287$ \\
+    15 & $0.2778$ & $0.3223$ & $0.3195$ & $0.3147$ & $0.3108$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -223,10 +210,14 @@ Testing $\epsilon \in \{10^{-2}, 10^{-3}, 10^{-4}\}$ confirms 5-digit convergenc
   \label{fig:anderson}
 \end{figure}
 
-By Fourier's law, heat flows into the solid wall from the gas when $\partial T/\partial y|_w > 0$ and out of the wall into the gas when $\partial T/\partial y|_w < 0$. Specifically, heat flows out of the wall into the gas for $\text{Ma}_e = 2$ with $T_w/T_e \in \{2, 4, 6\}$ (since $g_{aw} = 1.673 < g_w$) and for $\text{Ma}_e = 5$ with $T_w/T_e = 6$ (since $g_{aw} = 5.206 < 6$), and flows into the wall for all remaining isothermal cases in \cref{tab:task4_st}. Despite this reversal in heat-flux direction, $\text{St}\sqrt{Re_{e,x}}$ remains strictly positive across all cases because it is defined as a transfer conductance normalized by $(T_{aw} - T_w)$: whenever $T_w > T_{aw}$, both $g'(0)$ and $(g_{aw} - g_w)$ become negative, canceling signs so that $\text{St} > 0$. Thus, a positive Stanton number measures the magnitude of the heat-transfer coefficient, whereas the sign of $(T_{aw} - T_w)$ dictates the physical direction of heat flow.
-
-Consistent with Reynolds' analogy ($\text{St} \approx C_f / (2\,\text{Pr}^{2/3})$), the insulated-wall Stanton number curve mirrors the $C_f\sqrt{Re_{e,x}}$ trend from Task 3, satisfying $\text{St}\sqrt{Re_{e,x}} / (C_f\sqrt{Re_{e,x}}) \approx 0.619 \approx \frac{1}{2}\text{Pr}^{-2/3}$. At low-to-moderate Mach numbers ($\text{Ma}_e \le 5$), cooling the wall (lowering $T_w/T_e$) increases $\text{St}\sqrt{Re_{e,x}}$ because higher near-wall density increases the Chapman--Rubesin parameter $C_w = g_w^{-0.25}$, matching the classical ordering of the $T_w/T_e$ curves in Van Driest\cite{van_driest_1952} and Anderson\cite{anderson_1989} in \cref{fig:anderson}. At extreme Mach numbers ($\text{Ma}_e \ge 10$) under the fixed power-law exponent $\sigma = 0.75$, extreme cold-wall density gradients slightlyinvert the curve ordering relative to Sutherland-viscosity charts, while the overall magnitude $\text{St}\sqrt{Re_{e,x}} \approx 0.33\text{--}0.39$ remains in close agreement with classical laminar compressible boundary-layer theory.
-
+By Fourier's law, heat flows into the solid wall from the gas when $\partial T/\partial y|_w > 0$ and out of the wall into the gas when $\partial T/\partial y|_w < 0$. Specifically, heat flows out of the wall into the gas for $\text{Ma}_e = 2$ with $T_w/T_e \in \{2, 4, 6\}$ (since $g_{aw} = 1.676 < g_w$) and for $\text{Ma}_e = 5$ with $T_w/T_e = 6$ (since $g_{aw} = 5.206 < 6$), and flows into the wall for all remaining isothermal cases in \cref{tab:task4_st}. Despite this reversal in heat-flux direction, $\text{St}\sqrt{Re_{e,x}}$ remains strictly positive across all cases because it is defined as a transfer conductance normalized by $(T_{aw} - T_w)$: whenever $T_w > T_{aw}$, both $g'(0)$ and $(g_{aw} - g_w)$ become negative, canceling signs so that $\text{St} > 0$. Thus, a positive Stanton number measures the magnitude of the heat-transfer coefficient, whereas the sign of $(T_{aw} - T_w)$ dictates the physical direction of heat flow. For all Mach numbers considered, decreasing the prescribed wall
+temperature ratio $T_w/T_e$ increases $St\sqrt{Re_{e,x}}$.
+Increasing $\text{Ma}_e$ decreases the Stanton parameter for both the
+insulated-wall limit and all four isothermal wall conditions.
+The differences among the isothermal curves narrow as Mach number
+increases. These qualitative trends agree with the results of
+Van Driest~[2] and Anderson~[1] reproduced in Fig.~6, although exact
+numerical agreement is not expected when the viscosity models differ.
 \newpage
 
 \begin{thebibliography}{9}
