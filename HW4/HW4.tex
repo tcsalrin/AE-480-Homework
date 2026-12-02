@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+
+% ---------- Core layout & geometry ----------
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[svgnames]{xcolor}
+
+% ---------- Hyperlinks ----------
+\usepackage[
+  breaklinks=true,
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue
+]{hyperref}
+
+% ---------- Compact Spacing Controls ----------
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+
+% Allow floats to take up to 85% of the page to prevent whitespace gaps
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.80}
+
+% Helper macro for placeholder figure boxes (replace with \includegraphics once figures are uploaded)
+\newcommand{\figplaceholder}[1]{%
+  \fbox{\parbox{0.86\linewidth}{\centering\vspace{2.2em}\textit{#1}\vspace{2.2em}}}%
+}
+
+% ---------- Title Metadata ----------
+\title{\vspace{-1.5em}\Large\textbf{AE 480 HW 4: Reacting Boundary Layers and Stagnation-Point Heating}\vspace{-0.6em}}
+\author{\textbf{Tyler C. Salrin}}
+\date{\vspace{-0.4em}\small December 4, 2026\vspace{-1.0em}}
+
+\begin{document}
+\maketitle
+
+This report investigates the effects of gas-phase chemistry and surface catalysis on laminar stagnation-point heating for a spherical vehicle with nose radius $R_n = 0.48\text{ m}$ entering at Mach $28.56$ and an altitude of $61.24\text{ km}$. Using Local Heat Transfer Simulation (LHTS), Turchi et al.~\cite{turchi_2021} linked this flight condition to an equivalent stagnation-region test in the VKI Plasmatron. Following that study, the prescribed boundary-layer edge conditions and inviscid stagnation-point velocity gradient are $p_e = 20{,}000\text{ Pa}$, $T_e = 7720\text{ K}$, and $a = (\mathrm{d}u_e/\mathrm{d}s)_{s=0} \simeq 6000\text{ s}^{-1}$. Simulations are performed with BLAST~\cite{lanza_2026} using a neutral five-species air mixture ($\mathrm{N}_2, \mathrm{O}_2, \mathrm{NO}, \mathrm{N}, \mathrm{O}$) in thermal equilibrium (single temperature), with identical equilibrium edge composition across all cases, an isothermal wall at $T_w = 2000\text{ K}$ with zero net mass transfer, radiation neglected, and thermal diffusion disabled.
+
+Let $s$ denote distance along the surface, $n$ distance normal to the wall into the gas, and $r(s)$ the distance from the surface to the symmetry axis, with corresponding velocity components $u$ and $v$. Near the nose, the steady, axisymmetric, reacting laminar boundary-layer equations are:
+\begin{align}
+\partial_s(r\rho u) + \partial_n(r\rho v) &= 0, \label{eq:continuity} \\
+\rho(u\,\partial_s u + v\,\partial_n u) &= -\frac{\mathrm{d}p_e}{\mathrm{d}s} + \partial_n(\mu\,\partial_n u), \qquad \partial_n p = 0 \implies p = p_e(s), \label{eq:momentum} \\
+\rho(u\,\partial_s h + v\,\partial_n h) &= u\frac{\mathrm{d}p_e}{\mathrm{d}s} + \mu(\partial_n u)^2 - \partial_n q_n, \label{eq:energy} \\
+\rho(u\,\partial_s Y_k + v\,\partial_n Y_k) &= -\partial_n J_k + \dot{\omega}_k, \label{eq:species}
+\end{align}
+where $\mathrm{d}p_e/\mathrm{d}s = -\rho_e u_e (\mathrm{d}u_e/\mathrm{d}s)$ and BLAST solves the regular stagnation-point limit. Thermochemical and transport properties are evaluated via Mutation++~\cite{scoggins_2020} using $p = \rho R_{\mathrm{mix}} T$, $h = \sum_k Y_k h_k(T)$, and $\sum_k Y_k = 1$. For finite-rate gas chemistry, BLAST employs the five-reaction \texttt{air5\_Park} mechanism~\cite{park_1993,park_2001}, whereas for local chemical equilibrium the species mass fractions are determined from $(T, p)$ and the edge elemental composition.
+
+With thermal diffusion disabled, the normal diffusive mass fluxes (positive into the gas, in $\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$) and the normal heat flux are:
+\begin{equation}
+J_i = -\rho\sum_j \mathcal{D}_{ij}\,\partial_n X_j \quad \left(\sum_i J_i = 0\right), \qquad q_n = \underbrace{-\lambda\,\partial_n T}_{q_{n,\mathrm{cond}}} + \underbrace{\sum_k h_k J_k}_{q_{n,\mathrm{diff}}}. \label{eq:fluxes}
+\end{equation}
+BLAST reports wall heating as positive toward the wall, such that $q_w = -q_n|_w = q_{\mathrm{cond}} + q_{\mathrm{diff}}$ in $\text{W}\,\text{m}^{-2}$, while reported $J_{k,w}$ remain positive into the gas. At the wall, $u = v = 0$ and $T = T_w = 2000\text{ K}$; at the edge, $u \to u_e(s)$, $T \to T_e$, and $Y_k \to Y_{k,e}$. Four combinations of gas chemistry and wall boundary condition are examined, as summarized in Table~\ref{tab:cases}. For Case~D, surface recombination ($2\mathrm{O} \to \mathrm{O}_2$, $2\mathrm{N} \to \mathrm{N}_2$) is modeled via the gamma model with $\gamma_{\mathrm{O}} = \gamma_{\mathrm{N}} = 0.5$:
+\begin{equation}
+\dot{m}''_{A,\mathrm{surf}} = -\gamma_A \rho_{A,w}\sqrt{\frac{R_u T_w}{2\pi M_A}}, \qquad \dot{m}''_{A_2,\mathrm{surf}} = -\dot{m}''_{A,\mathrm{surf}}. \label{eq:gamma_model}
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Summary of gas-phase chemistry and wall boundary-condition cases.}
+  \label{tab:cases}
+  \begin{tabular}{clll}
+    \toprule
+    Case & Gas Chemistry & Wall Model & Species Condition at the Wall \\
+    \midrule
+    A & Equilibrium & Equilibrium & $Y_{k,w} = Y_k^{\mathrm{eq}}(T_w, p_e)$ \\
+    B & Finite rate & Equilibrium & $Y_{k,w} = Y_k^{\mathrm{eq}}(T_w, p_e)$ \\
+    C & Finite rate & Noncatalytic & $J_{k,w} = 0$ for every species \\
+    D & Finite rate & Catalytic & $J_{k,w} = \dot{m}''_{k,\mathrm{surf}}$ ($\gamma_{\mathrm{O}} = \gamma_{\mathrm{N}} = 0.5$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Task 1: Equilibrium and Finite-Rate Gas Chemistry}
+
+Cases~A (equilibrium gas) and~B (finite-rate gas) are simulated with the equilibrium wall condition $Y_{k,w} = Y_k^{\mathrm{eq}}(T_w, p_e)$. Profiles are exported via \texttt{extract\_profiles.py} and plotted against the reconstructed dimensional wall-normal distance $n$ (placed on the vertical axis) in Figure~\ref{fig:task1_profiles}.
+
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.90\linewidth]{fig_task1_profiles.pdf}
+  \figplaceholder{Figure 1: Case A vs.\ Case B dimensional temperature $T(n)$ and species mass fractions $Y_k(n)$ ($\mathrm{N}_2, \mathrm{O}_2, \mathrm{NO}, \mathrm{N}, \mathrm{O}$) with $n$ on the vertical axis.}
+  \caption{Comparison of Case~A (equilibrium gas) and Case~B (finite-rate gas) profiles against dimensional wall-normal distance $n$: temperature $T$ and species mass fractions $Y_k$ for $\mathrm{N}_2$, $\mathrm{O}_2$, $\mathrm{NO}$, $\mathrm{N}$, and $\mathrm{O}$.}
+  \label{fig:task1_profiles}
+\end{figure}
+
+\noindent\textbf{Wall and Edge Verification:} [Verify that both Case~A and Case~B satisfy $T(0) = 2000\text{ K}$, $T(n_{\max}) = 7720\text{ K}$, and identical wall and edge species mass fractions $Y_{k,w}$ and $Y_{k,e}$. Report key edge/wall values to 3--4 significant figures.]
+
+\noindent\textbf{Interior Profile Differences and Physical Interpretation:} [Identify which species differ most between Cases~A and~B and at what wall-normal locations $n$. Explain how the interior profiles can diverge significantly even though the wall and edge compositions match, referencing the Damk\"ohler number $\mathrm{Da} = \tau_{\mathrm{tr}}/\tau_{\mathrm{chem}}$ and finite-rate recombination/dissociation lags across the thermal boundary layer.]
+
+\section*{Task 2: Noncatalytic and Catalytic Walls}
+
+\noindent\textbf{Pre-Run Predictions:} [Before inspecting the numerical output for Cases~C and~D, state your predictions for: (i) the signs of $J_{k,w}$ and the pairwise mass balances for $\mathrm{O}/\mathrm{O}_2$ and $\mathrm{N}/\mathrm{N}_2$ in Case~C (noncatalytic) versus Case~D (catalytic); and (ii) the expected wall flux $J_{\mathrm{NO},w}$ for $\mathrm{NO}$ in both cases.]
+
+Cases~C and~D are evaluated with finite-rate gas chemistry, and the resulting wall mass fractions $Y_{k,w}$ and wall diffusive fluxes $J_{k,w}$ are compiled in Table~\ref{tab:task2_wall_fluxes}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Wall species mass fractions $Y_{k,w}$ and diffusive mass fluxes $J_{k,w}$ ($\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$, positive into the gas) for Cases~C and~D.}
+  \label{tab:task2_wall_fluxes}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Case C (Noncatalytic)} & \multicolumn{2}{c}{Case D (Catalytic)} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+    Species & $Y_{k,w}$ & $J_{k,w}$ ($\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$) & $Y_{k,w}$ & $J_{k,w}$ ($\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$) \\
+    \midrule
+    $\mathrm{N}_2$ & [--] & [--] & [--] & [--] \\
+    $\mathrm{O}_2$ & [--] & [--] & [--] & [--] \\
+    $\mathrm{NO}$   & [--] & [--] & [--] & [--] \\
+    $\mathrm{N}$    & [--] & [--] & [--] & [--] \\
+    $\mathrm{O}$    & [--] & [--] & [--] & [--] \\
+    \midrule
+    $\sum_k$        & [--] & [--] & [--] & [--] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{Comparison with Predictions and Mass Balance Check:} [Compare your pre-run predictions with Table~\ref{tab:task2_wall_fluxes}. Verify the pairwise mass balances ($J_{\mathrm{O},w} + J_{\mathrm{O}_2,w}$ and $J_{\mathrm{N},w} + J_{\mathrm{N}_2,w}$) and report $\sum_k J_{k,w}$ as a numerical check of total mass conservation at the wall.]
+
+\section*{Task 3: Stagnation-Point Heating}
+
+The conductive ($q_{\mathrm{cond}}$), diffusive ($q_{\mathrm{diff}}$), and total ($q_w = q_{\mathrm{cond}} + q_{\mathrm{diff}}$) wall heat-flux components for Cases~A--D are reported in Table~\ref{tab:task3_heatflux}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Wall heat-flux components for Cases~A--D (positive toward the wall, reported to 3--4 significant figures).}
+  \label{tab:task3_heatflux}
+  \begin{tabular}{lccc}
+    \toprule
+    Case & $q_{\mathrm{cond}}$ ($\text{W}\,\text{m}^{-2}$) & $q_{\mathrm{diff}}$ ($\text{W}\,\text{m}^{-2}$) & $q_w$ ($\text{W}\,\text{m}^{-2}$) \\
+    \midrule
+    A (Equilibrium gas / Equilibrium wall) & [--] & [--] & [--] \\
+    B (Finite-rate gas / Equilibrium wall) & [--] & [--] & [--] \\
+    C (Finite-rate gas / Noncatalytic)     & [--] & [--] & [--] \\
+    D (Finite-rate gas / Catalytic)        & [--] & [--] & [--] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{Catalytic Heating Enhancement (Case~C vs.\ Case~D):} [Report the factor $q_{w,\mathrm{D}}/q_{w,\mathrm{C}}$ computed from unrounded results. Using the signed wall species fluxes $J_{k,w}$ and the specific enthalpies $h_k(T_w)$ (including formation enthalpy) of atoms and molecules, explain the increase in $q_{\mathrm{diff}}$ and quantify both the $\mathrm{O}/\mathrm{O}_2$ and $\mathrm{N}/\mathrm{N}_2$ contributions. Explain why $q_{\mathrm{cond}}$ can also change between Cases~C and~D even though $T_w = 2000\text{ K}$ is fixed.]
+
+\noindent\textbf{Gas Chemistry Effect (Case~A vs.\ Case~B):} [Explain how the individual changes in $q_{\mathrm{cond}}$ and $q_{\mathrm{diff}}$ combine to produce the net difference in $q_w$ between equilibrium gas chemistry (Case~A) and finite-rate gas chemistry (Case~B).]
+
+\noindent\textbf{Grid Resolution Check (Case~D with 801 Points):} Case~D is re-run using $801$ wall-normal points at the same $\eta_{\max}$; the resulting heat-flux comparison is shown in Table~\ref{tab:task3_grid}. [Report the absolute and percentage change in $q_w$ (from unrounded values), relate this sensitivity to the resolution of near-wall gradients, and compare its magnitude against the physical change from Case~C to Case~D.]
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Grid-refinement check for Case~D at fixed $\eta_{\max}$.}
+  \label{tab:task3_grid}
+  \begin{tabular}{lccccc}
+    \toprule
+    Grid ($N_\eta$) & $q_{\mathrm{cond}}$ ($\text{W}\,\text{m}^{-2}$) & $q_{\mathrm{diff}}$ ($\text{W}\,\text{m}^{-2}$) & $q_w$ ($\text{W}\,\text{m}^{-2}$) & $\Delta q_w$ ($\text{W}\,\text{m}^{-2}$) & $|\Delta q_w|/q_w$ (\%) \\
+    \midrule
+    Baseline ([--] pts) & [--] & [--] & [--] & --- & --- \\
+    Refined (801 pts)   & [--] & [--] & [--] & [--] & [--] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Task 4: Distinguishing Gas Chemistry Models}
+
+Consider a hypothetical VKI Plasmatron test measuring $q_{w,\mathrm{meas}} = 3.17\text{ MW}\,\text{m}^{-2}$ with an experimental uncertainty of $\pm 3\%$ ($[3.075,\, 3.265]\text{ MW}\,\text{m}^{-2}$), assuming the equilibrium wall condition shared by Cases~A and~B.
+
+\noindent\textbf{Comparison with Wall Heat-Flux Measurement:} [Compare the predicted $q_w$ values for Case~A and Case~B against the measurement uncertainty interval. State whether this heat-flux measurement alone can distinguish or favor one gas chemistry model over the other, and explain why.]
+
+\noindent\textbf{Proposed Additional Measurement:} [Identify one additional physical quantity and one specific wall-normal location $n$ to measure in order to distinguish Case~A from Case~B. Justify your selection using the computed profiles from Figure~\ref{fig:task1_profiles} and report the predicted quantitative difference between Case~A and Case~B at that location.]
+
+\begin{thebibliography}{9}
+\bibitem{lanza_2026}
+D.~Lanza, M.~Franco, and F.~Panerai, ``BLAST: Boundary Layer Analysis \& Simulation Toolbox for Chemically Reacting Flows,'' \textit{AIAA SciTech Forum}, AIAA 2026-2060, [doi:10.2514/6.2026-2060].
+
+\bibitem{turchi_2021}
+A.~Turchi, J.~J. Matesanz~Saiz, T.~E. Magin, and O.~Chazot, ``Duplication of hypersonic stagnation-region aerothermochemistry and gas-surface interaction in high-enthalpy ground testing,'' \textit{Experiments in Fluids}, vol.~62, p.~238, 2021, [doi:10.1007/s00348-021-03320-6].
+
+\bibitem{scoggins_2020}
+J.~B. Scoggins, V.~Leroy, G.~Bellas-Chatzigeorgis, B.~Dias, and T.~E. Magin, ``Mutation++: MUlticomponent Thermodynamic And Transport properties for IONized gases in C++,'' \textit{SoftwareX}, vol.~12, p.~100575, 2020, [doi:10.1016/j.softx.2020.100575].
+
+\bibitem{park_1993}
+C.~Park, ``Review of Chemical-Kinetic Problems of Future NASA Missions. I: Earth Entries,'' \textit{Journal of Thermophysics and Heat Transfer}, vol.~7, no.~3, pp.~385--398, 1993, [doi:10.2514/3.431].
+
+\bibitem{park_2001}
+C.~Park, R.~L. Jaffe, and H.~Partridge, ``Chemical-Kinetic Parameters of Hyperbolic Earth Entry,'' \textit{Journal of Thermophysics and Heat Transfer}, vol.~15, no.~1, pp.~76--90, 2001, [doi:10.2514/2.6582].
+\end{thebibliography}
+
+\end{document}

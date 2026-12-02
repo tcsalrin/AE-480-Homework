@@ -1,0 +1,1725 @@
+[INFO] BLAST 1.0.0
+[INFO] Loading BLAST configuration: hw5_equilibrium_wall.yaml
+Loading YAML configuration from: hw5_equilibrium_wall.yaml
+YAML configuration loaded successfully.
+YAML configuration parsed successfully.
+[INFO] BLAST configuration: hw5_equilibrium_wall.yaml loaded successfully.
+Summary of Options:
+Run Parameters:
+  Mode: single_run
+  Case ID: hw5_A
+General Parameters:
+  Body Type: axisymmetric
+  Fluid Model: mutationpp
+  Fluid Regime: equilibrium
+  Initial Guess: generated
+  Generated Guess Method: transport
+  Mutation++ Parameters:
+    Mixture Filename: air_5.xml
+    Thermo Database: RRHO
+    Viscosity Algorithm: LDLT
+    Thermal Conductivity Algorithm: LDLT
+    Activate TDR: false
+    Activate VE Electrical Work: true
+Outer Edge Conditions:
+  Source: table
+  Edge State: equilibrium
+  Number of Stations: 1
+  Stagnation Point Velocity Gradient: 6000
+  Variables Provided: [x, r, p_e, u_e, T_e]
+  Table Data:
+    Row 0: [0, 0, 20000, 0, 7720]
+Wall Boundary Conditions:
+  Species BC: equilibrium
+  Energy BC: isothermal
+  Isothermal Source: constant
+  Tw: 2000
+Thickness:
+  Mode: computed
+  Pressure Correction:
+    Enabled: false
+Material Coupling:
+  Solid Heat Flux Computation: zero
+Numerical Parameters:
+  General Parameters:
+    Number of Eta Points: 401
+    Eta Max: 7
+    VE Electrical Work: integrated
+    Grid Stretching: 3
+    Maximum Solver Iterations: 1000
+    Station Solver: segregated
+    Newton Fallback: [last, 5, 10]
+    Initial Under Relaxation: 0.5
+    Consecutive Convergence Passes: 20
+  Newton:
+    Linear Solver: matrix_free_gmres
+    Matfree Preconditioner: none
+    Matfree Preconditioner Max Age: 8
+    Matfree Coarse Nodes: 11
+    Matfree Wall Intervals: 8
+    Jacobian Update: every_iteration
+    Jacobian Max Age: 2
+    Max Corrections: 30
+    GMRES Restart: 40
+    GMRES Max Iterations: 200
+  Recovery:
+    Enabled: false
+    Assembled Coarse Solve: true
+    Linear Solver: matrix_free_gmres
+    Initial Eta Points: 101
+    Segregated Warmup Iterations: 5
+  Wall Temperature Continuation:
+    Enabled: false
+    Start Directly: false
+    Execution: after eligible ordinary failure, on requested final grid
+    Start Temperature [K]: unspecified (required when enabled)
+    Initial Step [K]: 200
+    Min Step [K]: 1
+    Max Step [K]: 200
+    Max Attempts: 30
+  Tolerances:
+    Station:
+      Update: 1e-09
+      Fixed Point: 1e-09
+      Equilibrium: 1e-09
+      Backward Error: 1e-10
+      Boundary (edge): 1e-10
+      Wall Balance (normalized): 1e-10
+      Species Linear Absolute (mass fraction): 1e-16
+      Species Residual Absolute (mass fraction): 1e-16
+    Inversion:
+      Enthalpy Absolute [J/kg]: 1e-10
+      Enthalpy Relative: 1e-10
+      VE Energy Absolute [J/kg]: 1e-12
+      VE Energy Relative: 1e-10
+    Diffusion:
+      Residual Relative (SM/current): 1e-12
+      Residual Absolute (scaled SM): 1e-14
+      Mass Relative: 1e-10
+      Neutrality Relative: 1e-09
+      Neutrality Absolute: 1e-12
+  Wall Energy Balance:
+    Initial Step [K]: 100
+    Max Evaluations: 30
+    Max Wall Time [s]: 1800
+Output Parameters:
+  HDF5 File: hw5_A.h5
+  Output Stations: [0]
+[INFO] Case 'hw5_A': options validated. Gas: mutationpp (equilibrium). Wall: equilibrium (species), isothermal (energy). Requested output stations: 1.
+Building gas model...
+Building gas model...Done.
+[INFO] Starting in single run mode.
+Case definition was successful.
+Entered the common boundary-layer solver.
+Initializing the origin without a supplied profile.
+Generating initial guess with equilibrium_blend.
+Entered the initial-profile generator.
+Velocity shooting converged at eta_max=7, f''(0)=0.927680039848, edge residual=5.922529133784e-11, root iterations=7
+Generated full static enthalpy guess with common transport.
+Verified generated guess temperatures in the requested physical regime.
+Assembled complete initial guess; final validation belongs to the origin caller.
+Validated the generated initial guess for the origin station.
+Entered the boundary-layer station solver.
+Station iteration 1 (x=0.000000e+00 m): omega=6.250000e-02, backtracks=3, merit=2.199223e+07, passes=0/20
+  backward[F,g]=2.199223e-03, 5.420621e-05; fixed_point[F,g]=1.976489e-01, 2.063553e-01
+  raw_delta[F,g,Y]=2.002813e-01, 2.152751e-01, 6.567650e-10; accepted_delta[F,g,Y]=1.251758e-02, 1.345470e-02, 4.104783e-11
+  EQ=1.332738e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.739950e-16, 1.177224e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.574965e+00, 5.584850e+00 (diagnostic only)
+Station iteration 2 (x=0.000000e+00 m): omega=6.250000e-02, backtracks=0, merit=2.072106e+07, passes=0/20
+  backward[F,g]=2.072106e-03, 5.155174e-05; fixed_point[F,g]=1.930708e-01, 1.985470e-01
+  raw_delta[F,g,Y]=1.976489e-01, 2.063553e-01, 1.332738e-01; accepted_delta[F,g,Y]=1.235306e-02, 1.289720e-02, 8.329615e-03
+  EQ=1.723489e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.886457e-16, 1.950335e-15, 0.000000e+00
+  differential_abs_max[F,g]=6.860788e+00, 5.277063e+00 (diagnostic only)
+Station iteration 3 (x=0.000000e+00 m): omega=6.250000e-02, backtracks=0, merit=1.951278e+07, passes=0/20
+  backward[F,g]=1.951278e-03, 4.801338e-05; fixed_point[F,g]=1.876965e-01, 1.913194e-01
+  raw_delta[F,g,Y]=1.930708e-01, 1.985470e-01, 1.723489e-01; accepted_delta[F,g,Y]=1.206692e-02, 1.240918e-02, 1.077180e-02
+  EQ=1.837214e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.219433e-16, 1.203653e-15, 0.000000e+00
+  differential_abs_max[F,g]=6.215345e+00, 4.884686e+00 (diagnostic only)
+Station iteration 4 (x=0.000000e+00 m): omega=6.250000e-02, backtracks=0, merit=1.851465e+07, passes=0/20
+  backward[F,g]=1.836359e-03, 4.391626e-05; fixed_point[F,g]=1.820009e-01, 1.844813e-01
+  raw_delta[F,g,Y]=1.876965e-01, 1.913194e-01, 1.837214e-01; accepted_delta[F,g,Y]=1.173103e-02, 1.195746e-02, 1.148258e-02
+  EQ=1.851465e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.931747e-16, 1.660418e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.631778e+00, 4.441759e+00 (diagnostic only)
+Station iteration 5 (x=0.000000e+00 m): omega=6.250000e-02, backtracks=0, merit=1.825132e+07, passes=0/20
+  backward[F,g]=1.727049e-03, 3.950143e-05; fixed_point[F,g]=1.761889e-01, 1.779513e-01
+  raw_delta[F,g,Y]=1.820009e-01, 1.844813e-01, 1.851465e-01; accepted_delta[F,g,Y]=1.137506e-02, 1.153008e-02, 1.157166e-02
+  EQ=1.825132e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.683918e-16, 1.438904e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.103901e+00, 3.973326e+00 (diagnostic only)
+Station iteration 6 (x=0.000000e+00 m): omega=7.187500e-02, backtracks=0, merit=1.774234e+07, passes=0/20
+  backward[F,g]=1.607179e-03, 3.435793e-05; fixed_point[F,g]=1.695080e-01, 1.707571e-01
+  raw_delta[F,g,Y]=1.761889e-01, 1.779513e-01, 1.825132e-01; accepted_delta[F,g,Y]=1.266357e-02, 1.279025e-02, 1.311814e-02
+  EQ=1.774234e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.904099e-16, 1.583556e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.555434e+00, 3.436865e+00 (diagnostic only)
+Station iteration 7 (x=0.000000e+00 m): omega=7.187500e-02, backtracks=0, merit=1.713457e+07, passes=0/20
+  backward[F,g]=1.494103e-03, 2.918755e-05; fixed_point[F,g]=1.628929e-01, 1.638878e-01
+  raw_delta[F,g,Y]=1.695080e-01, 1.707571e-01, 1.774234e-01; accepted_delta[F,g,Y]=1.218339e-02, 1.227316e-02, 1.275231e-02
+  EQ=1.713457e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.667575e-16, 1.396537e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.066490e+00, 2.904535e+00 (diagnostic only)
+Station iteration 8 (x=0.000000e+00 m): omega=7.187500e-02, backtracks=0, merit=1.649906e+07, passes=0/20
+  backward[F,g]=1.387486e-03, 2.465870e-05; fixed_point[F,g]=1.564076e-01, 1.573162e-01
+  raw_delta[F,g,Y]=1.628929e-01, 1.638878e-01, 1.713457e-01; accepted_delta[F,g,Y]=1.170792e-02, 1.177944e-02, 1.231547e-02
+  EQ=1.649906e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.765146e-16, 1.355261e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.630378e+00, 2.389487e+00 (diagnostic only)
+Station iteration 9 (x=0.000000e+00 m): omega=7.187500e-02, backtracks=0, merit=1.586795e+07, passes=0/20
+  backward[F,g]=1.287020e-03, 2.201911e-05; fixed_point[F,g]=1.500734e-01, 1.510270e-01
+  raw_delta[F,g,Y]=1.564076e-01, 1.573162e-01, 1.649906e-01; accepted_delta[F,g,Y]=1.124179e-02, 1.130710e-02, 1.185870e-02
+  EQ=1.586795e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.403535e-16, 1.372162e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.241170e+00, 1.900366e+00 (diagnostic only)
+Station iteration 10 (x=0.000000e+00 m): omega=8.265625e-02, backtracks=0, merit=1.516202e+07, passes=0/20
+  backward[F,g]=1.177914e-03, 1.927624e-05; fixed_point[F,g]=1.429933e-01, 1.441145e-01
+  raw_delta[F,g,Y]=1.500734e-01, 1.510270e-01, 1.586795e-01; accepted_delta[F,g,Y]=1.240450e-02, 1.248333e-02, 1.311585e-02
+  EQ=1.516202e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.841978e-16, 1.242106e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.842252e+00, 1.377338e+00 (diagnostic only)
+Station iteration 11 (x=0.000000e+00 m): omega=8.265625e-02, backtracks=0, merit=1.448502e+07, passes=0/20
+  backward[F,g]=1.076253e-03, 1.667749e-05; fixed_point[F,g]=1.361600e-01, 1.375376e-01
+  raw_delta[F,g,Y]=1.429933e-01, 1.441145e-01, 1.516202e-01; accepted_delta[F,g,Y]=1.181929e-02, 1.191197e-02, 1.253235e-02
+  EQ=1.448502e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.017840e-16, 1.293668e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.492163e+00, 1.061477e+00 (diagnostic only)
+Station iteration 12 (x=0.000000e+00 m): omega=8.265625e-02, backtracks=0, merit=1.383779e+07, passes=0/20
+  backward[F,g]=9.816414e-04, 1.427983e-05; fixed_point[F,g]=1.295828e-01, 1.312753e-01
+  raw_delta[F,g,Y]=1.361600e-01, 1.375376e-01, 1.448502e-01; accepted_delta[F,g,Y]=1.125447e-02, 1.136834e-02, 1.197278e-02
+  EQ=1.383779e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.784771e-16, 1.328888e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.184759e+00, 8.785142e-01 (diagnostic only)
+Station iteration 13 (x=0.000000e+00 m): omega=8.265625e-02, backtracks=0, merit=1.322106e+07, passes=0/20
+  backward[F,g]=8.937085e-04, 1.304681e-05; fixed_point[F,g]=1.232678e-01, 1.253169e-01
+  raw_delta[F,g,Y]=1.295828e-01, 1.312753e-01, 1.383779e-01; accepted_delta[F,g,Y]=1.071082e-02, 1.085073e-02, 1.143780e-02
+  EQ=1.322106e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.592609e-16, 1.275297e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.914697e+00, 7.190162e-01 (diagnostic only)
+Station iteration 14 (x=0.000000e+00 m): omega=9.505469e-02, backtracks=0, merit=1.254493e+07, passes=0/20
+  backward[F,g]=7.995766e-04, 1.293396e-05; fixed_point[F,g]=1.163137e-01, 1.187939e-01
+  raw_delta[F,g,Y]=1.232678e-01, 1.253169e-01, 1.322106e-01; accepted_delta[F,g,Y]=1.171718e-02, 1.191196e-02, 1.256724e-02
+  EQ=1.254493e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.645822e-16, 1.508557e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.642230e+00, 6.274719e-01 (diagnostic only)
+Station iteration 15 (x=0.000000e+00 m): omega=9.505469e-02, backtracks=0, merit=1.190368e+07, passes=0/20
+  backward[F,g]=7.134258e-04, 1.280740e-05; fixed_point[F,g]=1.097129e-01, 1.126297e-01
+  raw_delta[F,g,Y]=1.163137e-01, 1.187939e-01, 1.254493e-01; accepted_delta[F,g,Y]=1.105616e-02, 1.129192e-02, 1.192454e-02
+  EQ=1.190368e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.047890e-16, 1.079969e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.407480e+00, 7.202061e-01 (diagnostic only)
+Station iteration 16 (x=0.000000e+00 m): omega=9.505469e-02, backtracks=0, merit=1.129608e+07, passes=0/20
+  backward[F,g]=6.347496e-04, 1.264258e-05; fixed_point[F,g]=1.034561e-01, 1.067941e-01
+  raw_delta[F,g,Y]=1.097129e-01, 1.126297e-01, 1.190368e-01; accepted_delta[F,g,Y]=1.042872e-02, 1.070598e-02, 1.131501e-02
+  EQ=1.129608e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.076815e-16, 1.384796e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.205171e+00, 9.604291e-01 (diagnostic only)
+Station iteration 17 (x=0.000000e+00 m): omega=9.505469e-02, backtracks=0, merit=1.071933e+07, passes=0/20
+  backward[F,g]=5.630648e-04, 1.243212e-05; fixed_point[F,g]=9.753529e-02, 1.012745e-01
+  raw_delta[F,g,Y]=1.034561e-01, 1.067941e-01, 1.129608e-01; accepted_delta[F,g,Y]=9.833987e-03, 1.015128e-02, 1.073746e-02
+  EQ=1.071933e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.824551e-16, 1.504014e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.030774e+00, 1.169322e+00 (diagnostic only)
+Station iteration 18 (x=0.000000e+00 m): omega=1.093129e-01, backtracks=0, merit=1.009210e+07, passes=0/20
+  backward[F,g]=4.879256e-04, 1.445443e-05; fixed_point[F,g]=9.111042e-02, 9.527529e-02
+  raw_delta[F,g,Y]=9.753529e-02, 1.012745e-01, 1.071933e-01; accepted_delta[F,g,Y]=1.066186e-02, 1.107061e-02, 1.171761e-02
+  EQ=1.009210e-01; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.855219e-16, 1.250989e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.581437e-01, 1.365456e+00 (diagnostic only)
+Station iteration 19 (x=0.000000e+00 m): omega=1.093129e-01, backtracks=0, merit=9.501887e+06, passes=0/20
+  backward[F,g]=4.209056e-04, 1.605115e-05; fixed_point[F,g]=8.509861e-02, 8.964172e-02
+  raw_delta[F,g,Y]=9.111042e-02, 9.527529e-02, 1.009210e-01; accepted_delta[F,g,Y]=9.959543e-03, 1.041482e-02, 1.103197e-02
+  EQ=9.501887e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.895511e-16, 1.626003e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.127688e-01, 1.512578e+00 (diagnostic only)
+Station iteration 20 (x=0.000000e+00 m): omega=1.093129e-01, backtracks=0, merit=8.945732e+06, passes=0/20
+  backward[F,g]=3.613377e-04, 1.717784e-05; fixed_point[F,g]=7.948291e-02, 8.435014e-02
+  raw_delta[F,g,Y]=8.509861e-02, 8.964172e-02, 9.501887e-02; accepted_delta[F,g,Y]=9.302375e-03, 9.798996e-03, 1.038679e-02
+  EQ=8.945732e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.206092e-16, 1.549997e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.903712e-01, 1.614105e+00 (diagnostic only)
+Station iteration 21 (x=0.000000e+00 m): omega=1.093129e-01, backtracks=0, merit=8.421721e+06, passes=0/20
+  backward[F,g]=3.085867e-04, 1.789296e-05; fixed_point[F,g]=7.423837e-02, 7.937406e-02
+  raw_delta[F,g,Y]=7.948291e-02, 8.435014e-02, 8.945732e-02; accepted_delta[F,g,Y]=8.688507e-03, 9.220558e-03, 9.778838e-03
+  EQ=8.421721e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.926250e-16, 1.189194e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.873547e-01, 1.682915e+00 (diagnostic only)
+Station iteration 22 (x=0.000000e+00 m): omega=1.257098e-01, backtracks=0, merit=7.855735e+06, passes=0/20
+  backward[F,g]=2.549372e-04, 1.833749e-05; fixed_point[F,g]=6.861606e-02, 7.400020e-02
+  raw_delta[F,g,Y]=7.423837e-02, 7.937406e-02, 8.421721e-02; accepted_delta[F,g,Y]=9.332492e-03, 9.978100e-03, 1.058693e-02
+  EQ=7.855735e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.688665e-16, 1.315592e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.878655e-01, 1.724912e+00 (diagnostic only)
+Station iteration 23 (x=0.000000e+00 m): omega=1.257098e-01, backtracks=0, merit=7.327825e+06, passes=0/20
+  backward[F,g]=2.088015e-04, 1.843815e-05; fixed_point[F,g]=6.342661e-02, 6.899412e-02
+  raw_delta[F,g,Y]=6.861606e-02, 7.400020e-02, 7.855735e-02; accepted_delta[F,g,Y]=8.625713e-03, 9.302552e-03, 9.875431e-03
+  EQ=7.327825e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.146963e-16, 1.267774e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.065743e-01, 1.730708e+00 (diagnostic only)
+Station iteration 24 (x=0.000000e+00 m): omega=1.257098e-01, backtracks=0, merit=6.833650e+06, passes=0/20
+  backward[F,g]=1.693393e-04, 1.822896e-05; fixed_point[F,g]=5.863764e-02, 6.432417e-02
+  raw_delta[F,g,Y]=6.342661e-02, 6.899412e-02, 7.327825e-02; accepted_delta[F,g,Y]=7.973349e-03, 8.673239e-03, 9.211795e-03
+  EQ=6.833650e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.967127e-16, 1.208461e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.648067e-01, 1.707888e+00 (diagnostic only)
+Station iteration 25 (x=0.000000e+00 m): omega=1.257098e-01, backtracks=0, merit=6.372686e+06, passes=0/20
+  backward[F,g]=1.357717e-04, 1.777872e-05; fixed_point[F,g]=5.421627e-02, 5.996734e-02
+  raw_delta[F,g,Y]=5.863764e-02, 6.432417e-02, 6.833650e-02; accepted_delta[F,g,Y]=7.371328e-03, 8.086180e-03, 8.590570e-03
+  EQ=6.372686e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.940022e-16, 1.326814e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.362168e-01, 1.663280e+00 (diagnostic only)
+Station iteration 26 (x=0.000000e+00 m): omega=1.445663e-01, backtracks=0, merit=5.878703e+06, passes=0/20
+  backward[F,g]=1.030655e-04, 1.705069e-05; fixed_point[F,g]=4.952762e-02, 5.529593e-02
+  raw_delta[F,g,Y]=5.421627e-02, 5.996734e-02, 6.372686e-02; accepted_delta[F,g,Y]=7.837846e-03, 8.669256e-03, 9.212756e-03
+  EQ=5.878703e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.172982e-16, 1.319432e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.080871e-01, 1.597960e+00 (diagnostic only)
+Station iteration 27 (x=0.000000e+00 m): omega=1.445663e-01, backtracks=0, merit=5.421609e+06, passes=0/20
+  backward[F,g]=7.637285e-05, 1.614583e-05; fixed_point[F,g]=4.525163e-02, 5.098039e-02
+  raw_delta[F,g,Y]=4.952762e-02, 5.529593e-02, 5.878703e-02; accepted_delta[F,g,Y]=7.160024e-03, 7.993928e-03, 8.498623e-03
+  EQ=5.421609e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.973549e-16, 1.496703e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.839313e-01, 1.516138e+00 (diagnostic only)
+Station iteration 28 (x=0.000000e+00 m): omega=1.445663e-01, backtracks=0, merit=4.997821e+06, passes=0/20
+  backward[F,g]=5.477629e-05, 1.517641e-05; fixed_point[F,g]=4.134972e-02, 4.699290e-02
+  raw_delta[F,g,Y]=4.525163e-02, 5.098039e-02, 5.421609e-02; accepted_delta[F,g,Y]=6.541861e-03, 7.370047e-03, 7.837819e-03
+  EQ=4.997821e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.581379e-16, 1.423922e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.629007e-01, 1.423557e+00 (diagnostic only)
+Station iteration 29 (x=0.000000e+00 m): omega=1.445663e-01, backtracks=0, merit=4.606696e+06, passes=0/20
+  backward[F,g]=3.746671e-05, 1.413661e-05; fixed_point[F,g]=3.778614e-02, 4.330712e-02
+  raw_delta[F,g,Y]=4.134972e-02, 4.699290e-02, 4.997821e-02; accepted_delta[F,g,Y]=5.977776e-03, 6.793590e-03, 7.225165e-03
+  EQ=4.606696e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.578156e-16, 1.513130e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.443868e-01, 1.324785e+00 (diagnostic only)
+Station iteration 30 (x=0.000000e+00 m): omega=1.662512e-01, backtracks=0, merit=4.191305e+06, passes=0/20
+  backward[F,g]=2.166325e-05, 1.290468e-05; fixed_point[F,g]=3.404830e-02, 3.939126e-02
+  raw_delta[F,g,Y]=3.778614e-02, 4.330712e-02, 4.606696e-02; accepted_delta[F,g,Y]=6.281992e-03, 7.199862e-03, 7.658689e-03
+  EQ=4.191305e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.659159e-16, 1.228766e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.255352e-01, 1.208212e+00 (diagnostic only)
+Station iteration 31 (x=0.000000e+00 m): omega=1.662512e-01, backtracks=0, merit=3.810705e+06, passes=0/20
+  backward[F,g]=9.798371e-06, 1.167147e-05; fixed_point[F,g]=3.067921e-02, 3.581463e-02
+  raw_delta[F,g,Y]=3.404830e-02, 3.939126e-02, 4.191305e-02; accepted_delta[F,g,Y]=5.660572e-03, 6.548846e-03, 6.968097e-03
+  EQ=3.810705e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.117203e-16, 1.622588e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.091104e-01, 1.094215e+00 (diagnostic only)
+Station iteration 32 (x=0.000000e+00 m): omega=1.662512e-01, backtracks=0, merit=3.463294e+06, passes=0/20
+  backward[F,g]=5.664634e-06, 1.047175e-05; fixed_point[F,g]=2.764315e-02, 3.254646e-02
+  raw_delta[F,g,Y]=3.067921e-02, 3.581463e-02, 3.810705e-02; accepted_delta[F,g,Y]=5.100457e-03, 5.954227e-03, 6.335345e-03
+  EQ=3.463294e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.886855e-16, 1.268149e-15, 0.000000e+00
+  differential_abs_max[F,g]=9.474560e-02, 9.850090e-01 (diagnostic only)
+Station iteration 33 (x=0.000000e+00 m): omega=1.662512e-01, backtracks=0, merit=3.146057e+06, passes=0/20
+  backward[F,g]=5.196232e-06, 9.356193e-06; fixed_point[F,g]=2.490474e-02, 2.956061e-02
+  raw_delta[F,g,Y]=2.764315e-02, 3.254646e-02, 3.463294e-02; accepted_delta[F,g,Y]=4.595708e-03, 5.410889e-03, 5.757770e-03
+  EQ=3.146057e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.485930e-16, 1.539804e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.220870e-02, 8.806659e-01 (diagnostic only)
+Station iteration 34 (x=0.000000e+00 m): omega=1.911889e-01, backtracks=0, merit=2.813337e+06, passes=0/20
+  backward[F,g]=1.018628e-05, 8.162035e-06; fixed_point[F,g]=2.206776e-02, 2.643118e-02
+  raw_delta[F,g,Y]=2.490474e-02, 2.956061e-02, 3.146057e-02; accepted_delta[F,g,Y]=4.761510e-03, 5.651661e-03, 6.014913e-03
+  EQ=2.813337e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.446954e-16, 1.972635e-15, 0.000000e+00
+  differential_abs_max[F,g]=6.959456e-02, 7.679122e-01 (diagnostic only)
+Station iteration 35 (x=0.000000e+00 m): omega=1.911889e-01, backtracks=0, merit=2.513303e+06, passes=0/20
+  backward[F,g]=1.321553e-05, 7.066978e-06; fixed_point[F,g]=1.954830e-02, 2.361429e-02
+  raw_delta[F,g,Y]=2.206776e-02, 2.643118e-02, 2.813337e-02; accepted_delta[F,g,Y]=4.219112e-03, 5.053349e-03, 5.378789e-03
+  EQ=2.513303e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.651949e-16, 1.394940e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.876495e-02, 6.646365e-01 (diagnostic only)
+Station iteration 36 (x=0.000000e+00 m): omega=1.911889e-01, backtracks=0, merit=2.243877e+06, passes=0/20
+  backward[F,g]=1.482541e-05, 6.078362e-06; fixed_point[F,g]=1.731071e-02, 2.108108e-02
+  raw_delta[F,g,Y]=1.954830e-02, 2.361429e-02, 2.513303e-02; accepted_delta[F,g,Y]=3.737418e-03, 4.514790e-03, 4.805157e-03
+  EQ=2.243877e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.678536e-16, 1.766430e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.949301e-02, 5.727833e-01 (diagnostic only)
+Station iteration 37 (x=0.000000e+00 m): omega=1.911889e-01, backtracks=0, merit=2.001704e+06, passes=0/20
+  backward[F,g]=1.542949e-05, 5.259463e-06; fixed_point[F,g]=1.532348e-02, 1.880556e-02
+  raw_delta[F,g,Y]=1.731071e-02, 2.108108e-02, 2.243877e-02; accepted_delta[F,g,Y]=3.309616e-03, 4.030469e-03, 4.290044e-03
+  EQ=2.001704e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.922942e-16, 1.317924e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.161697e-02, 4.920521e-01 (diagnostic only)
+Station iteration 38 (x=0.000000e+00 m): omega=2.198673e-01, backtracks=0, merit=1.751722e+06, passes=0/20
+  backward[F,g]=1.532352e-05, 4.718703e-06; fixed_point[F,g]=1.329572e-02, 1.645844e-02
+  raw_delta[F,g,Y]=1.532348e-02, 1.880556e-02, 2.001704e-02; accepted_delta[F,g,Y]=3.369132e-03, 4.134726e-03, 4.401092e-03
+  EQ=1.751722e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.845713e-16, 1.378494e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.386720e-02, 4.098336e-01 (diagnostic only)
+Station iteration 39 (x=0.000000e+00 m): omega=2.198673e-01, backtracks=0, merit=1.531314e+06, passes=0/20
+  backward[F,g]=1.460942e-05, 4.385719e-06; fixed_point[F,g]=1.152928e-02, 1.438801e-02
+  raw_delta[F,g,Y]=1.329572e-02, 1.645844e-02, 1.751722e-02; accepted_delta[F,g,Y]=2.923294e-03, 3.618672e-03, 3.851464e-03
+  EQ=1.531314e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.607723e-16, 1.510311e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.745146e-02, 3.391854e-01 (diagnostic only)
+Station iteration 40 (x=0.000000e+00 m): omega=2.198673e-01, backtracks=0, merit=1.337834e+06, passes=0/20
+  backward[F,g]=1.354733e-05, 4.250290e-06; fixed_point[F,g]=9.991374e-03, 1.256661e-02
+  raw_delta[F,g,Y]=1.152928e-02, 1.438801e-02, 1.531314e-02; accepted_delta[F,g,Y]=2.534911e-03, 3.163452e-03, 3.366858e-03
+  EQ=1.337834e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.918359e-16, 1.639007e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.285014e-02, 2.791309e-01 (diagnostic only)
+Station iteration 41 (x=0.000000e+00 m): omega=2.198673e-01, backtracks=0, merit=1.166212e+06, passes=0/20
+  backward[F,g]=1.231474e-05, 3.805528e-06; fixed_point[F,g]=8.653219e-03, 1.096472e-02
+  raw_delta[F,g,Y]=9.991374e-03, 1.256661e-02, 1.337834e-02; accepted_delta[F,g,Y]=2.196776e-03, 2.762986e-03, 2.941459e-03
+  EQ=1.166212e-02; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.177771e-16, 1.222621e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.995696e-02, 2.298399e-01 (diagnostic only)
+Station iteration 42 (x=0.000000e+00 m): omega=2.528474e-01, backtracks=0, merit=9.967861e+05, passes=0/20
+  backward[F,g]=1.083516e-05, 3.966179e-06; fixed_point[F,g]=7.316047e-03, 9.346891e-03
+  raw_delta[F,g,Y]=8.653219e-03, 1.096472e-02, 1.166212e-02; accepted_delta[F,g,Y]=2.187944e-03, 2.772400e-03, 2.948736e-03
+  EQ=9.967861e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.740076e-16, 1.273683e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.704512e-02, 1.822279e-01 (diagnostic only)
+Station iteration 43 (x=0.000000e+00 m): omega=2.528474e-01, backtracks=0, merit=8.479658e+05, passes=0/20
+  backward[F,g]=9.386539e-06, 4.236216e-06; fixed_point[F,g]=6.179361e-03, 7.956819e-03
+  raw_delta[F,g,Y]=7.316047e-03, 9.346891e-03, 9.967861e-03; accepted_delta[F,g,Y]=1.849843e-03, 2.363337e-03, 2.520347e-03
+  EQ=8.479658e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.641157e-16, 1.437582e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.453899e-02, 1.436804e-01 (diagnostic only)
+Station iteration 44 (x=0.000000e+00 m): omega=2.528474e-01, backtracks=0, merit=7.240114e+05, passes=0/20
+  backward[F,g]=8.037935e-06, 5.382802e-06; fixed_point[F,g]=5.215753e-03, 6.765152e-03
+  raw_delta[F,g,Y]=6.179361e-03, 7.956819e-03, 8.479658e-03; accepted_delta[F,g,Y]=1.562435e-03, 2.011861e-03, 2.144059e-03
+  EQ=7.240114e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.020842e-16, 1.621764e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.286298e-02, 1.129113e-01 (diagnostic only)
+Station iteration 45 (x=0.000000e+00 m): omega=2.528474e-01, backtracks=0, merit=6.140033e+05, passes=0/20
+  backward[F,g]=6.822763e-06, 7.341163e-06; fixed_point[F,g]=4.397347e-03, 5.745126e-03
+  raw_delta[F,g,Y]=5.215753e-03, 6.765152e-03, 7.240114e-03; accepted_delta[F,g,Y]=1.318789e-03, 1.710551e-03, 1.830644e-03
+  EQ=6.140033e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.554456e-16, 1.424518e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.164339e-02, 1.320458e-01 (diagnostic only)
+Station iteration 46 (x=0.000000e+00 m): omega=2.907745e-01, backtracks=0, merit=5.218356e+05, passes=0/20
+  backward[F,g]=5.591282e-06, 1.386002e-05; fixed_point[F,g]=3.603101e-03, 4.746222e-03
+  raw_delta[F,g,Y]=4.397347e-03, 5.745126e-03, 6.140033e-03; accepted_delta[F,g,Y]=1.278636e-03, 1.670536e-03, 1.785365e-03
+  EQ=5.218356e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.599466e-16, 1.557733e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.027186e-02, 2.590203e-01 (diagnostic only)
+Station iteration 47 (x=0.000000e+00 m): omega=2.907745e-01, backtracks=0, merit=4.344651e+05, passes=0/20
+  backward[F,g]=4.548872e-06, 2.982843e-05; fixed_point[F,g]=2.945160e-03, 3.916405e-03
+  raw_delta[F,g,Y]=3.603101e-03, 4.746222e-03, 5.218356e-03; accepted_delta[F,g,Y]=1.047690e-03, 1.380080e-03, 1.517365e-03
+  EQ=4.344651e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.905631e-16, 1.356697e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.980152e-03, 5.805730e-01 (diagnostic only)
+Station iteration 48 (x=0.000000e+00 m): omega=2.907745e-01, backtracks=0, merit=6.343364e+05, passes=0/20
+  backward[F,g]=3.681274e-06, 6.343364e-05; fixed_point[F,g]=2.412297e-03, 3.229668e-03
+  raw_delta[F,g,Y]=2.945160e-03, 3.916405e-03, 4.344651e-03; accepted_delta[F,g,Y]=8.563772e-04, 1.138791e-03, 1.263314e-03
+  EQ=4.336222e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.564109e-16, 1.350481e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.799425e-03, 1.246706e+00 (diagnostic only)
+Station iteration 49 (x=0.000000e+00 m): omega=1.453872e-01, backtracks=1, merit=3.948238e+05, passes=0/20
+  backward[F,g]=3.324809e-06, 3.948238e-05; fixed_point[F,g]=2.185897e-03, 2.934917e-03
+  raw_delta[F,g,Y]=2.412297e-03, 3.229668e-03, 4.336222e-03; accepted_delta[F,g,Y]=3.507172e-04, 4.695525e-04, 6.304313e-04
+  EQ=3.367074e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.096195e-16, 1.507142e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.271478e-03, 7.318518e-01 (diagnostic only)
+Station iteration 50 (x=0.000000e+00 m): omega=1.453872e-01, backtracks=0, merit=3.061073e+05, passes=0/20
+  backward[F,g]=3.001009e-06, 2.311322e-05; fixed_point[F,g]=1.987199e-03, 2.672003e-03
+  raw_delta[F,g,Y]=2.185897e-03, 2.934917e-03, 3.367074e-03; accepted_delta[F,g,Y]=3.178015e-04, 4.266994e-04, 4.895296e-04
+  EQ=3.061073e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.031233e-16, 2.070934e-15, 0.000000e+00
+  differential_abs_max[F,g]=6.773025e-03, 4.249650e-01 (diagnostic only)
+Station iteration 51 (x=0.000000e+00 m): omega=1.453872e-01, backtracks=0, merit=2.633229e+05, passes=0/20
+  backward[F,g]=2.707323e-06, 1.483256e-05; fixed_point[F,g]=1.802992e-03, 2.432679e-03
+  raw_delta[F,g,Y]=1.987199e-03, 2.672003e-03, 3.061073e-03; accepted_delta[F,g,Y]=2.889134e-04, 3.884751e-04, 4.450409e-04
+  EQ=2.633229e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.011024e-16, 1.685040e-15, 0.000000e+00
+  differential_abs_max[F,g]=6.304330e-03, 2.589334e-01 (diagnostic only)
+Station iteration 52 (x=0.000000e+00 m): omega=1.453872e-01, backtracks=0, merit=2.368128e+05, passes=0/20
+  backward[F,g]=2.441358e-06, 8.503653e-06; fixed_point[F,g]=1.637192e-03, 2.214679e-03
+  raw_delta[F,g,Y]=1.802992e-03, 2.432679e-03, 2.633229e-03; accepted_delta[F,g,Y]=2.621320e-04, 3.536805e-04, 3.828378e-04
+  EQ=2.368128e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.530711e-16, 1.494902e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.865772e-03, 1.523653e-01 (diagnostic only)
+Station iteration 53 (x=0.000000e+00 m): omega=1.453872e-01, backtracks=0, merit=2.144453e+05, passes=0/20
+  backward[F,g]=2.200733e-06, 5.689018e-06; fixed_point[F,g]=1.485619e-03, 2.015332e-03
+  raw_delta[F,g,Y]=1.637192e-03, 2.214679e-03, 2.368128e-03; accepted_delta[F,g,Y]=2.380269e-04, 3.219861e-04, 3.442955e-04
+  EQ=2.144453e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.724668e-16, 1.710550e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.456299e-03, 9.860078e-02 (diagnostic only)
+Station iteration 54 (x=0.000000e+00 m): omega=1.671953e-01, backtracks=0, merit=1.920830e+05, passes=0/20
+  backward[F,g]=1.950606e-06, 4.629770e-06; fixed_point[F,g]=1.327678e-03, 1.806931e-03
+  raw_delta[F,g,Y]=1.485619e-03, 2.015332e-03, 2.144453e-03; accepted_delta[F,g,Y]=2.483885e-04, 3.369541e-04, 3.585425e-04
+  EQ=1.920830e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.407871e-16, 1.719100e-15, 0.000000e+00
+  differential_abs_max[F,g]=5.017748e-03, 8.266365e-02 (diagnostic only)
+Station iteration 55 (x=0.000000e+00 m): omega=1.671953e-01, backtracks=0, merit=1.721190e+05, passes=0/20
+  backward[F,g]=1.728331e-06, 4.133018e-06; fixed_point[F,g]=1.186011e-03, 1.619739e-03
+  raw_delta[F,g,Y]=1.327678e-03, 1.806931e-03, 1.920830e-03; accepted_delta[F,g,Y]=2.219815e-04, 3.021104e-04, 3.211538e-04
+  EQ=1.721190e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.007194e-16, 1.596256e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.614736e-03, 7.170575e-02 (diagnostic only)
+Station iteration 56 (x=0.000000e+00 m): omega=1.671953e-01, backtracks=0, merit=1.541785e+05, passes=0/20
+  backward[F,g]=1.530987e-06, 3.448377e-06; fixed_point[F,g]=1.059460e-03, 1.451209e-03
+  raw_delta[F,g,Y]=1.186011e-03, 1.619739e-03, 1.721190e-03; accepted_delta[F,g,Y]=1.982954e-04, 2.708128e-04, 2.877750e-04
+  EQ=1.541785e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.641603e-16, 1.388896e-15, 0.000000e+00
+  differential_abs_max[F,g]=4.245320e-03, 6.170858e-02 (diagnostic only)
+Station iteration 57 (x=0.000000e+00 m): omega=1.671953e-01, backtracks=0, merit=1.380703e+05, passes=0/20
+  backward[F,g]=1.355907e-06, 3.006791e-06; fixed_point[F,g]=9.460515e-04, 1.299866e-03
+  raw_delta[F,g,Y]=1.059460e-03, 1.451209e-03, 1.541785e-03; accepted_delta[F,g,Y]=1.771367e-04, 2.426354e-04, 2.577792e-04
+  EQ=1.380703e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.576542e-16, 1.566321e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.907422e-03, 5.220065e-02 (diagnostic only)
+Station iteration 58 (x=0.000000e+00 m): omega=1.922746e-01, backtracks=0, merit=1.215276e+05, passes=0/20
+  backward[F,g]=1.177386e-06, 3.336280e-06; fixed_point[F,g]=8.296060e-04, 1.143970e-03
+  raw_delta[F,g,Y]=9.460515e-04, 1.299866e-03, 1.380703e-03; accepted_delta[F,g,Y]=1.819017e-04, 2.499312e-04, 2.654741e-04
+  EQ=1.215276e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.056041e-16, 1.603664e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.552729e-03, 6.010869e-02 (diagnostic only)
+Station iteration 59 (x=0.000000e+00 m): omega=1.922746e-01, backtracks=0, merit=1.068862e+05, passes=0/20
+  backward[F,g]=1.022236e-06, 3.754709e-06; fixed_point[F,g]=7.271444e-04, 1.006161e-03
+  raw_delta[F,g,Y]=8.296060e-04, 1.143970e-03, 1.215276e-03; accepted_delta[F,g,Y]=1.595122e-04, 2.199564e-04, 2.336666e-04
+  EQ=1.068862e-03; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.366862e-16, 1.744929e-15, 0.000000e+00
+  differential_abs_max[F,g]=3.234309e-03, 6.591280e-02 (diagnostic only)
+Station iteration 60 (x=0.000000e+00 m): omega=1.922746e-01, backtracks=0, merit=9.395603e+04, passes=0/20
+  backward[F,g]=8.874747e-07, 4.238926e-06; fixed_point[F,g]=6.373678e-04, 8.847410e-04
+  raw_delta[F,g,Y]=7.271444e-04, 1.006161e-03, 1.068862e-03; accepted_delta[F,g,Y]=1.398114e-04, 1.934592e-04, 2.055150e-04
+  EQ=9.395603e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.537450e-16, 1.293330e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.949154e-03, 7.692830e-02 (diagnostic only)
+Station iteration 61 (x=0.000000e+00 m): omega=1.922746e-01, backtracks=0, merit=8.263237e+04, passes=0/20
+  backward[F,g]=7.704730e-07, 4.765078e-06; fixed_point[F,g]=5.583914e-04, 7.778626e-04
+  raw_delta[F,g,Y]=6.373678e-04, 8.847410e-04, 9.395603e-04; accepted_delta[F,g,Y]=1.225496e-04, 1.701132e-04, 1.806536e-04
+  EQ=8.263237e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.883404e-16, 1.432837e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.694328e-03, 8.427619e-02 (diagnostic only)
+Station iteration 62 (x=0.000000e+00 m): omega=2.211158e-01, backtracks=0, merit=7.108139e+04, passes=0/20
+  backward[F,g]=6.536883e-07, 6.943294e-06; fixed_point[F,g]=4.788656e-04, 6.694517e-04
+  raw_delta[F,g,Y]=5.583914e-04, 7.778626e-04, 8.263237e-04; accepted_delta[F,g,Y]=1.234692e-04, 1.719977e-04, 1.827132e-04
+  EQ=7.108139e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.800570e-16, 1.273141e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.432974e-03, 1.265793e-01 (diagnostic only)
+Station iteration 63 (x=0.000000e+00 m): omega=2.211158e-01, backtracks=0, merit=1.002056e+05, passes=0/20
+  backward[F,g]=5.546677e-07, 1.002056e-05; fixed_point[F,g]=4.104015e-04, 5.760054e-04
+  raw_delta[F,g,Y]=4.788656e-04, 6.694517e-04, 7.108139e-04; accepted_delta[F,g,Y]=1.058847e-04, 1.480264e-04, 1.571722e-04
+  EQ=6.191339e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.968978e-16, 1.367391e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.204623e-03, 1.800337e-01 (diagnostic only)
+Station iteration 64 (x=0.000000e+00 m): omega=1.105579e-01, backtracks=1, merit=5.686550e+04, passes=0/20
+  backward[F,g]=5.127001e-07, 2.427092e-06; fixed_point[F,g]=3.810868e-04, 5.357410e-04
+  raw_delta[F,g,Y]=4.104015e-04, 5.760054e-04, 6.191339e-04; accepted_delta[F,g,Y]=4.537313e-05, 6.368194e-05, 6.845014e-05
+  EQ=5.686550e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.425349e-16, 1.500970e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.105109e-03, 4.441533e-02 (diagnostic only)
+Station iteration 65 (x=0.000000e+00 m): omega=1.105579e-01, backtracks=0, merit=5.287570e+04, passes=0/20
+  backward[F,g]=4.739236e-07, 5.299845e-07; fixed_point[F,g]=3.538109e-04, 4.982239e-04
+  raw_delta[F,g,Y]=3.810868e-04, 5.357410e-04, 5.686550e-04; accepted_delta[F,g,Y]=4.213216e-05, 5.923041e-05, 6.286930e-05
+  EQ=5.287570e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.505957e-16, 1.161537e-15, 0.000000e+00
+  differential_abs_max[F,g]=2.012027e-03, 8.944221e-03 (diagnostic only)
+Station iteration 66 (x=0.000000e+00 m): omega=1.105579e-01, backtracks=0, merit=4.916403e+04, passes=0/20
+  backward[F,g]=4.380995e-07, 2.831517e-07; fixed_point[F,g]=3.284816e-04, 4.632944e-04
+  raw_delta[F,g,Y]=3.538109e-04, 4.982239e-04, 5.287570e-04; accepted_delta[F,g,Y]=3.911659e-05, 5.508259e-05, 5.845827e-05
+  EQ=4.916403e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.353542e-16, 1.459056e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.925032e-03, 4.225539e-03 (diagnostic only)
+Station iteration 67 (x=0.000000e+00 m): omega=1.105579e-01, backtracks=0, merit=4.570856e+04, passes=0/20
+  backward[F,g]=4.050027e-07, 2.699009e-07; fixed_point[F,g]=3.049442e-04, 4.307731e-04
+  raw_delta[F,g,Y]=3.284816e-04, 4.632944e-04, 4.916403e-04; accepted_delta[F,g,Y]=3.631624e-05, 5.122086e-05, 5.435472e-05
+  EQ=4.570856e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.860466e-16, 1.435558e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.843760e-03, 3.746384e-03 (diagnostic only)
+Station iteration 68 (x=0.000000e+00 m): omega=1.105579e-01, backtracks=0, merit=4.249943e+04, passes=0/20
+  backward[F,g]=3.744251e-07, 2.560557e-07; fixed_point[F,g]=2.830756e-04, 4.004985e-04
+  raw_delta[F,g,Y]=3.049442e-04, 4.307731e-04, 4.570856e-04; accepted_delta[F,g,Y]=3.371399e-05, 4.762537e-05, 5.053443e-05
+  EQ=4.249943e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.380453e-16, 1.384961e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.767861e-03, 3.601128e-03 (diagnostic only)
+Station iteration 69 (x=0.000000e+00 m): omega=1.271416e-01, backtracks=0, merit=3.906466e+04, passes=0/20
+  backward[F,g]=3.419363e-07, 2.413054e-07; fixed_point[F,g]=2.597117e-04, 3.680921e-04
+  raw_delta[F,g,Y]=2.830756e-04, 4.004985e-04, 4.249943e-04; accepted_delta[F,g,Y]=3.599068e-05, 5.092002e-05, 5.403445e-05
+  EQ=3.906466e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.474160e-16, 1.847567e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.686377e-03, 3.448141e-03 (diagnostic only)
+Station iteration 70 (x=0.000000e+00 m): omega=1.271416e-01, backtracks=0, merit=3.590321e+04, passes=0/20
+  backward[F,g]=3.122894e-07, 2.274614e-07; fixed_point[F,g]=2.382625e-04, 3.382690e-04
+  raw_delta[F,g,Y]=2.597117e-04, 3.680921e-04, 3.906466e-04; accepted_delta[F,g,Y]=3.302016e-05, 4.679981e-05, 4.966743e-05
+  EQ=3.590321e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.790111e-16, 1.480807e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.611149e-03, 3.304180e-03 (diagnostic only)
+Station iteration 71 (x=0.000000e+00 m): omega=1.271416e-01, backtracks=0, merit=3.299384e+04, passes=0/20
+  backward[F,g]=2.852345e-07, 2.145365e-07; fixed_point[F,g]=2.185846e-04, 3.108277e-04
+  raw_delta[F,g,Y]=2.382625e-04, 3.382690e-04, 3.590321e-04; accepted_delta[F,g,Y]=3.029308e-05, 4.300806e-05, 4.564792e-05
+  EQ=3.299384e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.205290e-16, 1.291876e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.541727e-03, 3.169915e-03 (diagnostic only)
+Station iteration 72 (x=0.000000e+00 m): omega=1.271416e-01, backtracks=0, merit=3.031688e+04, passes=0/20
+  backward[F,g]=2.605436e-07, 2.024426e-07; fixed_point[F,g]=2.005167e-04, 2.856155e-04
+  raw_delta[F,g,Y]=2.185846e-04, 3.108277e-04, 3.299384e-04; accepted_delta[F,g,Y]=2.779120e-05, 3.951913e-05, 4.194890e-05
+  EQ=3.031688e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.975658e-16, 1.350848e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.477687e-03, 3.044246e-03 (diagnostic only)
+Station iteration 73 (x=0.000000e+00 m): omega=1.462128e-01, backtracks=0, merit=2.748474e+04, passes=0/20
+  backward[F,g]=2.346283e-07, 1.894362e-07; fixed_point[F,g]=1.814407e-04, 2.589616e-04
+  raw_delta[F,g,Y]=2.005167e-04, 2.856155e-04, 3.031688e-04; accepted_delta[F,g,Y]=2.931811e-05, 4.176065e-05, 4.432717e-05
+  EQ=2.748474e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.652458e-16, 1.433813e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.409778e-03, 2.909134e-03 (diagnostic only)
+Station iteration 74 (x=0.000000e+00 m): omega=1.462128e-01, backtracks=0, merit=2.491368e+04, passes=0/20
+  backward[F,g]=2.113136e-07, 1.773921e-07; fixed_point[F,g]=1.641640e-04, 2.347623e-04
+  raw_delta[F,g,Y]=1.814407e-04, 2.589616e-04, 2.748474e-04; accepted_delta[F,g,Y]=2.652896e-05, 3.786350e-05, 4.018622e-05
+  EQ=2.491368e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.533014e-16, 1.525491e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.347979e-03, 2.784036e-03 (diagnostic only)
+Station iteration 75 (x=0.000000e+00 m): omega=1.462128e-01, backtracks=0, merit=2.258011e+04, passes=0/20
+  backward[F,g]=1.903363e-07, 1.662368e-07; fixed_point[F,g]=1.485191e-04, 2.127958e-04
+  raw_delta[F,g,Y]=1.641640e-04, 2.347623e-04, 2.491368e-04; accepted_delta[F,g,Y]=2.400289e-05, 3.432526e-05, 3.642700e-05
+  EQ=2.258011e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.200146e-16, 1.718229e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.291766e-03, 2.668207e-03 (diagnostic only)
+Station iteration 76 (x=0.000000e+00 m): omega=1.462128e-01, backtracks=0, merit=2.046249e+04, passes=0/20
+  backward[F,g]=1.714602e-07, 1.558996e-07; fixed_point[F,g]=1.343660e-04, 1.928600e-04
+  raw_delta[F,g,Y]=1.485191e-04, 2.127958e-04, 2.258011e-04; accepted_delta[F,g,Y]=2.171540e-05, 3.111348e-05, 3.301502e-05
+  EQ=2.046249e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.751228e-16, 1.418308e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.240657e-03, 2.560905e-03 (diagnostic only)
+Station iteration 77 (x=0.000000e+00 m): omega=1.681448e-01, backtracks=0, merit=1.825536e+04, passes=0/20
+  backward[F,g]=1.519247e-07, 1.448790e-07; fixed_point[F,g]=1.196303e-04, 1.720807e-04
+  raw_delta[F,g,Y]=1.343660e-04, 1.928600e-04, 2.046249e-04; accepted_delta[F,g,Y]=2.259294e-05, 3.242839e-05, 3.440660e-05
+  EQ=1.825536e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.057103e-16, 1.555922e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.187240e-03, 2.446560e-03 (diagnostic only)
+Station iteration 78 (x=0.000000e+00 m): omega=1.681448e-01, backtracks=0, merit=1.628524e+04, passes=0/20
+  backward[F,g]=1.346350e-07, 1.347771e-07; fixed_point[F,g]=1.064991e-04, 1.535284e-04
+  raw_delta[F,g,Y]=1.196303e-04, 1.720807e-04, 1.825536e-04; accepted_delta[F,g,Y]=2.011521e-05, 2.893446e-05, 3.069543e-05
+  EQ=1.628524e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.730033e-16, 1.506501e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.139444e-03, 2.341802e-03 (diagnostic only)
+Station iteration 79 (x=0.000000e+00 m): omega=1.681448e-01, backtracks=0, merit=1.452542e+04, passes=0/20
+  backward[F,g]=1.193304e-07, 1.261448e-07; fixed_point[F,g]=9.479940e-05, 1.369545e-04
+  raw_delta[F,g,Y]=1.064991e-04, 1.535284e-04, 1.628524e-04; accepted_delta[F,g,Y]=1.790726e-05, 2.581500e-05, 2.738277e-05
+  EQ=1.452542e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.768218e-16, 1.375862e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.096699e-03, 2.245773e-03 (diagnostic only)
+Station iteration 80 (x=0.000000e+00 m): omega=1.681448e-01, backtracks=0, merit=1.295379e+04, passes=0/20
+  backward[F,g]=1.057807e-07, 1.183071e-07; fixed_point[F,g]=8.437685e-05, 1.221512e-04
+  raw_delta[F,g,Y]=9.479940e-05, 1.369545e-04, 1.452542e-04; accepted_delta[F,g,Y]=1.594002e-05, 2.302818e-05, 2.442373e-05
+  EQ=1.295379e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.112629e-16, 1.525204e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.058490e-03, 2.157680e-03 (diagnostic only)
+Station iteration 81 (x=0.000000e+00 m): omega=1.933665e-01, backtracks=0, merit=1.134005e+04, passes=0/20
+  backward[F,g]=9.198297e-08, 1.098856e-07; fixed_point[F,g]=7.370689e-05, 1.069492e-04
+  raw_delta[F,g,Y]=8.437685e-05, 1.221512e-04, 1.295379e-04; accepted_delta[F,g,Y]=1.631565e-05, 2.361994e-05, 2.504829e-05
+  EQ=1.134005e-04; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.556282e-16, 1.599911e-15, 0.000000e+00
+  differential_abs_max[F,g]=1.019227e-03, 2.064682e-03 (diagnostic only)
+Station iteration 82 (x=0.000000e+00 m): omega=1.933665e-01, backtracks=0, merit=9.925754e+03, passes=0/20
+  backward[F,g]=8.000008e-08, 1.021014e-07; fixed_point[F,g]=6.438040e-05, 9.362137e-05
+  raw_delta[F,g,Y]=7.370689e-05, 1.069492e-04, 1.134005e-04; accepted_delta[F,g,Y]=1.425244e-05, 2.068040e-05, 2.192786e-05
+  EQ=9.925754e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.524232e-16, 2.073861e-15, 0.000000e+00
+  differential_abs_max[F,g]=9.847873e-04, 1.980375e-03 (diagnostic only)
+Station iteration 83 (x=0.000000e+00 m): omega=1.933665e-01, backtracks=0, merit=8.688108e+03, passes=0/20
+  backward[F,g]=6.959093e-08, 9.490728e-08; fixed_point[F,g]=5.622759e-05, 8.194203e-05
+  raw_delta[F,g,Y]=6.438040e-05, 9.362137e-05, 9.925754e-05; accepted_delta[F,g,Y]=1.244901e-05, 1.810323e-05, 1.919308e-05
+  EQ=8.688108e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.240364e-16, 1.495560e-15, 0.000000e+00
+  differential_abs_max[F,g]=9.545933e-04, 1.903863e-03 (diagnostic only)
+Station iteration 84 (x=0.000000e+00 m): omega=1.933665e-01, backtracks=0, merit=7.603437e+03, passes=0/20
+  backward[F,g]=6.054678e-08, 8.825865e-08; fixed_point[F,g]=4.910195e-05, 7.172226e-05
+  raw_delta[F,g,Y]=5.622759e-05, 8.194203e-05, 8.688108e-05; accepted_delta[F,g,Y]=1.087253e-05, 1.584484e-05, 1.679989e-05
+  EQ=7.603437e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.873064e-16, 1.503375e-15, 0.000000e+00
+  differential_abs_max[F,g]=9.281336e-04, 1.834341e-03 (diagnostic only)
+Station iteration 85 (x=0.000000e+00 m): omega=2.223714e-01, backtracks=0, merit=6.510515e+03, passes=0/20
+  backward[F,g]=5.150790e-08, 8.119213e-08; fixed_point[F,g]=4.194104e-05, 6.142325e-05
+  raw_delta[F,g,Y]=4.910195e-05, 7.172226e-05, 7.603437e-05; accepted_delta[F,g,Y]=1.091887e-05, 1.594898e-05, 1.690787e-05
+  EQ=6.510515e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.024788e-16, 1.314679e-15, 0.000000e+00
+  differential_abs_max[F,g]=9.014792e-04, 1.761607e-03 (diagnostic only)
+Station iteration 86 (x=0.000000e+00 m): omega=2.223714e-01, backtracks=0, merit=5.573461e+03, passes=0/20
+  backward[F,g]=4.382816e-08, 7.474052e-08; fixed_point[F,g]=3.582194e-05, 5.259158e-05
+  raw_delta[F,g,Y]=4.194104e-05, 6.142325e-05, 6.510515e-05; accepted_delta[F,g,Y]=9.326489e-06, 1.365878e-05, 1.447753e-05
+  EQ=5.573461e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.326223e-16, 1.272491e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.786372e-04, 1.696320e-03 (diagnostic only)
+Station iteration 87 (x=0.000000e+00 m): omega=2.223714e-01, backtracks=0, merit=4.770295e+03, passes=0/20
+  backward[F,g]=3.730130e-08, 6.884875e-08; fixed_point[F,g]=3.059339e-05, 4.502047e-05
+  raw_delta[F,g,Y]=3.582194e-05, 5.259158e-05, 5.573461e-05; accepted_delta[F,g,Y]=7.965775e-06, 1.169487e-05, 1.239379e-05
+  EQ=4.770295e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.457142e-16, 1.636554e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.590715e-04, 1.637617e-03 (diagnostic only)
+Station iteration 88 (x=0.000000e+00 m): omega=2.223714e-01, backtracks=0, merit=4.082983e+03, passes=0/20
+  backward[F,g]=3.175268e-08, 6.346632e-08; fixed_point[F,g]=2.612502e-05, 3.853181e-05
+  raw_delta[F,g,Y]=3.059339e-05, 4.502047e-05, 4.770295e-05; accepted_delta[F,g,Y]=6.803095e-06, 1.001127e-05, 1.060777e-05
+  EQ=4.082983e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.869755e-16, 1.270182e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.423195e-04, 1.584728e-03 (diagnostic only)
+Station iteration 89 (x=0.000000e+00 m): omega=2.557271e-01, backtracks=0, merit=3.405854e+03, passes=0/20
+  backward[F,g]=2.632669e-08, 5.780909e-08; fixed_point[F,g]=2.173425e-05, 3.213837e-05
+  raw_delta[F,g,Y]=2.612502e-05, 3.853181e-05, 4.082983e-05; accepted_delta[F,g,Y]=6.680877e-06, 9.853629e-06, 1.044130e-05
+  EQ=3.405854e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.788539e-16, 1.663388e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.258312e-04, 1.529837e-03 (diagnostic only)
+Station iteration 90 (x=0.000000e+00 m): omega=2.557271e-01, backtracks=0, merit=2.840315e+03, passes=0/20
+  backward[F,g]=2.183317e-08, 5.270851e-08; fixed_point[F,g]=1.807900e-05, 2.679935e-05
+  raw_delta[F,g,Y]=2.173425e-05, 3.213837e-05, 3.405854e-05; accepted_delta[F,g,Y]=5.558038e-06, 8.218655e-06, 8.709694e-06
+  EQ=2.840315e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.856822e-16, 1.302733e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.120814e-04, 1.506656e-03 (diagnostic only)
+Station iteration 91 (x=0.000000e+00 m): omega=2.557271e-01, backtracks=0, merit=2.368145e+03, passes=0/20
+  backward[F,g]=1.811062e-08, 4.810608e-08; fixed_point[F,g]=1.503668e-05, 2.234229e-05
+  raw_delta[F,g,Y]=1.807900e-05, 2.679935e-05, 2.840315e-05; accepted_delta[F,g,Y]=4.623291e-06, 6.853321e-06, 7.263456e-06
+  EQ=2.368145e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.114250e-16, 1.542117e-15, 0.000000e+00
+  differential_abs_max[F,g]=8.006202e-04, 1.462874e-03 (diagnostic only)
+Station iteration 92 (x=0.000000e+00 m): omega=2.557271e-01, backtracks=0, merit=1.974038e+03, passes=0/20
+  backward[F,g]=1.502581e-08, 4.394943e-08; fixed_point[F,g]=1.250607e-05, 1.862500e-05
+  raw_delta[F,g,Y]=1.503668e-05, 2.234229e-05, 2.368145e-05; accepted_delta[F,g,Y]=3.845288e-06, 5.713530e-06, 6.055990e-06
+  EQ=1.974038e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.866063e-16, 1.503543e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.910702e-04, 1.506026e-03 (diagnostic only)
+Station iteration 93 (x=0.000000e+00 m): omega=2.940862e-01, backtracks=0, merit=1.595873e+03, passes=0/20
+  backward[F,g]=1.208516e-08, 3.962806e-08; fixed_point[F,g]=1.008446e-05, 1.505895e-05
+  raw_delta[F,g,Y]=1.250607e-05, 1.862500e-05, 1.974038e-05; accepted_delta[F,g,Y]=3.677863e-06, 5.477356e-06, 5.805372e-06
+  EQ=1.595873e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.829028e-16, 1.465719e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.819220e-04, 1.435905e-03 (diagnostic only)
+Station iteration 94 (x=0.000000e+00 m): omega=2.940862e-01, backtracks=0, merit=1.289802e+03, passes=0/20
+  backward[F,g]=9.722302e-09, 3.920589e-08; fixed_point[F,g]=8.130609e-06, 1.217239e-05
+  raw_delta[F,g,Y]=1.008446e-05, 1.505895e-05, 1.595873e-05; accepted_delta[F,g,Y]=2.965700e-06, 4.428630e-06, 4.693243e-06
+  EQ=1.289802e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.418723e-16, 1.189561e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.745335e-04, 1.641646e-03 (diagnostic only)
+Station iteration 95 (x=0.000000e+00 m): omega=2.940862e-01, backtracks=0, merit=1.042202e+03, passes=0/20
+  backward[F,g]=7.823056e-09, 3.242973e-08; fixed_point[F,g]=6.554687e-06, 9.838063e-06
+  raw_delta[F,g,Y]=8.130609e-06, 1.217239e-05, 1.289802e-05; accepted_delta[F,g,Y]=2.391100e-06, 3.579731e-06, 3.793130e-06
+  EQ=1.042202e-05; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.518530e-16, 1.732259e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.685684e-04, 1.405222e-03 (diagnostic only)
+Station iteration 96 (x=0.000000e+00 m): omega=2.940862e-01, backtracks=0, merit=8.419219e+02, passes=0/20
+  backward[F,g]=6.295977e-09, 8.277079e-08; fixed_point[F,g]=5.283397e-06, 7.950496e-06
+  raw_delta[F,g,Y]=6.554687e-06, 9.838063e-06, 1.042202e-05; accepted_delta[F,g,Y]=1.927643e-06, 2.893239e-06, 3.064972e-06
+  EQ=8.419219e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.671196e-16, 1.366533e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.637537e-04, 2.484232e-03 (diagnostic only)
+Station iteration 97 (x=0.000000e+00 m): omega=3.381992e-01, backtracks=0, merit=1.430235e+03, passes=0/20
+  backward[F,g]=4.883598e-09, 1.430235e-07; fixed_point[F,g]=4.105182e-06, 6.194738e-06
+  raw_delta[F,g,Y]=5.283397e-06, 7.950496e-06, 8.419219e-06; accepted_delta[F,g,Y]=1.786840e-06, 2.688851e-06, 2.847373e-06
+  EQ=6.557473e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.699624e-16, 1.310100e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.592861e-04, 1.779849e-03 (diagnostic only)
+Station iteration 98 (x=0.000000e+00 m): omega=8.454979e-02, backtracks=2, merit=6.194830e+02, passes=0/20
+  backward[F,g]=4.609893e-09, 2.606484e-08; fixed_point[F,g]=3.875836e-06, 5.852312e-06
+  raw_delta[F,g,Y]=4.105182e-06, 6.194738e-06, 6.557473e-06; accepted_delta[F,g,Y]=3.470922e-07, 5.237638e-07, 5.544329e-07
+  EQ=6.194830e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.803504e-16, 1.481123e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.584174e-04, 1.368802e-03 (diagnostic only)
+Station iteration 99 (x=0.000000e+00 m): omega=8.454979e-02, backtracks=0, merit=5.852111e+02, passes=0/20
+  backward[F,g]=4.351566e-09, 2.543768e-08; fixed_point[F,g]=3.659566e-06, 5.528790e-06
+  raw_delta[F,g,Y]=3.875836e-06, 5.852312e-06, 6.194830e-06; accepted_delta[F,g,Y]=3.277011e-07, 4.948118e-07, 5.237716e-07
+  EQ=5.852111e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.375032e-16, 1.645492e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.575970e-04, 1.380595e-03 (diagnostic only)
+Station iteration 100 (x=0.000000e+00 m): omega=8.454979e-02, backtracks=0, merit=5.528301e+02, passes=0/20
+  backward[F,g]=4.107745e-09, 2.483137e-08; fixed_point[F,g]=3.455405e-06, 5.223100e-06
+  raw_delta[F,g,Y]=3.659566e-06, 5.528790e-06, 5.852111e-06; accepted_delta[F,g,Y]=3.094155e-07, 4.674580e-07, 4.947947e-07
+  EQ=5.528301e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.355410e-16, 1.502005e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.568222e-04, 1.385643e-03 (diagnostic only)
+Station iteration 101 (x=0.000000e+00 m): omega=8.454979e-02, backtracks=0, merit=5.222360e+02, passes=0/20
+  backward[F,g]=3.877611e-09, 2.424210e-08; fixed_point[F,g]=3.262625e-06, 4.934257e-06
+  raw_delta[F,g,Y]=3.455405e-06, 5.223100e-06, 5.528301e-06; accepted_delta[F,g,Y]=2.921538e-07, 4.416120e-07, 4.674167e-07
+  EQ=5.222360e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.645631e-16, 1.475658e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.560906e-04, 1.382965e-03 (diagnostic only)
+Station iteration 102 (x=0.000000e+00 m): omega=8.454979e-02, backtracks=0, merit=4.933301e+02, passes=0/20
+  backward[F,g]=3.660395e-09, 2.366911e-08; fixed_point[F,g]=3.080588e-06, 4.661337e-06
+  raw_delta[F,g,Y]=3.262625e-06, 4.934257e-06, 5.222360e-06; accepted_delta[F,g,Y]=2.758542e-07, 4.171904e-07, 4.415494e-07
+  EQ=4.933301e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.421009e-16, 1.373742e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.553996e-04, 1.379924e-03 (diagnostic only)
+Station iteration 103 (x=0.000000e+00 m): omega=9.723226e-02, backtracks=0, merit=4.619228e+02, passes=0/20
+  backward[F,g]=3.424614e-09, 2.302823e-08; fixed_point[F,g]=2.882912e-06, 4.364784e-06
+  raw_delta[F,g,Y]=3.080588e-06, 4.661337e-06, 4.933301e-06; accepted_delta[F,g,Y]=2.995325e-07, 4.532323e-07, 4.796760e-07
+  EQ=4.619228e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.372994e-16, 1.512051e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.546492e-04, 1.376464e-03 (diagnostic only)
+Station iteration 104 (x=0.000000e+00 m): omega=9.723226e-02, backtracks=0, merit=4.325091e+02, passes=0/20
+  backward[F,g]=3.204047e-09, 2.240745e-08; fixed_point[F,g]=2.697908e-06, 4.087040e-06
+  raw_delta[F,g,Y]=2.882912e-06, 4.364784e-06, 4.619228e-06; accepted_delta[F,g,Y]=2.803121e-07, 4.243978e-07, 4.491379e-07
+  EQ=4.325091e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.914243e-16, 1.608179e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.539469e-04, 1.373073e-03 (diagnostic only)
+Station iteration 105 (x=0.000000e+00 m): omega=9.723226e-02, backtracks=0, merit=4.049736e+02, passes=0/20
+  backward[F,g]=2.997710e-09, 2.180599e-08; fixed_point[F,g]=2.524763e-06, 3.826915e-06
+  raw_delta[F,g,Y]=2.697908e-06, 4.087040e-06, 4.325091e-06; accepted_delta[F,g,Y]=2.623237e-07, 3.973921e-07, 4.205384e-07
+  EQ=4.049736e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.476556e-16, 1.929486e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.532895e-04, 1.369752e-03 (diagnostic only)
+Station iteration 106 (x=0.000000e+00 m): omega=9.723226e-02, backtracks=0, merit=3.791998e+02, passes=0/20
+  backward[F,g]=2.804681e-09, 2.122313e-08; fixed_point[F,g]=2.362720e-06, 3.583298e-06
+  raw_delta[F,g,Y]=2.524763e-06, 3.826915e-06, 4.049736e-06; accepted_delta[F,g,Y]=2.454884e-07, 3.720996e-07, 3.937650e-07
+  EQ=3.791998e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.887124e-16, 1.565996e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.526742e-04, 1.366499e-03 (diagnostic only)
+Station iteration 107 (x=0.000000e+00 m): omega=1.118171e-01, backtracks=0, merit=3.514407e+02, passes=0/20
+  backward[F,g]=2.597015e-09, 2.057343e-08; fixed_point[F,g]=2.188318e-06, 3.320920e-06
+  raw_delta[F,g,Y]=2.362720e-06, 3.583298e-06, 3.791998e-06; accepted_delta[F,g,Y]=2.641925e-07, 4.006739e-07, 4.240102e-07
+  EQ=3.514407e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.081662e-16, 1.466322e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.520119e-04, 1.362835e-03 (diagnostic only)
+Station iteration 108 (x=0.000000e+00 m): omega=1.118171e-01, backtracks=0, merit=3.257078e+02, passes=0/20
+  backward[F,g]=2.404747e-09, 1.994653e-08; fixed_point[F,g]=2.026778e-06, 3.077699e-06
+  raw_delta[F,g,Y]=2.188318e-06, 3.320920e-06, 3.514407e-06; accepted_delta[F,g,Y]=2.446914e-07, 3.713356e-07, 3.929708e-07
+  EQ=3.257078e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.643788e-16, 1.552861e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.513984e-04, 1.359258e-03 (diagnostic only)
+Station iteration 109 (x=0.000000e+00 m): omega=1.118171e-01, backtracks=0, merit=3.018536e+02, passes=0/20
+  backward[F,g]=2.226734e-09, 1.934147e-08; fixed_point[F,g]=1.877152e-06, 2.852241e-06
+  raw_delta[F,g,Y]=2.026778e-06, 3.077699e-06, 3.257078e-06; accepted_delta[F,g,Y]=2.266284e-07, 3.441394e-07, 3.641970e-07
+  EQ=3.018536e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.823088e-16, 1.321827e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.508300e-04, 1.355765e-03 (diagnostic only)
+Station iteration 110 (x=0.000000e+00 m): omega=1.118171e-01, backtracks=0, merit=2.797416e+02, passes=0/20
+  backward[F,g]=2.061917e-09, 1.875733e-08; fixed_point[F,g]=1.738563e-06, 2.643554e-06
+  raw_delta[F,g,Y]=1.877152e-06, 2.852241e-06, 3.018536e-06; accepted_delta[F,g,Y]=2.098977e-07, 3.189293e-07, 3.375240e-07
+  EQ=2.797416e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.130334e-16, 1.642037e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.503036e-04, 1.352354e-03 (diagnostic only)
+Station iteration 111 (x=0.000000e+00 m): omega=1.285897e-01, backtracks=0, merit=2.561703e+02, passes=0/20
+  backward[F,g]=1.886423e-09, 1.810863e-08; fixed_point[F,g]=1.590943e-06, 2.421126e-06
+  raw_delta[F,g,Y]=1.738563e-06, 2.643554e-06, 2.797416e-06; accepted_delta[F,g,Y]=2.235612e-07, 3.399337e-07, 3.597187e-07
+  EQ=2.561703e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.411026e-16, 1.242471e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.497427e-04, 1.348525e-03 (diagnostic only)
+Station iteration 112 (x=0.000000e+00 m): omega=1.285897e-01, backtracks=0, merit=2.345799e+02, passes=0/20
+  backward[F,g]=1.725885e-09, 1.748536e-08; fixed_point[F,g]=1.455847e-06, 2.217373e-06
+  raw_delta[F,g,Y]=1.590943e-06, 2.421126e-06, 2.561703e-06; accepted_delta[F,g,Y]=2.045788e-07, 3.113317e-07, 3.294086e-07
+  EQ=2.345799e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.857310e-16, 1.299149e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.492294e-04, 1.344799e-03 (diagnostic only)
+Station iteration 113 (x=0.000000e+00 m): omega=1.285897e-01, backtracks=0, merit=2.148043e+02, passes=0/20
+  backward[F,g]=1.579025e-09, 1.688633e-08; fixed_point[F,g]=1.332214e-06, 2.030732e-06
+  raw_delta[F,g,Y]=1.455847e-06, 2.217373e-06, 2.345799e-06; accepted_delta[F,g,Y]=1.872068e-07, 2.851312e-07, 3.016454e-07
+  EQ=2.148043e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.883891e-16, 1.310686e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.487596e-04, 1.341174e-03 (diagnostic only)
+Station iteration 114 (x=0.000000e+00 m): omega=1.285897e-01, backtracks=0, merit=1.966915e+02, passes=0/20
+  backward[F,g]=1.444675e-09, 1.639845e-08; fixed_point[F,g]=1.219074e-06, 1.859771e-06
+  raw_delta[F,g,Y]=1.332214e-06, 2.030732e-06, 2.148043e-06; accepted_delta[F,g,Y]=1.713090e-07, 2.611312e-07, 2.762161e-07
+  EQ=1.966915e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.682041e-16, 1.393331e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.483296e-04, 1.337646e-03 (diagnostic only)
+Station iteration 115 (x=0.000000e+00 m): omega=1.478781e-01, backtracks=0, merit=1.776137e+02, passes=0/20
+  backward[F,g]=1.303332e-09, 1.592335e-08; fixed_point[F,g]=1.100005e-06, 1.679686e-06
+  raw_delta[F,g,Y]=1.219074e-06, 1.859771e-06, 1.966915e-06; accepted_delta[F,g,Y]=1.802743e-07, 2.750194e-07, 2.908636e-07
+  EQ=1.776137e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.416476e-16, 1.488885e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.478770e-04, 1.333699e-03 (diagnostic only)
+Station iteration 116 (x=0.000000e+00 m): omega=1.478781e-01, backtracks=0, merit=1.603818e+02, passes=0/20
+  backward[F,g]=1.175832e-09, 1.546250e-08; fixed_point[F,g]=9.925581e-07, 1.517009e-06
+  raw_delta[F,g,Y]=1.100005e-06, 1.679686e-06, 1.776137e-06; accepted_delta[F,g,Y]=1.626666e-07, 2.483888e-07, 2.626518e-07
+  EQ=1.603818e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.604285e-16, 1.821653e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.474686e-04, 1.329874e-03 (diagnostic only)
+Station iteration 117 (x=0.000000e+00 m): omega=1.478781e-01, backtracks=0, merit=1.501545e+02, passes=0/20
+  backward[F,g]=1.060815e-09, 1.501545e-08; fixed_point[F,g]=8.956005e-07, 1.370062e-06
+  raw_delta[F,g,Y]=9.925581e-07, 1.517009e-06, 1.603818e-06; accepted_delta[F,g,Y]=1.467776e-07, 2.243324e-07, 2.371696e-07
+  EQ=1.448308e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.675942e-16, 1.724322e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.470999e-04, 1.326167e-03 (diagnostic only)
+Station iteration 118 (x=0.000000e+00 m): omega=1.478781e-01, backtracks=0, merit=1.458177e+02, passes=0/20
+  backward[F,g]=9.570591e-10, 1.458177e-08; fixed_point[F,g]=8.081090e-07, 1.237327e-06
+  raw_delta[F,g,Y]=8.956005e-07, 1.370062e-06, 1.448308e-06; accepted_delta[F,g,Y]=1.324397e-07, 2.026021e-07, 2.141731e-07
+  EQ=1.308010e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.559899e-16, 1.350100e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.467673e-04, 1.322574e-03 (diagnostic only)
+Station iteration 119 (x=0.000000e+00 m): omega=1.700598e-01, backtracks=0, merit=1.409791e+02, passes=0/20
+  backward[F,g]=8.494193e-10, 1.409791e-08; fixed_point[F,g]=7.173179e-07, 1.099450e-06
+  raw_delta[F,g,Y]=8.081090e-07, 1.237327e-06, 1.308010e-06; accepted_delta[F,g,Y]=1.374269e-07, 2.104196e-07, 2.224400e-07
+  EQ=1.162274e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.948225e-16, 1.551443e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.464220e-04, 1.318569e-03 (diagnostic only)
+Station iteration 120 (x=0.000000e+00 m): omega=1.700598e-01, backtracks=0, merit=1.363063e+02, passes=0/20
+  backward[F,g]=7.538951e-10, 1.363063e-08; fixed_point[F,g]=6.367224e-07, 9.769167e-07
+  raw_delta[F,g,Y]=7.173179e-07, 1.099450e-06, 1.162274e-06; accepted_delta[F,g,Y]=1.219870e-07, 1.869722e-07, 1.976561e-07
+  EQ=1.032753e-06; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.649968e-16, 1.394200e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.461154e-04, 1.314705e-03 (diagnostic only)
+Station iteration 121 (x=0.000000e+00 m): omega=1.700598e-01, backtracks=0, merit=1.317932e+02, passes=0/20
+  backward[F,g]=6.691205e-10, 1.317932e-08; fixed_point[F,g]=5.651783e-07, 8.680242e-07
+  raw_delta[F,g,Y]=6.367224e-07, 9.769167e-07, 1.032753e-06; accepted_delta[F,g,Y]=1.082809e-07, 1.661343e-07, 1.756298e-07
+  EQ=9.176477e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.761584e-16, 1.699960e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.458433e-04, 1.310976e-03 (diagnostic only)
+Station iteration 122 (x=0.000000e+00 m): omega=1.700598e-01, backtracks=0, merit=1.274339e+02, passes=0/20
+  backward[F,g]=5.938850e-10, 1.274339e-08; fixed_point[F,g]=5.016698e-07, 7.712572e-07
+  raw_delta[F,g,Y]=5.651783e-07, 8.680242e-07, 9.176477e-07; accepted_delta[F,g,Y]=9.611412e-08, 1.476160e-07, 1.560550e-07
+  EQ=8.153572e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.516619e-16, 1.601834e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.456017e-04, 1.307378e-03 (diagnostic only)
+Station iteration 123 (x=0.000000e+00 m): omega=1.955688e-01, backtracks=0, merit=1.225913e+02, passes=0/20
+  backward[F,g]=5.170977e-10, 1.225913e-08; fixed_point[F,g]=4.368390e-07, 6.723701e-07
+  raw_delta[F,g,Y]=5.016698e-07, 7.712572e-07, 8.153572e-07; accepted_delta[F,g,Y]=9.811097e-08, 1.508338e-07, 1.594584e-07
+  EQ=7.108230e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.720011e-16, 1.093673e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.453550e-04, 1.303384e-03 (diagnostic only)
+Station iteration 124 (x=0.000000e+00 m): omega=1.955688e-01, backtracks=0, merit=1.179377e+02, passes=0/20
+  backward[F,g]=4.502446e-10, 1.179377e-08; fixed_point[F,g]=3.803834e-07, 5.861526e-07
+  raw_delta[F,g,Y]=4.368390e-07, 6.723701e-07, 7.108230e-07; accepted_delta[F,g,Y]=8.543208e-08, 1.314946e-07, 1.390148e-07
+  EQ=6.196800e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.835170e-16, 1.148658e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.451401e-04, 1.299550e-03 (diagnostic only)
+Station iteration 125 (x=0.000000e+00 m): omega=1.955688e-01, backtracks=0, merit=1.134653e+02, passes=0/20
+  backward[F,g]=3.920387e-10, 1.134653e-08; fixed_point[F,g]=3.312217e-07, 5.109846e-07
+  raw_delta[F,g,Y]=3.803834e-07, 5.861526e-07, 6.196800e-07; accepted_delta[F,g,Y]=7.439112e-08, 1.146332e-07, 1.211901e-07
+  EQ=5.402156e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.766143e-16, 1.178297e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.449530e-04, 1.295868e-03 (diagnostic only)
+Station iteration 126 (x=0.000000e+00 m): omega=1.955688e-01, backtracks=0, merit=1.091666e+02, passes=0/20
+  backward[F,g]=3.413605e-10, 1.091666e-08; fixed_point[F,g]=2.884120e-07, 4.454525e-07
+  raw_delta[F,g,Y]=3.312217e-07, 5.109846e-07, 5.402156e-07; accepted_delta[F,g,Y]=6.477662e-08, 9.993264e-08, 1.056493e-07
+  EQ=4.709366e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.774243e-16, 1.718461e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.447900e-04, 1.292332e-03 (diagnostic only)
+Station iteration 127 (x=0.000000e+00 m): omega=2.249041e-01, backtracks=0, merit=1.044146e+02, passes=0/20
+  backward[F,g]=2.906175e-10, 1.044146e-08; fixed_point[F,g]=2.455423e-07, 3.797537e-07
+  raw_delta[F,g,Y]=2.884120e-07, 4.454525e-07, 4.709366e-07; accepted_delta[F,g,Y]=6.486505e-08, 1.001841e-07, 1.059156e-07
+  EQ=4.014798e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.624944e-16, 1.436290e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.446268e-04, 1.288426e-03 (diagnostic only)
+Station iteration 128 (x=0.000000e+00 m): omega=2.249041e-01, backtracks=0, merit=9.987396e+01, passes=0/20
+  backward[F,g]=2.474200e-10, 9.987396e-09; fixed_point[F,g]=2.090435e-07, 3.237448e-07
+  raw_delta[F,g,Y]=2.455423e-07, 3.797537e-07, 4.014798e-07; accepted_delta[F,g,Y]=5.522348e-08, 8.540817e-08, 9.029447e-08
+  EQ=3.422659e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.941523e-16, 1.458245e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.444878e-04, 1.284698e-03 (diagnostic only)
+Station iteration 129 (x=0.000000e+00 m): omega=2.249041e-01, backtracks=0, merit=9.553465e+01, passes=0/20
+  backward[F,g]=2.106459e-10, 9.553465e-09; fixed_point[F,g]=1.779690e-07, 2.759984e-07
+  raw_delta[F,g,Y]=2.090435e-07, 3.237448e-07, 3.422659e-07; accepted_delta[F,g,Y]=4.701475e-08, 7.281153e-08, 7.697701e-08
+  EQ=2.917865e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.023969e-16, 1.784727e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.443695e-04, 1.281137e-03 (diagnostic only)
+Station iteration 130 (x=0.000000e+00 m): omega=2.249041e-01, backtracks=0, merit=9.138732e+01, passes=0/20
+  backward[F,g]=1.793385e-10, 9.138732e-09; fixed_point[F,g]=1.515132e-07, 2.352973e-07
+  raw_delta[F,g,Y]=1.779690e-07, 2.759984e-07, 2.917865e-07; accepted_delta[F,g,Y]=4.002597e-08, 6.207318e-08, 6.562399e-08
+  EQ=2.487547e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.558826e-16, 1.691365e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.442687e-04, 1.277737e-03 (diagnostic only)
+Station iteration 131 (x=0.000000e+00 m): omega=2.586397e-01, backtracks=0, merit=8.684037e+01, passes=0/20
+  backward[F,g]=1.486879e-10, 8.684037e-09; fixed_point[F,g]=1.256110e-07, 1.953987e-07
+  raw_delta[F,g,Y]=1.515132e-07, 2.352973e-07, 2.487547e-07; accepted_delta[F,g,Y]=3.918732e-08, 6.085724e-08, 6.433785e-08
+  EQ=2.065712e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.455752e-16, 1.559163e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.441700e-04, 1.274001e-03 (diagnostic only)
+Station iteration 132 (x=0.000000e+00 m): omega=2.586397e-01, backtracks=0, merit=8.261557e+01, passes=0/20
+  backward[F,g]=1.232769e-10, 8.261557e-09; fixed_point[F,g]=1.041366e-07, 1.622728e-07
+  raw_delta[F,g,Y]=1.256110e-07, 1.953987e-07, 2.065712e-07; accepted_delta[F,g,Y]=3.248799e-08, 5.053787e-08, 5.342751e-08
+  EQ=1.715471e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.117764e-16, 1.493714e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.440881e-04, 1.270458e-03 (diagnostic only)
+Station iteration 133 (x=0.000000e+00 m): omega=2.586397e-01, backtracks=0, merit=7.859197e+01, passes=0/20
+  backward[F,g]=1.022094e-10, 7.859197e-09; fixed_point[F,g]=8.633394e-08, 1.347786e-07
+  raw_delta[F,g,Y]=1.041366e-07, 1.622728e-07, 1.715471e-07; accepted_delta[F,g,Y]=2.693387e-08, 4.197019e-08, 4.436888e-08
+  EQ=1.424694e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.040670e-16, 1.573039e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.440203e-04, 1.267095e-03 (diagnostic only)
+Station iteration 134 (x=0.000000e+00 m): omega=2.586397e-01, backtracks=0, merit=7.476044e+01, passes=0/20
+  backward[F,g]=8.474293e-11, 7.476044e-09; fixed_point[F,g]=7.157458e-08, 1.120142e-07
+  raw_delta[F,g,Y]=8.633394e-08, 1.347786e-07, 1.424694e-07; accepted_delta[F,g,Y]=2.232939e-08, 3.485910e-08, 3.684825e-08
+  EQ=1.183275e-07; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.832649e-16, 1.633950e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.439640e-04, 1.263905e-03 (diagnostic only)
+Station iteration 135 (x=0.000000e+00 m): omega=2.974357e-01, backtracks=0, merit=7.056560e+01, passes=0/20
+  backward[F,g]=6.808955e-11, 7.056560e-09; fixed_point[F,g]=5.750253e-08, 9.027049e-08
+  raw_delta[F,g,Y]=7.157458e-08, 1.120142e-07, 1.183275e-07; accepted_delta[F,g,Y]=2.128883e-08, 3.331701e-08, 3.519483e-08
+  EQ=9.528046e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.487952e-16, 1.391306e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.439103e-04, 1.260422e-03 (diagnostic only)
+Station iteration 136 (x=0.000000e+00 m): omega=2.974357e-01, backtracks=0, merit=6.660182e+01, passes=0/20
+  backward[F,g]=5.470906e-11, 6.660182e-09; fixed_point[F,g]=4.619739e-08, 7.276355e-08
+  raw_delta[F,g,Y]=5.750253e-08, 9.027049e-08, 9.528046e-08; accepted_delta[F,g,Y]=1.710330e-08, 2.684967e-08, 2.833981e-08
+  EQ=7.673072e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.619179e-16, 1.161674e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.438672e-04, 1.257143e-03 (diagnostic only)
+Station iteration 137 (x=0.000000e+00 m): omega=2.974357e-01, backtracks=0, merit=6.285951e+01, passes=0/20
+  backward[F,g]=4.395869e-11, 6.285951e-09; fixed_point[F,g]=3.711398e-08, 5.866677e-08
+  raw_delta[F,g,Y]=4.619739e-08, 7.276355e-08, 7.673072e-08; accepted_delta[F,g,Y]=1.374075e-08, 2.164248e-08, 2.282245e-08
+  EQ=6.182109e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.974502e-16, 1.692536e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.438326e-04, 1.254052e-03 (diagnostic only)
+Station iteration 138 (x=0.000000e+00 m): omega=2.974357e-01, backtracks=0, merit=5.932042e+01, passes=0/20
+  backward[F,g]=3.532105e-11, 5.932042e-09; fixed_point[F,g]=2.981815e-08, 4.731605e-08
+  raw_delta[F,g,Y]=3.711398e-08, 5.866677e-08, 6.182109e-08; accepted_delta[F,g,Y]=1.103902e-08, 1.744959e-08, 1.838780e-08
+  EQ=4.984962e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.649441e-16, 1.834264e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.438047e-04, 1.251147e-03 (diagnostic only)
+Station iteration 139 (x=0.000000e+00 m): omega=3.420510e-01, backtracks=0, merit=5.549044e+01, passes=0/20
+  backward[F,g]=2.733963e-11, 5.549044e-09; fixed_point[F,g]=2.307343e-08, 3.680289e-08
+  raw_delta[F,g,Y]=2.981815e-08, 4.731605e-08, 4.984962e-08; accepted_delta[F,g,Y]=1.019933e-08, 1.618450e-08, 1.705112e-08
+  EQ=3.877472e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.132945e-16, 1.347520e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437790e-04, 1.247983e-03 (diagnostic only)
+Station iteration 140 (x=0.000000e+00 m): omega=3.420510e-01, backtracks=0, merit=5.186774e+01, passes=0/20
+  backward[F,g]=2.116176e-11, 5.186774e-09; fixed_point[F,g]=1.786341e-08, 2.864552e-08
+  raw_delta[F,g,Y]=2.307343e-08, 3.680289e-08, 3.877472e-08; accepted_delta[F,g,Y]=7.892292e-09, 1.258847e-08, 1.326293e-08
+  EQ=3.015728e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.757541e-16, 1.520330e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437591e-04, 1.245072e-03 (diagnostic only)
+Station iteration 141 (x=0.000000e+00 m): omega=3.420510e-01, backtracks=0, merit=4.859267e+01, passes=0/20
+  backward[F,g]=1.637983e-11, 4.859267e-09; fixed_point[F,g]=1.380668e-08, 2.230573e-08
+  raw_delta[F,g,Y]=1.786341e-08, 2.864552e-08, 3.015728e-08; accepted_delta[F,g,Y]=6.110197e-09, 9.798231e-09, 1.031533e-08
+  EQ=2.372758e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.862959e-16, 1.344472e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437437e-04, 1.242234e-03 (diagnostic only)
+Station iteration 142 (x=0.000000e+00 m): omega=3.420510e-01, backtracks=0, merit=4.518665e+01, passes=0/20
+  backward[F,g]=1.267937e-11, 4.518665e-09; fixed_point[F,g]=1.073215e-08, 1.756953e-08
+  raw_delta[F,g,Y]=1.380668e-08, 2.230573e-08, 2.372758e-08; accepted_delta[F,g,Y]=4.722591e-09, 7.629698e-09, 8.116042e-09
+  EQ=2.019243e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.734151e-16, 1.136678e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437317e-04, 1.239923e-03 (diagnostic only)
+Station iteration 143 (x=0.000000e+00 m): omega=3.933587e-01, backtracks=0, merit=4.528252e+01, passes=0/20
+  backward[F,g]=9.383689e-12, 4.528252e-09; fixed_point[F,g]=7.807705e-09, 1.327365e-08
+  raw_delta[F,g,Y]=1.073215e-08, 1.756953e-08, 2.019243e-08; accepted_delta[F,g,Y]=4.221584e-09, 6.911129e-09, 7.942868e-09
+  EQ=1.505532e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.610552e-16, 1.559081e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437211e-04, 1.236342e-03 (diagnostic only)
+Station iteration 144 (x=0.000000e+00 m): omega=3.933587e-01, backtracks=0, merit=4.426694e+01, passes=0/20
+  backward[F,g]=6.949850e-12, 4.426694e-09; fixed_point[F,g]=6.222968e-09, 1.042797e-08
+  raw_delta[F,g,Y]=7.807705e-09, 1.327365e-08, 1.505532e-08; accepted_delta[F,g,Y]=3.071229e-09, 5.221308e-09, 5.922141e-09
+  EQ=6.265278e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.612365e-16, 1.477214e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437133e-04, 1.236601e-03 (diagnostic only)
+Station iteration 145 (x=0.000000e+00 m): omega=9.833968e-02, backtracks=2, merit=3.863664e+01, passes=0/20
+  backward[F,g]=6.494792e-12, 3.863664e-09; fixed_point[F,g]=5.468046e-09, 9.616293e-09
+  raw_delta[F,g,Y]=6.222968e-09, 1.042797e-08, 6.265278e-08; accepted_delta[F,g,Y]=6.119646e-10, 1.025483e-09, 6.161254e-09
+  EQ=1.022378e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.080732e-16, 1.505240e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437118e-04, 1.233630e-03 (diagnostic only)
+Station iteration 146 (x=0.000000e+00 m): omega=9.833968e-02, backtracks=0, merit=3.738857e+01, passes=0/20
+  backward[F,g]=6.073141e-12, 3.738857e-09; fixed_point[F,g]=5.120753e-09, 9.068418e-09
+  raw_delta[F,g,Y]=5.468046e-09, 9.616293e-09, 1.022378e-08; accepted_delta[F,g,Y]=5.377259e-10, 9.456631e-10, 1.005403e-09
+  EQ=9.586683e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.624847e-16, 1.228549e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437104e-04, 1.233289e-03 (diagnostic only)
+Station iteration 147 (x=0.000000e+00 m): omega=9.833968e-02, backtracks=0, merit=3.673166e+01, passes=0/20
+  backward[F,g]=5.678656e-12, 3.673166e-09; fixed_point[F,g]=4.787819e-09, 8.551394e-09
+  raw_delta[F,g,Y]=5.120753e-09, 9.068418e-09, 9.586683e-09; accepted_delta[F,g,Y]=5.035732e-10, 8.917852e-10, 9.427513e-10
+  EQ=9.039596e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.633217e-16, 1.441138e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437092e-04, 1.232700e-03 (diagnostic only)
+Station iteration 148 (x=0.000000e+00 m): omega=9.833968e-02, backtracks=0, merit=3.604172e+01, passes=0/20
+  backward[F,g]=5.309479e-12, 3.604172e-09; fixed_point[F,g]=4.476616e-09, 8.066620e-09
+  raw_delta[F,g,Y]=4.787819e-09, 8.551394e-09, 9.039596e-09; accepted_delta[F,g,Y]=4.708326e-10, 8.409413e-10, 8.889510e-10
+  EQ=8.524182e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.234527e-16, 1.691599e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437080e-04, 1.232147e-03 (diagnostic only)
+Station iteration 149 (x=0.000000e+00 m): omega=9.833968e-02, backtracks=0, merit=3.536949e+01, passes=0/20
+  backward[F,g]=4.965160e-12, 3.536949e-09; fixed_point[F,g]=4.185715e-09, 7.611805e-09
+  raw_delta[F,g,Y]=4.476616e-09, 8.066620e-09, 8.524182e-09; accepted_delta[F,g,Y]=4.402291e-10, 7.932689e-10, 8.382653e-10
+  EQ=8.040731e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.972569e-16, 1.532538e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437069e-04, 1.231602e-03 (diagnostic only)
+Station iteration 150 (x=0.000000e+00 m): omega=1.130906e-01, backtracks=0, merit=3.461023e+01, passes=0/20
+  backward[F,g]=4.594350e-12, 3.461023e-09; fixed_point[F,g]=3.872897e-09, 7.121084e-09
+  raw_delta[F,g,Y]=4.185715e-09, 7.611805e-09, 8.040731e-09; accepted_delta[F,g,Y]=4.733651e-10, 8.608237e-10, 9.093313e-10
+  EQ=7.519131e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.088060e-16, 1.241404e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437057e-04, 1.230987e-03 (diagnostic only)
+Station iteration 151 (x=0.000000e+00 m): omega=1.130906e-01, backtracks=0, merit=3.386730e+01, passes=0/20
+  backward[F,g]=4.251200e-12, 3.386730e-09; fixed_point[F,g]=3.583467e-09, 6.665128e-09
+  raw_delta[F,g,Y]=3.872897e-09, 7.121084e-09, 7.519131e-09; accepted_delta[F,g,Y]=4.379883e-10, 8.053278e-10, 8.503432e-10
+  EQ=7.034605e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.767992e-16, 1.465827e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437046e-04, 1.230385e-03 (diagnostic only)
+Station iteration 152 (x=0.000000e+00 m): omega=1.130906e-01, backtracks=0, merit=3.314025e+01, passes=0/20
+  backward[F,g]=3.933778e-12, 3.314025e-09; fixed_point[F,g]=3.315677e-09, 6.241279e-09
+  raw_delta[F,g,Y]=3.583467e-09, 6.665128e-09, 7.034605e-09; accepted_delta[F,g,Y]=4.052565e-10, 7.537635e-10, 7.955479e-10
+  EQ=6.584389e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.622440e-16, 1.335488e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437035e-04, 1.229797e-03 (diagnostic only)
+Station iteration 153 (x=0.000000e+00 m): omega=1.130906e-01, backtracks=0, merit=3.242877e+01, passes=0/20
+  backward[F,g]=3.639928e-12, 3.242877e-09; fixed_point[F,g]=3.067884e-09, 5.847388e-09
+  raw_delta[F,g,Y]=3.315677e-09, 6.241279e-09, 6.584389e-09; accepted_delta[F,g,Y]=3.749719e-10, 7.058302e-10, 7.446327e-10
+  EQ=6.165866e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.023282e-16, 1.472002e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437026e-04, 1.229221e-03 (diagnostic only)
+Station iteration 154 (x=0.000000e+00 m): omega=1.300542e-01, backtracks=0, merit=3.162810e+01, passes=0/20
+  backward[F,g]=3.327300e-12, 3.162810e-09; fixed_point[F,g]=2.804232e-09, 5.426283e-09
+  raw_delta[F,g,Y]=3.067884e-09, 5.847388e-09, 6.165866e-09; accepted_delta[F,g,Y]=3.989913e-10, 7.604776e-10, 8.018969e-10
+  EQ=5.718589e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.724745e-16, 1.777385e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437016e-04, 1.228574e-03 (diagnostic only)
+Station iteration 155 (x=0.000000e+00 m): omega=1.300542e-01, backtracks=0, merit=3.084715e+01, passes=0/20
+  backward[F,g]=3.041522e-12, 3.084715e-09; fixed_point[F,g]=2.563260e-09, 5.039031e-09
+  raw_delta[F,g,Y]=2.804232e-09, 5.426283e-09, 5.718589e-09; accepted_delta[F,g,Y]=3.647022e-10, 7.057110e-10, 7.437266e-10
+  EQ=5.307495e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.838794e-16, 1.769861e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.437007e-04, 1.227943e-03 (diagnostic only)
+Station iteration 156 (x=0.000000e+00 m): omega=1.300542e-01, backtracks=0, merit=3.008544e+01, passes=0/20
+  backward[F,g]=2.780369e-12, 3.008544e-09; fixed_point[F,g]=2.342999e-09, 4.682853e-09
+  raw_delta[F,g,Y]=2.563260e-09, 5.039031e-09, 5.307495e-09; accepted_delta[F,g,Y]=3.333628e-10, 6.553472e-10, 6.902621e-10
+  EQ=4.931028e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.000835e-16, 1.555579e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436998e-04, 1.227327e-03 (diagnostic only)
+Station iteration 157 (x=0.000000e+00 m): omega=1.300542e-01, backtracks=0, merit=2.934249e+01, passes=0/20
+  backward[F,g]=2.541618e-12, 2.934249e-09; fixed_point[F,g]=2.141623e-09, 4.355080e-09
+  raw_delta[F,g,Y]=2.342999e-09, 4.682853e-09, 4.931028e-09; accepted_delta[F,g,Y]=3.047169e-10, 6.090247e-10, 6.413010e-10
+  EQ=4.587109e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.887169e-16, 1.636472e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436990e-04, 1.226727e-03 (diagnostic only)
+Station iteration 158 (x=0.000000e+00 m): omega=1.495624e-01, backtracks=0, merit=2.850918e+01, passes=0/20
+  backward[F,g]=2.290426e-12, 2.850918e-09; fixed_point[F,g]=1.930000e-09, 4.012110e-09
+  raw_delta[F,g,Y]=2.141623e-09, 4.355080e-09, 4.587109e-09; accepted_delta[F,g,Y]=3.203062e-10, 6.513561e-10, 6.860588e-10
+  EQ=4.222816e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.493216e-16, 1.520453e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436982e-04, 1.226054e-03 (diagnostic only)
+Station iteration 159 (x=0.000000e+00 m): omega=1.495624e-01, backtracks=0, merit=2.769947e+01, passes=0/20
+  backward[F,g]=2.064250e-12, 2.769947e-09; fixed_point[F,g]=1.739310e-09, 3.700158e-09
+  raw_delta[F,g,Y]=1.930000e-09, 4.012110e-09, 4.222816e-09; accepted_delta[F,g,Y]=2.886553e-10, 6.000607e-10, 6.315743e-10
+  EQ=3.891629e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.212980e-16, 1.509654e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436975e-04, 1.225401e-03 (diagnostic only)
+Station iteration 160 (x=0.000000e+00 m): omega=1.495624e-01, backtracks=0, merit=2.691273e+01, passes=0/20
+  backward[F,g]=1.860479e-12, 2.691273e-09; fixed_point[F,g]=1.567464e-09, 3.416151e-09
+  raw_delta[F,g,Y]=1.739310e-09, 3.700158e-09, 3.891629e-09; accepted_delta[F,g,Y]=2.601352e-10, 5.534043e-10, 5.820412e-10
+  EQ=3.590301e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.502005e-16, 1.782769e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436968e-04, 1.224766e-03 (diagnostic only)
+Station iteration 161 (x=0.000000e+00 m): omega=1.495624e-01, backtracks=0, merit=2.614829e+01, passes=0/20
+  backward[F,g]=1.676767e-12, 2.614829e-09; fixed_point[F,g]=1.412583e-09, 3.157398e-09
+  raw_delta[F,g,Y]=1.567464e-09, 3.416151e-09, 3.590301e-09; accepted_delta[F,g,Y]=2.344337e-10, 5.109276e-10, 5.369739e-10
+  EQ=3.315893e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.918079e-16, 1.698470e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436963e-04, 1.224150e-03 (diagnostic only)
+Station iteration 162 (x=0.000000e+00 m): omega=1.719967e-01, backtracks=0, merit=2.529412e+01, passes=0/20
+  backward[F,g]=1.486550e-12, 2.529412e-09; fixed_point[F,g]=1.252088e-09, 2.886228e-09
+  raw_delta[F,g,Y]=1.412583e-09, 3.157398e-09, 3.315893e-09; accepted_delta[F,g,Y]=2.429598e-10, 5.430622e-10, 5.703226e-10
+  EQ=3.028322e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.677291e-16, 1.257465e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436956e-04, 1.223461e-03 (diagnostic only)
+Station iteration 163 (x=0.000000e+00 m): omega=1.719967e-01, backtracks=0, merit=2.446781e+01, passes=0/20
+  backward[F,g]=1.317779e-12, 2.446781e-09; fixed_point[F,g]=1.109766e-09, 2.670235e-09
+  raw_delta[F,g,Y]=1.252088e-09, 2.886228e-09, 3.028322e-09; accepted_delta[F,g,Y]=2.153550e-10, 4.964218e-10, 5.208614e-10
+  EQ=2.795677e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.383424e-16, 1.444838e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436951e-04, 1.222795e-03 (diagnostic only)
+Station iteration 164 (x=0.000000e+00 m): omega=1.719967e-01, backtracks=0, merit=2.366847e+01, passes=0/20
+  backward[F,g]=1.168073e-12, 2.366847e-09; fixed_point[F,g]=9.837653e-10, 2.489245e-09
+  raw_delta[F,g,Y]=1.109766e-09, 2.670235e-09, 2.795677e-09; accepted_delta[F,g,Y]=1.908760e-10, 4.592716e-10, 4.808473e-10
+  EQ=2.603447e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.815157e-16, 1.741196e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436946e-04, 1.222152e-03 (diagnostic only)
+Station iteration 165 (x=0.000000e+00 m): omega=1.719967e-01, backtracks=0, merit=2.289519e+01, passes=0/20
+  backward[F,g]=1.035523e-12, 2.289519e-09; fixed_point[F,g]=8.719728e-10, 2.324865e-09
+  raw_delta[F,g,Y]=9.837653e-10, 2.489245e-09, 2.603447e-09; accepted_delta[F,g,Y]=1.692044e-10, 4.281421e-10, 4.477844e-10
+  EQ=2.429140e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.389966e-16, 1.355393e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436942e-04, 1.221529e-03 (diagnostic only)
+Station iteration 166 (x=0.000000e+00 m): omega=1.977962e-01, backtracks=0, merit=2.203496e+01, passes=0/20
+  backward[F,g]=9.003557e-13, 2.203496e-09; fixed_point[F,g]=7.580413e-10, 2.152842e-09
+  raw_delta[F,g,Y]=8.719728e-10, 2.324865e-09, 2.429140e-09; accepted_delta[F,g,Y]=1.724729e-10, 4.598495e-10, 4.804748e-10
+  EQ=2.246823e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.010623e-16, 1.316054e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436937e-04, 1.220837e-03 (diagnostic only)
+Station iteration 167 (x=0.000000e+00 m): omega=1.977962e-01, backtracks=0, merit=2.120700e+01, passes=0/20
+  backward[F,g]=7.828399e-13, 2.120700e-09; fixed_point[F,g]=6.590295e-10, 1.998610e-09
+  raw_delta[F,g,Y]=7.580413e-10, 2.152842e-09, 2.246823e-09; accepted_delta[F,g,Y]=1.499376e-10, 4.258239e-10, 4.444131e-10
+  EQ=2.083290e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.555581e-16, 1.743857e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436934e-04, 1.220171e-03 (diagnostic only)
+Station iteration 168 (x=0.000000e+00 m): omega=1.977962e-01, backtracks=0, merit=2.041015e+01, passes=0/20
+  backward[F,g]=6.808102e-13, 2.041015e-09; fixed_point[F,g]=5.729693e-10, 1.859641e-09
+  raw_delta[F,g,Y]=6.590295e-10, 1.998610e-09, 2.083290e-09; accepted_delta[F,g,Y]=1.303535e-10, 3.953174e-10, 4.120669e-10
+  EQ=1.936747e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.706566e-16, 1.626364e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436930e-04, 1.219531e-03 (diagnostic only)
+Station iteration 169 (x=0.000000e+00 m): omega=1.977962e-01, backtracks=0, merit=1.964317e+01, passes=0/20
+  backward[F,g]=5.920196e-13, 1.964317e-09; fixed_point[F,g]=4.981414e-10, 1.734457e-09
+  raw_delta[F,g,Y]=5.729693e-10, 1.859641e-09, 1.936747e-09; accepted_delta[F,g,Y]=1.133311e-10, 3.678299e-10, 3.830811e-10
+  EQ=1.803859e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.275318e-16, 1.418028e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436927e-04, 1.218914e-03 (diagnostic only)
+Station iteration 170 (x=0.000000e+00 m): omega=2.274656e-01, backtracks=0, merit=1.879432e+01, passes=0/20
+  backward[F,g]=5.032499e-13, 1.879432e-09; fixed_point[F,g]=4.233320e-10, 1.604111e-09
+  raw_delta[F,g,Y]=4.981414e-10, 1.734457e-09, 1.803859e-09; accepted_delta[F,g,Y]=1.133100e-10, 3.945294e-10, 4.103159e-10
+  EQ=1.667261e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.876415e-16, 1.418943e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436925e-04, 1.218233e-03 (diagnostic only)
+Station iteration 171 (x=0.000000e+00 m): omega=2.274656e-01, backtracks=0, merit=1.798204e+01, passes=0/20
+  backward[F,g]=4.277691e-13, 1.798204e-09; fixed_point[F,g]=3.597660e-10, 1.488086e-09
+  raw_delta[F,g,Y]=4.233320e-10, 1.604111e-09, 1.667261e-09; accepted_delta[F,g,Y]=9.629353e-11, 3.648800e-10, 3.792446e-10
+  EQ=1.543802e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.948259e-16, 1.253361e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436922e-04, 1.217581e-03 (diagnostic only)
+Station iteration 172 (x=0.000000e+00 m): omega=2.274656e-01, backtracks=0, merit=1.720498e+01, passes=0/20
+  backward[F,g]=3.895856e-13, 1.720498e-09; fixed_point[F,g]=3.057804e-10, 1.385482e-09
+  raw_delta[F,g,Y]=3.597660e-10, 1.488086e-09, 1.543802e-09; accepted_delta[F,g,Y]=8.183443e-11, 3.384885e-10, 3.511619e-10
+  EQ=1.437670e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.573178e-16, 1.214176e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436920e-04, 1.216957e-03 (diagnostic only)
+Station iteration 173 (x=0.000000e+00 m): omega=2.274656e-01, backtracks=0, merit=1.646128e+01, passes=0/20
+  backward[F,g]=3.610613e-13, 1.646128e-09; fixed_point[F,g]=2.598339e-10, 1.292928e-09
+  raw_delta[F,g,Y]=3.057804e-10, 1.385482e-09, 1.437670e-09; accepted_delta[F,g,Y]=6.955458e-11, 3.151495e-10, 3.270206e-10
+  EQ=1.338111e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.855552e-16, 1.462329e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436918e-04, 1.216361e-03 (diagnostic only)
+Station iteration 174 (x=0.000000e+00 m): omega=2.615855e-01, backtracks=0, merit=1.564333e+01, passes=0/20
+  backward[F,g]=3.312763e-13, 1.564333e-09; fixed_point[F,g]=2.150518e-10, 1.196752e-09
+  raw_delta[F,g,Y]=2.598339e-10, 1.292928e-09, 1.338111e-09; accepted_delta[F,g,Y]=6.796885e-11, 3.382111e-10, 3.500305e-10
+  EQ=1.240836e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.990357e-16, 1.733816e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436917e-04, 1.215705e-03 (diagnostic only)
+Station iteration 175 (x=0.000000e+00 m): omega=2.615855e-01, backtracks=0, merit=1.486538e+01, passes=0/20
+  backward[F,g]=3.047552e-13, 1.486538e-09; fixed_point[F,g]=1.778155e-10, 1.110946e-09
+  raw_delta[F,g,Y]=2.150518e-10, 1.196752e-09, 1.240836e-09; accepted_delta[F,g,Y]=5.625445e-11, 3.130529e-10, 3.245847e-10
+  EQ=1.144647e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.468193e-16, 1.249793e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436915e-04, 1.215082e-03 (diagnostic only)
+Station iteration 176 (x=0.000000e+00 m): omega=2.615855e-01, backtracks=0, merit=1.412729e+01, passes=0/20
+  backward[F,g]=2.808083e-13, 1.412729e-09; fixed_point[F,g]=1.472782e-10, 1.033890e-09
+  raw_delta[F,g,Y]=1.778155e-10, 1.110946e-09, 1.144647e-09; accepted_delta[F,g,Y]=4.651401e-11, 2.906073e-10, 2.994232e-10
+  EQ=1.075006e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.176150e-16, 1.578013e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436914e-04, 1.214492e-03 (diagnostic only)
+Station iteration 177 (x=0.000000e+00 m): omega=2.615855e-01, backtracks=0, merit=1.342359e+01, passes=0/20
+  backward[F,g]=2.594048e-13, 1.342359e-09; fixed_point[F,g]=1.216328e-10, 9.646618e-10
+  raw_delta[F,g,Y]=1.472782e-10, 1.033890e-09, 1.075006e-09; accepted_delta[F,g,Y]=3.852596e-11, 2.704508e-10, 2.812060e-10
+  EQ=9.836604e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.788205e-16, 1.704106e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436913e-04, 1.213928e-03 (diagnostic only)
+Station iteration 178 (x=0.000000e+00 m): omega=3.008233e-01, backtracks=0, merit=1.265953e+01, passes=0/20
+  backward[F,g]=2.372050e-13, 1.265953e-09; fixed_point[F,g]=9.814038e-11, 8.921537e-10
+  raw_delta[F,g,Y]=1.216328e-10, 9.646618e-10, 9.836604e-10; accepted_delta[F,g,Y]=3.659006e-11, 2.901928e-10, 2.959080e-10
+  EQ=9.462339e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.469891e-16, 1.766354e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436912e-04, 1.213319e-03 (diagnostic only)
+Station iteration 179 (x=0.000000e+00 m): omega=3.008233e-01, backtracks=0, merit=1.192829e+01, passes=0/20
+  backward[F,g]=2.191933e-13, 1.192829e-09; fixed_point[F,g]=7.738943e-11, 8.277083e-10
+  raw_delta[F,g,Y]=9.814038e-11, 8.921537e-10, 9.462339e-10; accepted_delta[F,g,Y]=2.952283e-11, 2.683807e-10, 2.846492e-10
+  EQ=7.973905e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.665736e-16, 1.169132e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436911e-04, 1.212731e-03 (diagnostic only)
+Station iteration 180 (x=0.000000e+00 m): omega=3.008233e-01, backtracks=0, merit=1.126415e+01, passes=0/20
+  backward[F,g]=2.050911e-13, 1.126415e-09; fixed_point[F,g]=6.478018e-11, 7.689208e-10
+  raw_delta[F,g,Y]=7.738943e-11, 8.277083e-10, 7.973905e-10; accepted_delta[F,g,Y]=2.328049e-11, 2.489939e-10, 2.398736e-10
+  EQ=9.111388e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.887040e-16, 1.572176e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436911e-04, 1.212209e-03 (diagnostic only)
+Station iteration 181 (x=0.000000e+00 m): omega=3.008233e-01, backtracks=0, merit=1.057893e+01, passes=0/20
+  backward[F,g]=1.897666e-13, 1.057893e-09; fixed_point[F,g]=4.660772e-11, 7.168762e-10
+  raw_delta[F,g,Y]=6.478018e-11, 7.689208e-10, 9.111388e-10; accepted_delta[F,g,Y]=1.948741e-11, 2.313093e-10, 2.740918e-10
+  EQ=9.517679e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.084045e-16, 1.536550e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436910e-04, 1.211643e-03 (diagnostic only)
+Station iteration 182 (x=0.000000e+00 m): omega=3.459468e-01, backtracks=0, merit=9.994482e+00, passes=0/20
+  backward[F,g]=1.786428e-13, 9.994482e-10; fixed_point[F,g]=5.057033e-11, 6.604800e-10
+  raw_delta[F,g,Y]=4.660772e-11, 7.168762e-10, 9.517679e-10; accepted_delta[F,g,Y]=1.612377e-11, 2.480011e-10, 3.292611e-10
+  EQ=1.410192e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.754962e-16, 1.476516e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436910e-04, 1.211230e-03 (diagnostic only)
+Station iteration 183 (x=0.000000e+00 m): omega=3.459468e-01, backtracks=0, merit=9.022674e+00, passes=0/20
+  backward[F,g]=1.723121e-13, 9.022674e-10; fixed_point[F,g]=1.499445e-11, 6.181627e-10
+  raw_delta[F,g,Y]=5.057033e-11, 6.604800e-10, 1.410192e-09; accepted_delta[F,g,Y]=1.749467e-11, 2.284910e-10, 4.878515e-10
+  EQ=2.815856e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.632706e-16, 1.383996e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.210300e-03 (diagnostic only)
+Station iteration 184 (x=0.000000e+00 m): omega=3.459468e-01, backtracks=0, merit=9.322800e+00, passes=0/20
+  backward[F,g]=1.836359e-13, 9.322800e-10; fixed_point[F,g]=1.070295e-10, 6.166488e-10
+  raw_delta[F,g,Y]=1.499445e-11, 6.181627e-10, 2.815856e-09; accepted_delta[F,g,Y]=5.187406e-12, 2.138515e-10, 9.741363e-10
+  EQ=5.979132e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.367366e-16, 1.622569e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.210993e-03 (diagnostic only)
+Station iteration 185 (x=0.000000e+00 m): omega=3.459468e-01, backtracks=0, merit=7.568517e+00, passes=0/20
+  backward[F,g]=3.898550e-13, 7.568517e-10; fixed_point[F,g]=2.007341e-10, 5.934266e-10
+  raw_delta[F,g,Y]=1.070295e-10, 6.166488e-10, 5.979132e-09; accepted_delta[F,g,Y]=3.702649e-11, 2.133277e-10, 2.068462e-09
+  EQ=1.632552e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.901785e-16, 1.612571e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.207159e-03 (diagnostic only)
+Station iteration 186 (x=0.000000e+00 m): omega=1.989194e-01, backtracks=1, merit=1.008074e+01, passes=0/20
+  backward[F,g]=4.274573e-13, 1.008074e-09; fixed_point[F,g]=2.451195e-10, 7.698243e-10
+  raw_delta[F,g,Y]=2.007341e-10, 5.934266e-10, 1.632552e-08; accepted_delta[F,g,Y]=3.992984e-11, 1.180441e-10, 3.247462e-09
+  EQ=1.694039e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.567172e-16, 1.464972e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.212501e-03 (diagnostic only)
+Station iteration 187 (x=0.000000e+00 m): omega=1.989194e-01, backtracks=0, merit=6.987632e+00, passes=0/20
+  backward[F,g]=4.948811e-13, 6.987632e-10; fixed_point[F,g]=2.304040e-10, 5.786983e-10
+  raw_delta[F,g,Y]=2.451195e-10, 7.698243e-10, 1.694039e-08; accepted_delta[F,g,Y]=4.875900e-11, 1.531330e-10, 3.369773e-09
+  EQ=1.969209e-08; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.741178e-16, 1.546362e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.205416e-03 (diagnostic only)
+Station iteration 188 (x=0.000000e+00 m): omega=9.945971e-02, backtracks=1, merit=7.632742e+00, passes=0/20
+  backward[F,g]=1.171648e-13, 7.632742e-10; fixed_point[F,g]=1.959799e-11, 4.869274e-10
+  raw_delta[F,g,Y]=2.304040e-10, 5.786983e-10, 1.969209e-08; accepted_delta[F,g,Y]=2.291589e-11, 5.755718e-11, 1.958569e-09
+  EQ=1.132423e-09; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.469457e-16, 1.369437e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.209507e-03 (diagnostic only)
+Station iteration 189 (x=0.000000e+00 m): omega=9.945971e-02, backtracks=0, merit=7.171487e+00, passes=0/20
+  backward[F,g]=1.238820e-13, 7.171487e-10; fixed_point[F,g]=1.165412e-11, 4.623207e-10
+  raw_delta[F,g,Y]=1.959799e-11, 4.869274e-10, 1.132423e-09; accepted_delta[F,g,Y]=1.949219e-12, 4.842959e-11, 1.126305e-10
+  EQ=5.152350e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.042807e-16, 1.675729e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208919e-03 (diagnostic only)
+Station iteration 190 (x=0.000000e+00 m): omega=9.945971e-02, backtracks=0, merit=7.069823e+00, passes=0/20
+  backward[F,g]=1.198404e-13, 7.069823e-10; fixed_point[F,g]=1.110978e-11, 4.550414e-10
+  raw_delta[F,g,Y]=1.165412e-11, 4.623207e-10, 5.152350e-10; accepted_delta[F,g,Y]=1.159184e-12, 4.598222e-11, 5.124512e-11
+  EQ=4.653154e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.080945e-16, 1.190309e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208866e-03 (diagnostic only)
+Station iteration 191 (x=0.000000e+00 m): omega=9.945971e-02, backtracks=0, merit=6.932551e+00, passes=0/20
+  backward[F,g]=1.175429e-13, 6.932551e-10; fixed_point[F,g]=1.041889e-11, 4.458217e-10
+  raw_delta[F,g,Y]=1.110978e-11, 4.550414e-10, 4.653154e-10; accepted_delta[F,g,Y]=1.104894e-12, 4.525824e-11, 4.628015e-11
+  EQ=4.581225e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.768162e-16, 1.597469e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208753e-03 (diagnostic only)
+Station iteration 192 (x=0.000000e+00 m): omega=9.945971e-02, backtracks=0, merit=6.801943e+00, passes=0/20
+  backward[F,g]=1.150561e-13, 6.801943e-10; fixed_point[F,g]=9.755197e-12, 4.367804e-10
+  raw_delta[F,g,Y]=1.041889e-11, 4.458217e-10, 4.581225e-10; accepted_delta[F,g,Y]=1.036282e-12, 4.434131e-11, 4.556472e-11
+  EQ=4.487606e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.392319e-16, 1.563091e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208650e-03 (diagnostic only)
+Station iteration 193 (x=0.000000e+00 m): omega=1.143787e-01, backtracks=0, merit=6.654069e+00, passes=0/20
+  backward[F,g]=1.122352e-13, 6.654069e-10; fixed_point[F,g]=9.031775e-12, 4.269325e-10
+  raw_delta[F,g,Y]=9.755197e-12, 4.367804e-10, 4.487606e-10; accepted_delta[F,g,Y]=1.115885e-12, 4.995837e-11, 5.132861e-11
+  EQ=4.382985e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.566633e-16, 1.872688e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208532e-03 (diagnostic only)
+Station iteration 194 (x=0.000000e+00 m): omega=1.143787e-01, backtracks=0, merit=6.509476e+00, passes=0/20
+  backward[F,g]=1.096654e-13, 6.509476e-10; fixed_point[F,g]=8.400169e-12, 4.170690e-10
+  raw_delta[F,g,Y]=9.031775e-12, 4.269325e-10, 4.382985e-10; accepted_delta[F,g,Y]=1.033063e-12, 4.883205e-11, 5.013201e-11
+  EQ=4.284839e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.485043e-16, 1.557167e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208418e-03 (diagnostic only)
+Station iteration 195 (x=0.000000e+00 m): omega=1.143787e-01, backtracks=0, merit=6.368011e+00, passes=0/20
+  backward[F,g]=1.069516e-13, 6.368011e-10; fixed_point[F,g]=7.767675e-12, 4.075920e-10
+  raw_delta[F,g,Y]=8.400169e-12, 4.170690e-10, 4.284839e-10; accepted_delta[F,g,Y]=9.608980e-13, 4.770373e-11, 4.900946e-11
+  EQ=4.185261e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.655216e-16, 1.567677e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208306e-03 (diagnostic only)
+Station iteration 196 (x=0.000000e+00 m): omega=1.143787e-01, backtracks=0, merit=6.229626e+00, passes=0/20
+  backward[F,g]=1.044228e-13, 6.229626e-10; fixed_point[F,g]=7.147727e-12, 3.983289e-10
+  raw_delta[F,g,Y]=7.767675e-12, 4.075920e-10, 4.185261e-10; accepted_delta[F,g,Y]=8.885115e-13, 4.661982e-11, 4.787043e-11
+  EQ=4.090557e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.351866e-16, 1.517414e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208196e-03 (diagnostic only)
+Station iteration 197 (x=0.000000e+00 m): omega=1.315355e-01, backtracks=0, merit=6.073937e+00, passes=0/20
+  backward[F,g]=1.015301e-13, 6.073937e-10; fixed_point[F,g]=6.539436e-12, 3.878873e-10
+  raw_delta[F,g,Y]=7.147727e-12, 3.983289e-10, 4.090557e-10; accepted_delta[F,g,Y]=9.401369e-13, 5.239442e-11, 5.380529e-11
+  EQ=3.983537e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.881016e-16, 1.654511e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.208072e-03 (diagnostic only)
+Station iteration 198 (x=0.000000e+00 m): omega=1.315355e-01, backtracks=0, merit=5.922145e+00, passes=0/20
+  backward[F,g]=9.876134e-14, 5.922145e-10; fixed_point[F,g]=5.924927e-12, 3.778984e-10
+  raw_delta[F,g,Y]=6.539436e-12, 3.878873e-10, 3.983537e-10; accepted_delta[F,g,Y]=8.600898e-13, 5.102097e-11, 5.239764e-11
+  EQ=3.879062e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.451720e-16, 1.521025e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436909e-04, 1.207952e-03 (diagnostic only)
+Station iteration 199 (x=0.000000e+00 m): omega=1.315355e-01, backtracks=0, merit=5.774147e+00, passes=0/20
+  backward[F,g]=9.616288e-14, 5.774147e-10; fixed_point[F,g]=5.511258e-12, 3.680951e-10
+  raw_delta[F,g,Y]=5.924927e-12, 3.778984e-10, 3.879062e-10; accepted_delta[F,g,Y]=7.792655e-13, 4.970702e-11, 5.102341e-11
+  EQ=3.779856e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.832535e-16, 1.568996e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207835e-03 (diagnostic only)
+Station iteration 200 (x=0.000000e+00 m): omega=1.315355e-01, backtracks=0, merit=5.629847e+00, passes=0/20
+  backward[F,g]=9.343998e-14, 5.629847e-10; fixed_point[F,g]=5.041523e-12, 3.585490e-10
+  raw_delta[F,g,Y]=5.511258e-12, 3.680951e-10, 3.779856e-10; accepted_delta[F,g,Y]=7.248646e-13, 4.841760e-11, 4.971851e-11
+  EQ=3.681314e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.664325e-16, 1.262911e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207720e-03 (diagnostic only)
+Station iteration 201 (x=0.000000e+00 m): omega=1.512658e-01, backtracks=0, merit=5.468249e+00, passes=0/20
+  backward[F,g]=9.048346e-14, 5.468249e-10; fixed_point[F,g]=4.538481e-12, 3.478383e-10
+  raw_delta[F,g,Y]=5.041523e-12, 3.585490e-10, 3.681314e-10; accepted_delta[F,g,Y]=7.626122e-13, 5.423617e-11, 5.568568e-11
+  EQ=3.571694e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.857724e-16, 1.647703e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207592e-03 (diagnostic only)
+Station iteration 202 (x=0.000000e+00 m): omega=1.512658e-01, backtracks=0, merit=5.311830e+00, passes=0/20
+  backward[F,g]=8.753365e-14, 5.311830e-10; fixed_point[F,g]=4.118594e-12, 3.375756e-10
+  raw_delta[F,g,Y]=4.538481e-12, 3.478383e-10, 3.571694e-10; accepted_delta[F,g,Y]=6.865619e-13, 5.261613e-11, 5.402750e-11
+  EQ=3.464806e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.966734e-16, 1.407057e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207468e-03 (diagnostic only)
+Station iteration 203 (x=0.000000e+00 m): omega=1.512658e-01, backtracks=0, merit=5.159893e+00, passes=0/20
+  backward[F,g]=8.490804e-14, 5.159893e-10; fixed_point[F,g]=3.674172e-12, 3.276441e-10
+  raw_delta[F,g,Y]=4.118594e-12, 3.375756e-10, 3.464806e-10; accepted_delta[F,g,Y]=6.230572e-13, 5.106371e-11, 5.241069e-11
+  EQ=3.363449e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.218641e-16, 1.544840e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207347e-03 (diagnostic only)
+Station iteration 204 (x=0.000000e+00 m): omega=1.512658e-01, backtracks=0, merit=5.012290e+00, passes=0/20
+  backward[F,g]=8.217326e-14, 5.012290e-10; fixed_point[F,g]=3.348988e-12, 3.178990e-10
+  raw_delta[F,g,Y]=3.674172e-12, 3.276441e-10, 3.363449e-10; accepted_delta[F,g,Y]=5.558887e-13, 4.956136e-11, 5.087747e-11
+  EQ=3.264179e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.699325e-16, 1.076329e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207229e-03 (diagnostic only)
+Station iteration 205 (x=0.000000e+00 m): omega=1.739557e-01, backtracks=0, merit=4.847406e+00, passes=0/20
+  backward[F,g]=7.932310e-14, 4.847406e-10; fixed_point[F,g]=2.974954e-12, 3.070878e-10
+  raw_delta[F,g,Y]=3.348988e-12, 3.178990e-10, 3.264179e-10; accepted_delta[F,g,Y]=5.826450e-13, 5.530032e-11, 5.678225e-11
+  EQ=3.152001e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.095955e-16, 1.288019e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.207098e-03 (diagnostic only)
+Station iteration 206 (x=0.000000e+00 m): omega=1.739557e-01, backtracks=0, merit=4.687932e+00, passes=0/20
+  backward[F,g]=7.639478e-14, 4.687932e-10; fixed_point[F,g]=2.585043e-12, 2.968102e-10
+  raw_delta[F,g,Y]=2.974954e-12, 3.070878e-10, 3.152001e-10; accepted_delta[F,g,Y]=5.174750e-13, 5.341960e-11, 5.483081e-11
+  EQ=3.045743e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.860204e-16, 1.983067e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206972e-03 (diagnostic only)
+Station iteration 207 (x=0.000000e+00 m): omega=1.739557e-01, backtracks=0, merit=4.533711e+00, passes=0/20
+  backward[F,g]=7.379051e-14, 4.533711e-10; fixed_point[F,g]=2.357670e-12, 2.867426e-10
+  raw_delta[F,g,Y]=2.585043e-12, 2.968102e-10, 3.045743e-10; accepted_delta[F,g,Y]=4.496403e-13, 5.163181e-11, 5.298240e-11
+  EQ=2.944456e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.895296e-16, 1.722959e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206849e-03 (diagnostic only)
+Station iteration 208 (x=0.000000e+00 m): omega=1.739557e-01, backtracks=0, merit=4.384548e+00, passes=0/20
+  backward[F,g]=7.096576e-14, 4.384548e-10; fixed_point[F,g]=2.075340e-12, 2.770983e-10
+  raw_delta[F,g,Y]=2.357670e-12, 2.867426e-10, 2.944456e-10; accepted_delta[F,g,Y]=4.101164e-13, 4.988043e-11, 5.122047e-11
+  EQ=2.842909e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.981843e-16, 1.527184e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206731e-03 (diagnostic only)
+Station iteration 209 (x=0.000000e+00 m): omega=2.000490e-01, backtracks=0, merit=4.218663e+00, passes=0/20
+  backward[F,g]=6.808511e-14, 4.218663e-10; fixed_point[F,g]=1.814660e-12, 2.664124e-10
+  raw_delta[F,g,Y]=2.075340e-12, 2.770983e-10, 2.842909e-10; accepted_delta[F,g,Y]=4.151124e-13, 5.543321e-11, 5.687212e-11
+  EQ=2.735285e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.955091e-16, 1.409426e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206599e-03 (diagnostic only)
+Station iteration 210 (x=0.000000e+00 m): omega=2.000490e-01, backtracks=0, merit=4.059033e+00, passes=0/20
+  backward[F,g]=6.522871e-14, 4.059033e-10; fixed_point[F,g]=1.607048e-12, 2.561411e-10
+  raw_delta[F,g,Y]=1.814660e-12, 2.664124e-10, 2.735285e-10; accepted_delta[F,g,Y]=3.630429e-13, 5.329548e-11, 5.471906e-11
+  EQ=2.627691e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.398180e-16, 1.467729e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206473e-03 (diagnostic only)
+Station iteration 211 (x=0.000000e+00 m): omega=2.000490e-01, backtracks=0, merit=3.905463e+00, passes=0/20
+  backward[F,g]=6.248887e-14, 3.905463e-10; fixed_point[F,g]=1.418088e-12, 2.462597e-10
+  raw_delta[F,g,Y]=1.607048e-12, 2.561411e-10, 2.627691e-10; accepted_delta[F,g,Y]=3.214096e-13, 5.124079e-11, 5.256673e-11
+  EQ=2.528623e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.819253e-16, 1.408572e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206351e-03 (diagnostic only)
+Station iteration 212 (x=0.000000e+00 m): omega=2.000490e-01, backtracks=0, merit=3.757667e+00, passes=0/20
+  backward[F,g]=6.008135e-14, 3.757667e-10; fixed_point[F,g]=1.253886e-12, 2.368490e-10
+  raw_delta[F,g,Y]=1.418088e-12, 2.462597e-10, 2.528623e-10; accepted_delta[F,g,Y]=2.836620e-13, 4.926393e-11, 5.058487e-11
+  EQ=2.429483e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.529232e-16, 1.413083e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206234e-03 (diagnostic only)
+Station iteration 213 (x=0.000000e+00 m): omega=2.300564e-01, backtracks=0, merit=3.594178e+00, passes=0/20
+  backward[F,g]=5.713150e-14, 3.594178e-10; fixed_point[F,g]=1.068035e-12, 2.266213e-10
+  raw_delta[F,g,Y]=1.253886e-12, 2.368490e-10, 2.429483e-10; accepted_delta[F,g,Y]=2.884359e-13, 5.448864e-11, 5.589179e-11
+  EQ=2.323311e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.819329e-16, 1.432229e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.206105e-03 (diagnostic only)
+Station iteration 214 (x=0.000000e+00 m): omega=2.300564e-01, backtracks=0, merit=3.437722e+00, passes=0/20
+  backward[F,g]=5.441939e-14, 3.437722e-10; fixed_point[F,g]=8.386625e-13, 2.168011e-10
+  raw_delta[F,g,Y]=1.068035e-12, 2.266213e-10, 2.323311e-10; accepted_delta[F,g,Y]=2.456924e-13, 5.213563e-11, 5.344925e-11
+  EQ=2.224786e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.227753e-16, 1.330491e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205981e-03 (diagnostic only)
+Station iteration 215 (x=0.000000e+00 m): omega=2.300564e-01, backtracks=0, merit=3.288196e+00, passes=0/20
+  backward[F,g]=5.176916e-14, 3.288196e-10; fixed_point[F,g]=7.464029e-13, 2.074203e-10
+  raw_delta[F,g,Y]=8.386625e-13, 2.168011e-10, 2.224786e-10; accepted_delta[F,g,Y]=1.930678e-13, 4.987644e-11, 5.118261e-11
+  EQ=2.125332e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.513487e-16, 1.339781e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205863e-03 (diagnostic only)
+Station iteration 216 (x=0.000000e+00 m): omega=2.300564e-01, backtracks=0, merit=3.144968e+00, passes=0/20
+  backward[F,g]=4.936203e-14, 3.144968e-10; fixed_point[F,g]=7.193135e-13, 1.985178e-10
+  raw_delta[F,g,Y]=7.464029e-13, 2.074203e-10, 2.125332e-10; accepted_delta[F,g,Y]=1.716405e-13, 4.771838e-11, 4.889461e-11
+  EQ=2.037837e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.446514e-16, 1.446450e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205750e-03 (diagnostic only)
+Station iteration 217 (x=0.000000e+00 m): omega=2.645648e-01, backtracks=0, merit=2.987788e+00, passes=0/20
+  backward[F,g]=4.674344e-14, 2.987788e-10; fixed_point[F,g]=5.675460e-13, 1.886158e-10
+  raw_delta[F,g,Y]=7.193135e-13, 1.985178e-10, 2.037837e-10; accepted_delta[F,g,Y]=1.902922e-13, 5.252077e-11, 5.391393e-11
+  EQ=1.931301e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.615954e-16, 1.397733e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205626e-03 (diagnostic only)
+Station iteration 218 (x=0.000000e+00 m): omega=2.645648e-01, backtracks=0, merit=2.837815e+00, passes=0/20
+  backward[F,g]=4.415421e-14, 2.837815e-10; fixed_point[F,g]=4.962697e-13, 1.792809e-10
+  raw_delta[F,g,Y]=5.675460e-13, 1.886158e-10, 1.931301e-10; accepted_delta[F,g,Y]=1.502132e-13, 4.990108e-11, 5.109541e-11
+  EQ=1.843532e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.823258e-16, 1.363408e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205508e-03 (diagnostic only)
+Station iteration 219 (x=0.000000e+00 m): omega=2.645648e-01, backtracks=0, merit=2.696610e+00, passes=0/20
+  backward[F,g]=4.170415e-14, 2.696610e-10; fixed_point[F,g]=4.067857e-13, 1.704834e-10
+  raw_delta[F,g,Y]=4.962697e-13, 1.792809e-10, 1.843532e-10; accepted_delta[F,g,Y]=1.313394e-13, 4.743139e-11, 4.877332e-11
+  EQ=1.739804e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.616445e-16, 1.078069e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205397e-03 (diagnostic only)
+Station iteration 220 (x=0.000000e+00 m): omega=2.645648e-01, backtracks=0, merit=2.560018e+00, passes=0/20
+  backward[F,g]=3.966772e-14, 2.560018e-10; fixed_point[F,g]=3.733680e-13, 1.617861e-10
+  raw_delta[F,g,Y]=4.067857e-13, 1.704834e-10, 1.739804e-10; accepted_delta[F,g,Y]=1.076916e-13, 4.510392e-11, 4.602912e-11
+  EQ=1.678617e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.588820e-16, 1.254779e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205289e-03 (diagnostic only)
+Station iteration 221 (x=0.000000e+00 m): omega=3.042495e-01, backtracks=0, merit=2.416241e+00, passes=0/20
+  backward[F,g]=3.692137e-14, 2.416241e-10; fixed_point[F,g]=2.776668e-13, 1.528178e-10
+  raw_delta[F,g,Y]=3.733680e-13, 1.617861e-10, 1.678617e-10; accepted_delta[F,g,Y]=1.135758e-13, 4.922329e-11, 5.107181e-11
+  EQ=1.561684e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.110406e-16, 1.683318e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205176e-03 (diagnostic only)
+Station iteration 222 (x=0.000000e+00 m): omega=3.042495e-01, backtracks=0, merit=2.268634e+00, passes=0/20
+  backward[F,g]=3.526601e-14, 2.268634e-10; fixed_point[F,g]=2.187139e-13, 1.433248e-10
+  raw_delta[F,g,Y]=2.776668e-13, 1.528178e-10, 1.561684e-10; accepted_delta[F,g,Y]=8.448797e-14, 4.649470e-11, 4.751416e-11
+  EQ=1.574847e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.745604e-16, 1.364368e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.205059e-03 (diagnostic only)
+Station iteration 223 (x=0.000000e+00 m): omega=3.042495e-01, backtracks=0, merit=2.158220e+00, passes=0/20
+  backward[F,g]=3.150607e-14, 2.158220e-10; fixed_point[F,g]=1.121325e-13, 1.367431e-10
+  raw_delta[F,g,Y]=2.187139e-13, 1.433248e-10, 1.574847e-10; accepted_delta[F,g,Y]=6.650236e-14, 4.360656e-11, 4.791462e-11
+  EQ=1.430753e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.705947e-16, 1.611702e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204976e-03 (diagnostic only)
+Station iteration 224 (x=0.000000e+00 m): omega=3.042495e-01, backtracks=0, merit=1.986109e+00, passes=0/20
+  backward[F,g]=3.350453e-14, 1.986109e-10; fixed_point[F,g]=3.922418e-13, 1.261119e-10
+  raw_delta[F,g,Y]=1.121325e-13, 1.367431e-10, 1.430753e-10; accepted_delta[F,g,Y]=3.419487e-14, 4.160405e-11, 4.353062e-11
+  EQ=1.848962e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.719721e-16, 1.359636e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204830e-03 (diagnostic only)
+Station iteration 225 (x=0.000000e+00 m): omega=3.498870e-01, backtracks=0, merit=1.985130e+00, passes=0/20
+  backward[F,g]=3.144423e-14, 1.985130e-10; fixed_point[F,g]=5.001555e-13, 1.271214e-10
+  raw_delta[F,g,Y]=3.922418e-13, 1.261119e-10, 1.848962e-10; accepted_delta[F,g,Y]=1.372236e-13, 4.412493e-11, 6.469281e-11
+  EQ=2.114044e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.036840e-16, 1.452013e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204862e-03 (diagnostic only)
+Station iteration 226 (x=0.000000e+00 m): omega=3.498870e-01, backtracks=0, merit=1.680701e+00, passes=0/20
+  backward[F,g]=4.868490e-14, 1.680701e-10; fixed_point[F,g]=1.525668e-12, 1.131764e-10
+  raw_delta[F,g,Y]=5.001555e-13, 1.271214e-10, 2.114044e-10; accepted_delta[F,g,Y]=1.749711e-13, 4.447809e-11, 7.396767e-11
+  EQ=5.424383e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.895247e-16, 1.510038e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204364e-03 (diagnostic only)
+Station iteration 227 (x=0.000000e+00 m): omega=1.749435e-01, backtracks=1, merit=1.969636e+00, passes=0/20
+  backward[F,g]=4.325747e-14, 1.969636e-10; fixed_point[F,g]=9.104939e-13, 1.282411e-10
+  raw_delta[F,g,Y]=1.525668e-12, 1.131764e-10, 5.424383e-10; accepted_delta[F,g,Y]=2.668976e-13, 1.979950e-11, 9.489604e-11
+  EQ=3.426240e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.900675e-16, 1.492371e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204904e-03 (diagnostic only)
+Station iteration 228 (x=0.000000e+00 m): omega=1.749435e-01, backtracks=0, merit=1.559289e+00, passes=0/20
+  backward[F,g]=4.288086e-14, 1.559289e-10; fixed_point[F,g]=7.561729e-13, 1.044262e-10
+  raw_delta[F,g,Y]=9.104939e-13, 1.282411e-10, 3.426240e-10; accepted_delta[F,g,Y]=1.593170e-13, 2.243494e-11, 5.993983e-11
+  EQ=4.641667e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.721960e-16, 1.481662e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204296e-03 (diagnostic only)
+Station iteration 229 (x=0.000000e+00 m): omega=1.749435e-01, backtracks=0, merit=1.827546e+00, passes=0/20
+  backward[F,g]=3.622847e-14, 1.827546e-10; fixed_point[F,g]=4.093392e-13, 1.184827e-10
+  raw_delta[F,g,Y]=7.561729e-13, 1.044262e-10, 4.641667e-10; accepted_delta[F,g,Y]=1.323386e-13, 1.826872e-11, 8.120293e-11
+  EQ=2.824581e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.470566e-16, 1.384804e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204796e-03 (diagnostic only)
+Station iteration 230 (x=0.000000e+00 m): omega=1.749435e-01, backtracks=0, merit=1.450683e+00, passes=0/20
+  backward[F,g]=3.797139e-14, 1.450683e-10; fixed_point[F,g]=3.465006e-13, 9.650192e-11
+  raw_delta[F,g,Y]=4.093392e-13, 1.184827e-10, 2.824581e-10; accepted_delta[F,g,Y]=7.160939e-14, 2.072775e-11, 4.941425e-11
+  EQ=4.002342e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.669002e-16, 1.822149e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204233e-03 (diagnostic only)
+Station iteration 231 (x=0.000000e+00 m): omega=1.749435e-01, backtracks=0, merit=1.696670e+00, passes=0/20
+  backward[F,g]=3.057126e-14, 1.696670e-10; fixed_point[F,g]=1.575406e-13, 1.097015e-10
+  raw_delta[F,g,Y]=3.465006e-13, 9.650192e-11, 4.002342e-10; accepted_delta[F,g,Y]=6.061818e-14, 1.688238e-11, 7.001838e-11
+  EQ=2.355363e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.207832e-16, 1.796952e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204695e-03 (diagnostic only)
+Station iteration 232 (x=0.000000e+00 m): omega=2.011850e-01, backtracks=0, merit=1.359648e+00, passes=0/20
+  backward[F,g]=3.753094e-14, 1.359648e-10; fixed_point[F,g]=2.520206e-13, 9.084034e-11
+  raw_delta[F,g,Y]=1.575406e-13, 1.097015e-10, 2.355363e-10; accepted_delta[F,g,Y]=3.175238e-14, 2.207023e-11, 4.738637e-11
+  EQ=4.267225e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.739328e-16, 1.632240e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204095e-03 (diagnostic only)
+Station iteration 233 (x=0.000000e+00 m): omega=2.011850e-01, backtracks=0, merit=1.693330e+00, passes=0/20
+  backward[F,g]=3.360319e-14, 1.693330e-10; fixed_point[F,g]=1.579847e-13, 1.103120e-10
+  raw_delta[F,g,Y]=2.520206e-13, 9.084034e-11, 4.267225e-10; accepted_delta[F,g,Y]=5.073719e-14, 1.827571e-11, 8.585016e-11
+  EQ=3.145534e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.579496e-16, 1.610951e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204751e-03 (diagnostic only)
+Station iteration 234 (x=0.000000e+00 m): omega=2.011850e-01, backtracks=0, merit=1.303204e+00, passes=0/20
+  backward[F,g]=4.292544e-14, 1.303204e-10; fixed_point[F,g]=2.944311e-13, 8.795453e-11
+  raw_delta[F,g,Y]=1.579847e-13, 1.103120e-10, 3.145534e-10; accepted_delta[F,g,Y]=3.186340e-14, 2.219303e-11, 6.328343e-11
+  EQ=5.756050e-10; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.432633e-16, 1.522046e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203833e-03 (diagnostic only)
+Station iteration 235 (x=0.000000e+00 m): omega=1.005925e-01, backtracks=1, merit=1.345286e+00, passes=0/20
+  backward[F,g]=1.762297e-14, 1.345286e-10; fixed_point[F,g]=1.046940e-13, 8.551559e-11
+  raw_delta[F,g,Y]=2.944311e-13, 8.795453e-11, 5.756050e-10; accepted_delta[F,g,Y]=2.953193e-14, 8.847478e-12, 5.790157e-11
+  EQ=9.791634e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.043965e-16, 1.133334e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204364e-03 (diagnostic only)
+Station iteration 236 (x=0.000000e+00 m): omega=1.005925e-01, backtracks=0, merit=1.269756e+00, passes=0/20
+  backward[F,g]=1.883818e-14, 1.269756e-10; fixed_point[F,g]=6.239453e-14, 8.027901e-11
+  raw_delta[F,g,Y]=1.046940e-13, 8.551559e-11, 9.791634e-11; accepted_delta[F,g,Y]=1.054712e-14, 8.602230e-12, 9.849621e-12
+  EQ=8.858320e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.561340e-16, 1.579134e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204274e-03 (diagnostic only)
+Station iteration 237 (x=0.000000e+00 m): omega=1.005925e-01, backtracks=0, merit=1.251462e+00, passes=0/20
+  backward[F,g]=1.810576e-14, 1.251462e-10; fixed_point[F,g]=9.747758e-14, 7.921386e-11
+  raw_delta[F,g,Y]=6.239453e-14, 8.027901e-11, 8.858320e-11; accepted_delta[F,g,Y]=6.328271e-15, 8.075429e-12, 8.910761e-12
+  EQ=8.049011e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.676622e-16, 1.411534e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204264e-03 (diagnostic only)
+Station iteration 238 (x=0.000000e+00 m): omega=1.005925e-01, backtracks=0, merit=1.226940e+00, passes=0/20
+  backward[F,g]=1.772580e-14, 1.226940e-10; fixed_point[F,g]=7.127632e-14, 7.769041e-11
+  raw_delta[F,g,Y]=9.747758e-14, 7.921386e-11, 8.049011e-11; accepted_delta[F,g,Y]=9.880985e-15, 7.968293e-12, 8.096690e-12
+  EQ=7.973516e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.740369e-16, 1.362159e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204244e-03 (diagnostic only)
+Station iteration 239 (x=0.000000e+00 m): omega=1.005925e-01, backtracks=0, merit=1.203663e+00, passes=0/20
+  backward[F,g]=1.736195e-14, 1.203663e-10; fixed_point[F,g]=1.953993e-14, 7.611278e-11
+  raw_delta[F,g,Y]=7.127632e-14, 7.769041e-11, 7.973516e-11; accepted_delta[F,g,Y]=7.216450e-15, 7.814971e-12, 8.020751e-12
+  EQ=7.816420e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.859014e-16, 1.284297e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204226e-03 (diagnostic only)
+Station iteration 240 (x=0.000000e+00 m): omega=1.156814e-01, backtracks=0, merit=1.177296e+00, passes=0/20
+  backward[F,g]=1.696979e-14, 1.177296e-10; fixed_point[F,g]=8.160139e-14, 7.456380e-11
+  raw_delta[F,g,Y]=1.953993e-14, 7.611278e-11, 7.816420e-11; accepted_delta[F,g,Y]=2.331468e-15, 8.804846e-12, 9.042156e-12
+  EQ=7.634043e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.935680e-16, 1.428057e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204206e-03 (diagnostic only)
+Station iteration 241 (x=0.000000e+00 m): omega=1.156814e-01, backtracks=0, merit=1.151524e+00, passes=0/20
+  backward[F,g]=1.658839e-14, 1.151524e-10; fixed_point[F,g]=7.205347e-14, 7.287371e-11
+  raw_delta[F,g,Y]=8.160139e-14, 7.456380e-11, 7.634043e-11; accepted_delta[F,g,Y]=9.436896e-15, 8.625656e-12, 8.831214e-12
+  EQ=7.483036e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.692382e-16, 1.503196e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204186e-03 (diagnostic only)
+Station iteration 242 (x=0.000000e+00 m): omega=1.156814e-01, backtracks=0, merit=1.126309e+00, passes=0/20
+  backward[F,g]=1.621244e-14, 1.126309e-10; fixed_point[F,g]=5.684342e-14, 7.132916e-11
+  raw_delta[F,g,Y]=7.205347e-14, 7.287371e-11, 7.483036e-11; accepted_delta[F,g,Y]=8.326673e-15, 8.430145e-12, 8.656520e-12
+  EQ=7.309375e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.583464e-16, 1.301231e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204166e-03 (diagnostic only)
+Station iteration 243 (x=0.000000e+00 m): omega=1.156814e-01, backtracks=0, merit=1.101647e+00, passes=0/20
+  backward[F,g]=1.593345e-14, 1.101647e-10; fixed_point[F,g]=3.774758e-14, 6.977618e-11
+  raw_delta[F,g,Y]=5.684342e-14, 7.132916e-11, 7.309375e-11; accepted_delta[F,g,Y]=6.550316e-15, 8.251511e-12, 8.455570e-12
+  EQ=7.157436e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.493465e-16, 1.416990e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204147e-03 (diagnostic only)
+Station iteration 244 (x=0.000000e+00 m): omega=1.330336e-01, backtracks=0, merit=1.073909e+00, passes=0/20
+  backward[F,g]=1.546625e-14, 1.073909e-10; fixed_point[F,g]=1.809664e-14, 6.798551e-11
+  raw_delta[F,g,Y]=3.774758e-14, 6.977618e-11, 7.157436e-11; accepted_delta[F,g,Y]=4.996004e-15, 9.282575e-12, 9.521828e-12
+  EQ=6.976336e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.635713e-16, 1.605595e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204125e-03 (diagnostic only)
+Station iteration 245 (x=0.000000e+00 m): omega=1.330336e-01, backtracks=0, merit=1.046867e+00, passes=0/20
+  backward[F,g]=1.500298e-14, 1.046867e-10; fixed_point[F,g]=8.570922e-14, 6.625789e-11
+  raw_delta[F,g,Y]=1.809664e-14, 6.798551e-11, 6.976336e-11; accepted_delta[F,g,Y]=2.331468e-15, 9.044321e-12, 9.280854e-12
+  EQ=6.796347e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.517520e-16, 1.454945e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204104e-03 (diagnostic only)
+Station iteration 246 (x=0.000000e+00 m): omega=1.330336e-01, backtracks=0, merit=1.020508e+00, passes=0/20
+  backward[F,g]=1.465001e-14, 1.020508e-10; fixed_point[F,g]=8.815171e-14, 6.457479e-11
+  raw_delta[F,g,Y]=8.570922e-14, 6.625789e-11, 6.796347e-11; accepted_delta[F,g,Y]=1.132427e-14, 8.814616e-12, 9.041490e-12
+  EQ=6.624895e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.771421e-16, 1.360674e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204084e-03 (diagnostic only)
+Station iteration 247 (x=0.000000e+00 m): omega=1.330336e-01, backtracks=0, merit=9.948097e-01, passes=1/20
+  backward[F,g]=1.432036e-14, 9.948097e-11; fixed_point[F,g]=1.083578e-13, 6.302092e-11
+  raw_delta[F,g,Y]=8.815171e-14, 6.457479e-11, 6.624895e-11; accepted_delta[F,g,Y]=1.165734e-14, 8.590684e-12, 8.813394e-12
+  EQ=6.455997e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.954744e-16, 1.834522e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204064e-03 (diagnostic only)
+Station iteration 248 (x=0.000000e+00 m): omega=1.529886e-01, backtracks=0, merit=9.660015e-01, passes=2/20
+  backward[F,g]=1.383969e-14, 9.660015e-11; fixed_point[F,g]=4.229950e-14, 6.115375e-11
+  raw_delta[F,g,Y]=1.083578e-13, 6.302092e-11, 6.455997e-11; accepted_delta[F,g,Y]=1.654232e-14, 9.641510e-12, 9.876988e-12
+  EQ=6.281470e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.707835e-16, 1.329739e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204041e-03 (diagnostic only)
+Station iteration 249 (x=0.000000e+00 m): omega=1.529886e-01, backtracks=0, merit=9.380291e-01, passes=3/20
+  backward[F,g]=1.342212e-14, 9.380291e-11; fixed_point[F,g]=4.529710e-14, 5.944467e-11
+  raw_delta[F,g,Y]=4.229950e-14, 6.115375e-11, 6.281470e-11; accepted_delta[F,g,Y]=6.439294e-15, 9.355849e-12, 9.609979e-12
+  EQ=6.085521e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.704697e-16, 1.692050e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.204020e-03 (diagnostic only)
+Station iteration 250 (x=0.000000e+00 m): omega=1.529886e-01, backtracks=0, merit=9.108666e-01, passes=4/20
+  backward[F,g]=1.299828e-14, 9.108666e-11; fixed_point[F,g]=2.897682e-14, 5.771827e-11
+  raw_delta[F,g,Y]=4.529710e-14, 5.944467e-11, 6.085521e-11; accepted_delta[F,g,Y]=6.994405e-15, 9.094503e-12, 9.310219e-12
+  EQ=5.927486e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.033102e-16, 1.396290e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203999e-03 (diagnostic only)
+Station iteration 251 (x=0.000000e+00 m): omega=1.529886e-01, backtracks=0, merit=8.844871e-01, passes=5/20
+  backward[F,g]=1.271113e-14, 8.844871e-11; fixed_point[F,g]=2.087219e-14, 5.595491e-11
+  raw_delta[F,g,Y]=2.897682e-14, 5.771827e-11, 5.927486e-11; accepted_delta[F,g,Y]=4.440892e-15, 8.830270e-12, 9.068413e-12
+  EQ=5.744533e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.448471e-16, 1.249139e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203978e-03 (diagnostic only)
+Station iteration 252 (x=0.000000e+00 m): omega=1.759369e-01, backtracks=0, merit=8.550363e-01, passes=6/20
+  backward[F,g]=1.223239e-14, 8.550363e-11; fixed_point[F,g]=3.985701e-14, 5.415257e-11
+  raw_delta[F,g,Y]=2.087219e-14, 5.595491e-11, 5.744533e-11; accepted_delta[F,g,Y]=3.663736e-15, 9.844570e-12, 1.010680e-11
+  EQ=5.543732e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.635431e-16, 1.376354e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203955e-03 (diagnostic only)
+Station iteration 253 (x=0.000000e+00 m): omega=1.759369e-01, backtracks=0, merit=8.265574e-01, passes=7/20
+  backward[F,g]=1.172579e-14, 8.265574e-11; fixed_point[F,g]=3.208545e-14, 5.242051e-11
+  raw_delta[F,g,Y]=3.985701e-14, 5.415257e-11, 5.543732e-11; accepted_delta[F,g,Y]=6.994405e-15, 9.527490e-12, 9.753476e-12
+  EQ=5.378098e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.357703e-16, 1.802966e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203933e-03 (diagnostic only)
+Station iteration 254 (x=0.000000e+00 m): omega=1.759369e-01, backtracks=0, merit=7.990325e-01, passes=8/20
+  backward[F,g]=1.135378e-14, 7.990325e-11; fixed_point[F,g]=1.215694e-14, 5.056100e-11
+  raw_delta[F,g,Y]=3.208545e-14, 5.242051e-11, 5.378098e-11; accepted_delta[F,g,Y]=5.662137e-15, 9.222734e-12, 9.462098e-12
+  EQ=5.196577e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.216035e-16, 1.462173e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203912e-03 (diagnostic only)
+Station iteration 255 (x=0.000000e+00 m): omega=1.759369e-01, backtracks=0, merit=7.724170e-01, passes=9/20
+  backward[F,g]=1.093209e-14, 7.724170e-11; fixed_point[F,g]=3.563816e-14, 4.884293e-11
+  raw_delta[F,g,Y]=1.215694e-14, 5.056100e-11, 5.196577e-11; accepted_delta[F,g,Y]=2.109424e-15, 8.895662e-12, 9.142742e-12
+  EQ=5.004669e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.510726e-16, 1.378317e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203891e-03 (diagnostic only)
+Station iteration 256 (x=0.000000e+00 m): omega=2.023274e-01, backtracks=0, merit=7.428431e-01, passes=10/20
+  backward[F,g]=1.053937e-14, 7.428431e-11; fixed_point[F,g]=3.941292e-14, 4.700829e-11
+  raw_delta[F,g,Y]=3.563816e-14, 4.884293e-11, 5.004669e-11; accepted_delta[F,g,Y]=7.105427e-15, 9.882317e-12, 1.012579e-11
+  EQ=4.823181e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.753609e-16, 1.586353e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203868e-03 (diagnostic only)
+Station iteration 257 (x=0.000000e+00 m): omega=2.023274e-01, backtracks=0, merit=7.143763e-01, passes=11/20
+  backward[F,g]=1.005799e-14, 7.143763e-11; fixed_point[F,g]=6.583623e-14, 4.519984e-11
+  raw_delta[F,g,Y]=3.941292e-14, 4.700829e-11, 4.823181e-11; accepted_delta[F,g,Y]=7.993606e-15, 9.511059e-12, 9.758638e-12
+  EQ=4.635398e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.762106e-16, 1.535642e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203846e-03 (diagnostic only)
+Station iteration 258 (x=0.000000e+00 m): omega=2.023274e-01, backtracks=0, merit=6.870394e-01, passes=12/20
+  backward[F,g]=9.759057e-15, 6.870394e-11; fixed_point[F,g]=4.019007e-14, 4.346401e-11
+  raw_delta[F,g,Y]=6.583623e-14, 4.519984e-11, 4.635398e-11; accepted_delta[F,g,Y]=1.332268e-14, 9.145240e-12, 9.378665e-12
+  EQ=4.459177e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.993194e-16, 1.460263e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203825e-03 (diagnostic only)
+Station iteration 259 (x=0.000000e+00 m): omega=2.023274e-01, backtracks=0, merit=6.606950e-01, passes=13/20
+  backward[F,g]=9.310282e-15, 6.606950e-11; fixed_point[F,g]=6.949996e-14, 4.184386e-11
+  raw_delta[F,g,Y]=4.019007e-14, 4.346401e-11, 4.459177e-11; accepted_delta[F,g,Y]=8.104628e-15, 8.793966e-12, 9.022172e-12
+  EQ=4.286393e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.704299e-16, 1.520782e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203805e-03 (diagnostic only)
+Station iteration 260 (x=0.000000e+00 m): omega=2.326766e-01, backtracks=0, merit=6.316443e-01, passes=14/20
+  backward[F,g]=8.918878e-15, 6.316443e-11; fixed_point[F,g]=9.969803e-14, 4.003387e-11
+  raw_delta[F,g,Y]=6.949996e-14, 4.184386e-11, 4.286393e-11; accepted_delta[F,g,Y]=1.609823e-14, 9.736101e-12, 9.973411e-12
+  EQ=4.110579e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.594137e-16, 1.402903e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203782e-03 (diagnostic only)
+Station iteration 261 (x=0.000000e+00 m): omega=2.326766e-01, backtracks=0, merit=6.037408e-01, passes=15/20
+  backward[F,g]=8.407406e-15, 6.037408e-11; fixed_point[F,g]=1.465494e-14, 3.823197e-11
+  raw_delta[F,g,Y]=9.969803e-14, 4.003387e-11, 4.110579e-11; accepted_delta[F,g,Y]=2.320366e-14, 9.314882e-12, 9.564349e-12
+  EQ=3.919010e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=4.031241e-16, 1.516790e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203760e-03 (diagnostic only)
+Station iteration 262 (x=0.000000e+00 m): omega=2.326766e-01, backtracks=0, merit=5.772834e-01, passes=16/20
+  backward[F,g]=8.013067e-15, 5.772834e-11; fixed_point[F,g]=4.218847e-14, 3.652711e-11
+  raw_delta[F,g,Y]=1.465494e-14, 3.823197e-11, 3.919010e-11; accepted_delta[F,g,Y]=3.330669e-15, 8.895662e-12, 9.118650e-12
+  EQ=3.751993e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.156068e-16, 1.558262e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203740e-03 (diagnostic only)
+Station iteration 263 (x=0.000000e+00 m): omega=2.326766e-01, backtracks=0, merit=5.516385e-01, passes=17/20
+  backward[F,g]=7.565131e-15, 5.516385e-11; fixed_point[F,g]=8.015810e-14, 3.497524e-11
+  raw_delta[F,g,Y]=4.218847e-14, 3.652711e-11, 3.751993e-11; accepted_delta[F,g,Y]=9.769963e-15, 8.498979e-12, 8.730017e-12
+  EQ=3.593520e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.631176e-16, 1.707211e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203720e-03 (diagnostic only)
+Station iteration 264 (x=0.000000e+00 m): omega=2.675780e-01, backtracks=0, merit=5.241000e-01, passes=18/20
+  backward[F,g]=7.134620e-15, 5.241000e-11; fixed_point[F,g]=4.352074e-14, 3.315259e-11
+  raw_delta[F,g,Y]=8.015810e-14, 3.497524e-11, 3.593520e-11; accepted_delta[F,g,Y]=2.142730e-14, 9.358625e-12, 9.615475e-12
+  EQ=3.429079e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=2.911579e-16, 1.574294e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203699e-03 (diagnostic only)
+Station iteration 265 (x=0.000000e+00 m): omega=2.675780e-01, backtracks=0, merit=4.967449e-01, passes=19/20
+  backward[F,g]=6.779094e-15, 4.967449e-11; fixed_point[F,g]=5.351275e-14, 3.154799e-11
+  raw_delta[F,g,Y]=4.352074e-14, 3.315259e-11, 3.429079e-11; accepted_delta[F,g,Y]=1.165734e-14, 8.870904e-12, 9.175494e-12
+  EQ=3.348727e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=4.292149e-16, 1.232229e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203677e-03 (diagnostic only)
+Station iteration 266 (x=0.000000e+00 m): omega=2.675780e-01, backtracks=0, merit=4.731929e-01, passes=20/20
+  backward[F,g]=6.324678e-15, 4.731929e-11; fixed_point[F,g]=3.919087e-14, 2.992340e-11
+  raw_delta[F,g,Y]=5.351275e-14, 3.154799e-11, 3.348727e-11; accepted_delta[F,g,Y]=1.432188e-14, 8.441470e-12, 8.960443e-12
+  EQ=3.176265e-11; boundary=0.000000e+00; wall_balance=2.082509e-18; wall_h[J/kg]=8.265033e-11
+  diffusion_mixed_max[SM,mass,current]=3.419271e-16, 1.528362e-15, 0.000000e+00
+  differential_abs_max[F,g]=7.436908e-04, 1.203661e-03 (diagnostic only)
+[INFO] Station converged in 266 iterations.
+Station execution: segregated_steps=266, newton_corrections=0, convergence_checks=266, attempts=1
+Station attempt 1: method=segregated, accepted_steps=266, convergence_checks=266, consecutive_passes=20, outcome=converged
+  last_accepted_step[F,g,Y]=1.43219e-14, 8.44147e-12, 8.96044e-12
+[INFO] Saved BL results to hw5_A.h5
+[INFO] Case 'hw5_A': execution completed successfully. Output stations: 1.
+[INFO] Total execution time: 0.912 s

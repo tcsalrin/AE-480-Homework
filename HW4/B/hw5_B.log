@@ -1,0 +1,922 @@
+[INFO] BLAST 1.0.0
+[INFO] Loading BLAST configuration: hw5_equilibrium_wall.yaml
+Loading YAML configuration from: hw5_equilibrium_wall.yaml
+YAML configuration loaded successfully.
+YAML configuration parsed successfully.
+[INFO] BLAST configuration: hw5_equilibrium_wall.yaml loaded successfully.
+Summary of Options:
+Run Parameters:
+  Mode: single_run
+  Case ID: hw5_B
+General Parameters:
+  Body Type: axisymmetric
+  Fluid Model: mutationpp
+  Fluid Regime: chem_non_eq
+  Initial Guess: generated
+  Generated Guess Method: transport
+  Mutation++ Parameters:
+    Mixture Filename: air_5.xml
+    Thermo Database: RRHO
+    Viscosity Algorithm: LDLT
+    Thermal Conductivity Algorithm: LDLT
+    Activate TDR: false
+    Activate VE Electrical Work: true
+Outer Edge Conditions:
+  Source: table
+  Edge State: equilibrium
+  Number of Stations: 1
+  Stagnation Point Velocity Gradient: 6000
+  Variables Provided: [x, r, p_e, u_e, T_e]
+  Table Data:
+    Row 0: [0, 0, 20000, 0, 7720]
+Wall Boundary Conditions:
+  Species BC: equilibrium
+  Energy BC: isothermal
+  Isothermal Source: constant
+  Tw: 2000
+Thickness:
+  Mode: computed
+  Pressure Correction:
+    Enabled: false
+Material Coupling:
+  Solid Heat Flux Computation: zero
+Numerical Parameters:
+  General Parameters:
+    Number of Eta Points: 401
+    Eta Max: 7
+    VE Electrical Work: integrated
+    Grid Stretching: 3
+    Maximum Solver Iterations: 1000
+    Station Solver: segregated
+    Newton Fallback: [last, 5, 10]
+    Initial Under Relaxation: 0.5
+    Consecutive Convergence Passes: 20
+  Newton:
+    Linear Solver: matrix_free_gmres
+    Matfree Preconditioner: none
+    Matfree Preconditioner Max Age: 8
+    Matfree Coarse Nodes: 11
+    Matfree Wall Intervals: 8
+    Jacobian Update: every_iteration
+    Jacobian Max Age: 2
+    Max Corrections: 30
+    GMRES Restart: 40
+    GMRES Max Iterations: 200
+  Recovery:
+    Enabled: false
+    Assembled Coarse Solve: true
+    Linear Solver: matrix_free_gmres
+    Initial Eta Points: 101
+    Segregated Warmup Iterations: 5
+  Wall Temperature Continuation:
+    Enabled: false
+    Start Directly: false
+    Execution: after eligible ordinary failure, on requested final grid
+    Start Temperature [K]: unspecified (required when enabled)
+    Initial Step [K]: 200
+    Min Step [K]: 1
+    Max Step [K]: 200
+    Max Attempts: 30
+  Tolerances:
+    Station:
+      Update: 1e-09
+      Fixed Point: 1e-09
+      Equilibrium: 1e-09
+      Backward Error: 1e-10
+      Boundary (edge): 1e-10
+      Wall Balance (normalized): 1e-10
+      Species Linear Absolute (mass fraction): 1e-16
+      Species Residual Absolute (mass fraction): 1e-16
+    Inversion:
+      Enthalpy Absolute [J/kg]: 1e-10
+      Enthalpy Relative: 1e-10
+      VE Energy Absolute [J/kg]: 1e-12
+      VE Energy Relative: 1e-10
+    Diffusion:
+      Residual Relative (SM/current): 1e-12
+      Residual Absolute (scaled SM): 1e-14
+      Mass Relative: 1e-10
+      Neutrality Relative: 1e-09
+      Neutrality Absolute: 1e-12
+  Wall Energy Balance:
+    Initial Step [K]: 100
+    Max Evaluations: 30
+    Max Wall Time [s]: 1800
+Output Parameters:
+  HDF5 File: hw5_B.h5
+  Output Stations: [0]
+[INFO] Case 'hw5_B': options validated. Gas: mutationpp (chem_non_eq). Wall: equilibrium (species), isothermal (energy). Requested output stations: 1.
+Building gas model...
+Building gas model...Done.
+[INFO] Starting in single run mode.
+Case definition was successful.
+Entered the common boundary-layer solver.
+Initializing the origin without a supplied profile.
+Generating initial guess with equilibrium_blend.
+Entered the initial-profile generator.
+Velocity shooting converged at eta_max=7, f''(0)=0.927680039848, edge residual=5.922529133784e-11, root iterations=7
+Generated species guess with common unit Fick diffusion.
+Generated full static enthalpy guess with common transport.
+Verified generated guess temperatures in the requested physical regime.
+Assembled complete initial guess; final validation belongs to the origin caller.
+Validated the generated initial guess for the origin station.
+Entered the boundary-layer station solver.
+Station iteration 1 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=2, merit=2.174315e+07, passes=0/20
+  backward[F,g]=1.077015e-03, 3.450049e-05; fixed_point[F,g]=2.072761e-01, 2.079856e-01
+  raw_delta[F,g,Y]=2.231261e-01, 2.290504e-01, 2.064283e-01; accepted_delta[F,g,Y]=3.004460e-02, 3.134264e-02, 2.580353e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.425551e-16, 8.560863e-16, 0.000000e+00
+  backward[species]=2.763452e-01; fixed_point[species]=2.174315e-01 (full Y maximum: species=3, node=175)
+  damping: thermal_rejections=1, relative_temperature_change=6.956753e-02, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.465708e+00, 3.485033e+00 (diagnostic only)
+  differential_abs_max[species]=4.128346e+01 (diagnostic only)
+Station iteration 2 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=2.180258e+07, passes=0/20
+  backward[F,g]=9.966369e-04, 2.902245e-05; fixed_point[F,g]=1.907241e-01, 1.890250e-01
+  raw_delta[F,g,Y]=2.072761e-01, 2.079856e-01, 2.174315e-01; accepted_delta[F,g,Y]=2.827145e-02, 2.885179e-02, 2.717894e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.448907e-16, 1.027497e-15, 0.000000e+00
+  backward[species]=2.527088e-01; fixed_point[species]=2.180258e-01 (full Y maximum: species=3, node=185)
+  damping: thermal_rejections=0, relative_temperature_change=4.803401e-02, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.968216e+00, 2.925077e+00 (diagnostic only)
+  differential_abs_max[species]=3.654726e+01 (diagnostic only)
+Station iteration 3 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=2.123971e+07, passes=0/20
+  backward[F,g]=9.252130e-04, 2.457578e-05; fixed_point[F,g]=1.743435e-01, 1.719234e-01
+  raw_delta[F,g,Y]=1.907241e-01, 1.890250e-01, 2.180258e-01; accepted_delta[F,g,Y]=2.624617e-02, 2.642000e-02, 2.725322e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.659606e-16, 9.183457e-16, 0.000000e+00
+  backward[species]=2.284735e-01; fixed_point[species]=2.123971e-01 (full Y maximum: species=3, node=192)
+  damping: thermal_rejections=0, relative_temperature_change=3.326191e-02, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.558918e+00, 2.472138e+00 (diagnostic only)
+  differential_abs_max[species]=3.219695e+01 (diagnostic only)
+Station iteration 4 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=2.033198e+07, passes=0/20
+  backward[F,g]=8.592480e-04, 2.090634e-05; fixed_point[F,g]=1.586116e-01, 1.564682e-01
+  raw_delta[F,g,Y]=1.743435e-01, 1.719234e-01, 2.123971e-01; accepted_delta[F,g,Y]=2.416082e-02, 2.413221e-02, 2.654963e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.756065e-16, 1.077812e-15, 0.000000e+00
+  backward[species]=2.036518e-01; fixed_point[species]=2.033198e-01 (full Y maximum: species=3, node=197)
+  damping: thermal_rejections=0, relative_temperature_change=2.307404e-02, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.214597e+00, 2.099493e+00 (diagnostic only)
+  differential_abs_max[species]=2.828309e+01 (diagnostic only)
+Station iteration 5 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.924416e+07, passes=0/20
+  backward[F,g]=7.969450e-04, 1.784362e-05; fixed_point[F,g]=1.437645e-01, 1.424750e-01
+  raw_delta[F,g,Y]=1.586116e-01, 1.564682e-01, 2.033198e-01; accepted_delta[F,g,Y]=2.211370e-02, 2.201535e-02, 2.541497e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.943068e-16, 1.170260e-15, 0.000000e+00
+  backward[species]=1.795095e-01; fixed_point[species]=1.924416e-01 (full Y maximum: species=3, node=202)
+  damping: thermal_rejections=0, relative_temperature_change=1.600555e-02, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.920896e+00, 1.789275e+00 (diagnostic only)
+  differential_abs_max[species]=2.480074e+01 (diagnostic only)
+Station iteration 6 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.807557e+07, passes=0/20
+  backward[F,g]=7.373917e-04, 1.526597e-05; fixed_point[F,g]=1.299241e-01, 1.297841e-01
+  raw_delta[F,g,Y]=1.437645e-01, 1.424750e-01, 1.924416e-01; accepted_delta[F,g,Y]=2.015628e-02, 2.007354e-02, 2.405520e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.572865e-16, 1.117239e-15, 0.000000e+00
+  backward[species]=1.577084e-01; fixed_point[species]=1.807557e-01 (full Y maximum: species=3, node=205)
+  damping: thermal_rejections=0, relative_temperature_change=1.111572e-02, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.668153e+00, 1.528788e+00 (diagnostic only)
+  differential_abs_max[species]=2.172416e+01 (diagnostic only)
+Station iteration 7 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.688360e+07, passes=0/20
+  backward[F,g]=6.801633e-04, 1.308282e-05; fixed_point[F,g]=1.171302e-01, 1.182587e-01
+  raw_delta[F,g,Y]=1.299241e-01, 1.297841e-01, 1.807557e-01; accepted_delta[F,g,Y]=1.831284e-02, 1.830109e-02, 2.259446e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.171980e-16, 8.902348e-16, 0.000000e+00
+  backward[species]=1.385073e-01; fixed_point[species]=1.688360e-01 (full Y maximum: species=3, node=209)
+  damping: thermal_rejections=0, relative_temperature_change=7.761858e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.449405e+00, 1.308612e+00 (diagnostic only)
+  differential_abs_max[species]=1.901721e+01 (diagnostic only)
+Station iteration 8 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.570373e+07, passes=0/20
+  backward[F,g]=6.251121e-04, 1.122467e-05; fixed_point[F,g]=1.053801e-01, 1.077782e-01
+  raw_delta[F,g,Y]=1.171302e-01, 1.182587e-01, 1.688360e-01; accepted_delta[F,g,Y]=1.659551e-02, 1.668606e-02, 2.110450e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.456791e-16, 1.220771e-15, 0.000000e+00
+  backward[species]=1.213161e-01; fixed_point[species]=1.570373e-01 (full Y maximum: species=3, node=212)
+  damping: thermal_rejections=0, relative_temperature_change=6.771652e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.259372e+00, 1.121547e+00 (diagnostic only)
+  differential_abs_max[species]=1.664167e+01 (diagnostic only)
+Station iteration 9 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.455725e+07, passes=0/20
+  backward[F,g]=5.722482e-04, 9.636938e-06; fixed_point[F,g]=9.464083e-02, 9.823723e-02
+  raw_delta[F,g,Y]=1.053801e-01, 1.077782e-01, 1.570373e-01; accepted_delta[F,g,Y]=1.500668e-02, 1.521620e-02, 1.962966e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.275491e-16, 9.790772e-16, 0.000000e+00
+  backward[species]=1.062849e-01; fixed_point[species]=1.455725e-01 (full Y maximum: species=3, node=215)
+  damping: thermal_rejections=0, relative_temperature_change=7.394658e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.093884e+00, 9.619605e-01 (diagnostic only)
+  differential_abs_max[species]=1.456066e+01 (diagnostic only)
+Station iteration 10 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.345804e+07, passes=0/20
+  backward[F,g]=5.216649e-04, 8.502562e-06; fixed_point[F,g]=8.487252e-02, 8.954548e-02
+  raw_delta[F,g,Y]=9.464083e-02, 9.823723e-02, 1.455725e-01; accepted_delta[F,g,Y]=1.354543e-02, 1.387961e-02, 1.819656e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.795021e-16, 9.360944e-16, 0.000000e+00
+  backward[species]=1.024505e-01; fixed_point[species]=1.345804e-01 (full Y maximum: species=3, node=217)
+  damping: thermal_rejections=0, relative_temperature_change=7.727006e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=9.495559e-01, 8.253701e-01 (diagnostic only)
+  differential_abs_max[species]=1.273958e+01 (diagnostic only)
+Station iteration 11 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.241227e+07, passes=0/20
+  backward[F,g]=4.734917e-04, 7.723861e-06; fixed_point[F,g]=7.601537e-02, 8.162254e-02
+  raw_delta[F,g,Y]=8.487252e-02, 8.954548e-02, 1.345804e-01; accepted_delta[F,g,Y]=1.220687e-02, 1.266300e-02, 1.682255e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.889199e-16, 1.077423e-15, 0.000000e+00
+  backward[species]=1.005971e-01; fixed_point[species]=1.241227e-01 (full Y maximum: species=3, node=220)
+  damping: thermal_rejections=0, relative_temperature_change=7.823294e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=8.235734e-01, 7.081580e-01 (diagnostic only)
+  differential_abs_max[species]=1.114688e+01 (diagnostic only)
+Station iteration 12 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.142498e+07, passes=0/20
+  backward[F,g]=4.278623e-04, 7.124733e-06; fixed_point[F,g]=6.800840e-02, 7.439491e-02
+  raw_delta[F,g,Y]=7.601537e-02, 8.162254e-02, 1.241227e-01; accepted_delta[F,g,Y]=1.098521e-02, 1.155569e-02, 1.551534e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=4.137436e-16, 1.600953e-15, 0.000000e+00
+  backward[species]=9.871323e-02; fixed_point[species]=1.142498e-01 (full Y maximum: species=3, node=222)
+  damping: thermal_rejections=0, relative_temperature_change=7.735342e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=7.135615e-01, 6.073694e-01 (diagnostic only)
+  differential_abs_max[species]=9.754355e+00 (diagnostic only)
+Station iteration 13 (x=0.000000e+00 m): omega=1.250000e-01, backtracks=0, merit=1.049682e+07, passes=0/20
+  backward[F,g]=3.848936e-04, 6.633124e-06; fixed_point[F,g]=6.078588e-02, 6.780054e-02
+  raw_delta[F,g,Y]=6.800840e-02, 7.439491e-02, 1.142498e-01; accepted_delta[F,g,Y]=9.873989e-03, 1.054754e-02, 1.428123e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.187918e-16, 1.036766e-15, 0.000000e+00
+  backward[species]=9.679811e-02; fixed_point[species]=1.049682e-01 (full Y maximum: species=3, node=224)
+  damping: thermal_rejections=0, relative_temperature_change=7.515459e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=6.174902e-01, 5.205666e-01 (diagnostic only)
+  differential_abs_max[species]=8.536880e+00 (diagnostic only)
+Station iteration 14 (x=0.000000e+00 m): omega=1.437500e-01, backtracks=0, merit=9.498021e+06, passes=0/20
+  backward[F,g]=3.384384e-04, 6.078758e-06; fixed_point[F,g]=5.331146e-02, 6.087796e-02
+  raw_delta[F,g,Y]=6.078588e-02, 6.780054e-02, 1.049682e-01; accepted_delta[F,g,Y]=1.019552e-02, 1.107300e-02, 1.508918e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.962050e-16, 9.617252e-16, 0.000000e+00
+  backward[species]=9.454774e-02; fixed_point[species]=9.498021e-02 (full Y maximum: species=3, node=227)
+  damping: thermal_rejections=0, relative_temperature_change=8.274016e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=5.211041e-01, 4.346477e-01 (diagnostic only)
+  differential_abs_max[species]=7.315997e+00 (diagnostic only)
+Station iteration 15 (x=0.000000e+00 m): omega=1.437500e-01, backtracks=0, merit=8.575988e+06, passes=0/20
+  backward[F,g]=2.957561e-04, 5.572706e-06; fixed_point[F,g]=4.671674e-02, 5.465306e-02
+  raw_delta[F,g,Y]=5.331146e-02, 6.087796e-02, 9.498021e-02; accepted_delta[F,g,Y]=8.988616e-03, 9.966129e-03, 1.365341e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.800895e-16, 1.350511e-15, 0.000000e+00
+  backward[species]=9.225288e-02; fixed_point[species]=8.575988e-02 (full Y maximum: species=3, node=229)
+  damping: thermal_rejections=0, relative_temperature_change=7.759212e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=4.388008e-01, 3.622230e-01 (diagnostic only)
+  differential_abs_max[species]=6.270668e+00 (diagnostic only)
+Station iteration 16 (x=0.000000e+00 m): omega=1.437500e-01, backtracks=0, merit=7.727474e+06, passes=0/20
+  backward[F,g]=2.568510e-04, 5.085705e-06; fixed_point[F,g]=4.091414e-02, 4.905578e-02
+  raw_delta[F,g,Y]=4.671674e-02, 5.465306e-02, 8.575988e-02; accepted_delta[F,g,Y]=7.916114e-03, 8.970142e-03, 1.232798e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.871139e-16, 1.324048e-15, 0.000000e+00
+  backward[species]=8.991171e-02; fixed_point[species]=7.727474e-02 (full Y maximum: species=3, node=231)
+  damping: thermal_rejections=0, relative_temperature_change=7.173077e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.685727e-01, 3.011322e-01 (diagnostic only)
+  differential_abs_max[species]=5.375342e+00 (diagnostic only)
+Station iteration 17 (x=0.000000e+00 m): omega=1.437500e-01, backtracks=0, merit=6.949430e+06, passes=0/20
+  backward[F,g]=2.216613e-04, 4.581651e-06; fixed_point[F,g]=3.582204e-02, 4.402365e-02
+  raw_delta[F,g,Y]=4.091414e-02, 4.905578e-02, 7.727474e-02; accepted_delta[F,g,Y]=6.965746e-03, 8.072861e-03, 1.110824e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=4.227088e-16, 1.267023e-15, 0.000000e+00
+  backward[species]=8.752317e-02; fixed_point[species]=6.949430e-02 (full Y maximum: species=3, node=233)
+  damping: thermal_rejections=0, relative_temperature_change=6.544417e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.087022e-01, 2.495883e-01 (diagnostic only)
+  differential_abs_max[species]=4.608251e+00 (diagnostic only)
+Station iteration 18 (x=0.000000e+00 m): omega=1.653125e-01, backtracks=0, merit=6.132122e+06, passes=0/20
+  backward[F,g]=1.852160e-04, 4.172492e-06; fixed_point[F,g]=3.069493e-02, 3.882125e-02
+  raw_delta[F,g,Y]=3.582204e-02, 4.402365e-02, 6.949430e-02; accepted_delta[F,g,Y]=7.044312e-03, 8.352841e-03, 1.148828e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.392403e-16, 1.279346e-15, 0.000000e+00
+  backward[species]=8.468369e-02; fixed_point[species]=6.132122e-02 (full Y maximum: species=3, node=236)
+  damping: thermal_rejections=0, relative_temperature_change=6.784359e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.501147e-01, 1.996595e-01 (diagnostic only)
+  differential_abs_max[species]=3.854389e+00 (diagnostic only)
+Station iteration 19 (x=0.000000e+00 m): omega=1.653125e-01, backtracks=0, merit=5.398379e+06, passes=0/20
+  backward[F,g]=1.533598e-04, 3.748053e-06; fixed_point[F,g]=2.631488e-02, 3.422725e-02
+  raw_delta[F,g,Y]=3.069493e-02, 3.882125e-02, 6.132122e-02; accepted_delta[F,g,Y]=6.064548e-03, 7.386087e-03, 1.013716e-02
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.038454e-16, 1.474497e-15, 0.000000e+00
+  backward[species]=8.176865e-02; fixed_point[species]=5.398379e-02 (full Y maximum: species=3, node=238)
+  damping: thermal_rejections=0, relative_temperature_change=5.928536e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.015822e-01, 1.587074e-01 (diagnostic only)
+  differential_abs_max[species]=3.223732e+00 (diagnostic only)
+Station iteration 20 (x=0.000000e+00 m): omega=1.653125e-01, backtracks=0, merit=4.742034e+06, passes=0/20
+  backward[F,g]=1.257670e-04, 3.393118e-06; fixed_point[F,g]=2.258225e-02, 3.017256e-02
+  raw_delta[F,g,Y]=2.631488e-02, 3.422725e-02, 5.398379e-02; accepted_delta[F,g,Y]=5.220067e-03, 6.527726e-03, 8.924195e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.849200e-16, 1.885026e-15, 0.000000e+00
+  backward[species]=7.881788e-02; fixed_point[species]=4.742034e-02 (full Y maximum: species=3, node=240)
+  damping: thermal_rejections=0, relative_temperature_change=5.102411e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.614604e-01, 1.251626e-01 (diagnostic only)
+  differential_abs_max[species]=2.696001e+00 (diagnostic only)
+Station iteration 21 (x=0.000000e+00 m): omega=1.653125e-01, backtracks=0, merit=4.157519e+06, passes=0/20
+  backward[F,g]=1.020744e-04, 2.976353e-06; fixed_point[F,g]=1.940804e-02, 2.659581e-02
+  raw_delta[F,g,Y]=2.258225e-02, 3.017256e-02, 4.742034e-02; accepted_delta[F,g,Y]=4.494500e-03, 5.765554e-03, 7.839175e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.951800e-16, 1.166595e-15, 0.000000e+00
+  backward[species]=7.579976e-02; fixed_point[species]=4.157519e-02 (full Y maximum: species=3, node=242)
+  damping: thermal_rejections=0, relative_temperature_change=4.324351e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.283718e-01, 9.774049e-02 (diagnostic only)
+  differential_abs_max[species]=2.254337e+00 (diagnostic only)
+Station iteration 22 (x=0.000000e+00 m): omega=1.901094e-01, backtracks=0, merit=3.561896e+06, passes=0/20
+  backward[F,g]=7.883466e-05, 2.658774e-06; fixed_point[F,g]=1.630813e-02, 2.296937e-02
+  raw_delta[F,g,Y]=1.940804e-02, 2.659581e-02, 4.157519e-02; accepted_delta[F,g,Y]=4.453504e-03, 5.853578e-03, 7.903833e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.224137e-16, 1.911473e-15, 0.000000e+00
+  backward[species]=7.220446e-02; fixed_point[species]=3.561896e-02 (full Y maximum: species=3, node=244)
+  damping: thermal_rejections=0, relative_temperature_change=4.152199e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=9.710399e-02, 7.313915e-02 (diagnostic only)
+  differential_abs_max[species]=1.830171e+00 (diagnostic only)
+Station iteration 23 (x=0.000000e+00 m): omega=1.901094e-01, backtracks=0, merit=3.047959e+06, passes=0/20
+  backward[F,g]=5.977449e-05, 2.242786e-06; fixed_point[F,g]=1.374893e-02, 1.983902e-02
+  raw_delta[F,g,Y]=1.630813e-02, 2.296937e-02, 3.561896e-02; accepted_delta[F,g,Y]=3.750128e-03, 5.062395e-03, 6.771498e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=4.481435e-16, 1.538163e-15, 0.000000e+00
+  backward[species]=6.854197e-02; fixed_point[species]=3.047959e-02 (full Y maximum: species=3, node=247)
+  damping: thermal_rejections=0, relative_temperature_change=3.305076e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=7.288663e-02, 6.060663e-02 (diagnostic only)
+  differential_abs_max[species]=1.485212e+00 (diagnostic only)
+Station iteration 24 (x=0.000000e+00 m): omega=1.901094e-01, backtracks=0, merit=2.606929e+06, passes=0/20
+  backward[F,g]=4.432201e-05, 1.931605e-06; fixed_point[F,g]=1.163557e-02, 1.713878e-02
+  raw_delta[F,g,Y]=1.374893e-02, 1.983902e-02, 3.047959e-02; accepted_delta[F,g,Y]=3.165290e-03, 4.376315e-03, 5.794456e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.921814e-16, 2.140777e-15, 0.000000e+00
+  backward[species]=6.483121e-02; fixed_point[species]=2.606929e-02 (full Y maximum: species=3, node=249)
+  damping: thermal_rejections=0, relative_temperature_change=2.828304e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=5.811181e-02, 5.274874e-02 (diagnostic only)
+  differential_abs_max[species]=1.204614e+00 (diagnostic only)
+Station iteration 25 (x=0.000000e+00 m): omega=1.901094e-01, backtracks=0, merit=2.230167e+06, passes=0/20
+  backward[F,g]=3.194398e-05, 1.637097e-06; fixed_point[F,g]=9.887402e-03, 1.480947e-02
+  raw_delta[F,g,Y]=1.163557e-02, 1.713878e-02, 2.606929e-02; accepted_delta[F,g,Y]=2.679643e-03, 3.782768e-03, 4.956016e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.223266e-16, 1.929208e-15, 0.000000e+00
+  backward[species]=6.106052e-02; fixed_point[species]=2.230167e-02 (full Y maximum: species=3, node=251)
+  damping: thermal_rejections=0, relative_temperature_change=2.741631e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=4.982736e-02, 4.444036e-02 (diagnostic only)
+  differential_abs_max[species]=9.860081e-01 (diagnostic only)
+Station iteration 26 (x=0.000000e+00 m): omega=2.186258e-01, backtracks=0, merit=1.861117e+06, passes=0/20
+  backward[F,g]=2.067760e-05, 1.429380e-06; fixed_point[F,g]=8.220265e-03, 1.249695e-02
+  raw_delta[F,g,Y]=9.887402e-03, 1.480947e-02, 2.230167e-02; accepted_delta[F,g,Y]=2.617848e-03, 3.760496e-03, 4.875721e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.037627e-16, 1.444931e-15, 0.000000e+00
+  backward[species]=5.661758e-02; fixed_point[species]=1.861117e-02 (full Y maximum: species=3, node=253)
+  damping: thermal_rejections=0, relative_temperature_change=3.006153e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=4.371749e-02, 3.527849e-02 (diagnostic only)
+  differential_abs_max[species]=7.927341e-01 (diagnostic only)
+Station iteration 27 (x=0.000000e+00 m): omega=2.186258e-01, backtracks=0, merit=1.555710e+06, passes=0/20
+  backward[F,g]=1.226856e-05, 1.230444e-06; fixed_point[F,g]=6.874273e-03, 1.055014e-02
+  raw_delta[F,g,Y]=8.220265e-03, 1.249695e-02, 1.861117e-02; accepted_delta[F,g,Y]=2.174422e-03, 3.175437e-03, 4.068883e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.788482e-16, 1.872492e-15, 0.000000e+00
+  backward[species]=5.215832e-02; fixed_point[species]=1.555710e-02 (full Y maximum: species=3, node=255)
+  damping: thermal_rejections=0, relative_temperature_change=2.798198e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.371052e-02, 2.948819e-02 (diagnostic only)
+  differential_abs_max[species]=6.219415e-01 (diagnostic only)
+Station iteration 28 (x=0.000000e+00 m): omega=2.186258e-01, backtracks=0, merit=1.303021e+06, passes=0/20
+  backward[F,g]=6.132518e-06, 1.071049e-06; fixed_point[F,g]=5.780520e-03, 8.912792e-03
+  raw_delta[F,g,Y]=6.874273e-03, 1.055014e-02, 1.555710e-02; accepted_delta[F,g,Y]=1.816089e-03, 2.683173e-03, 3.401184e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=4.267678e-16, 1.514590e-15, 0.000000e+00
+  backward[species]=4.771315e-02; fixed_point[species]=1.303021e-02 (full Y maximum: species=3, node=257)
+  damping: thermal_rejections=0, relative_temperature_change=2.557110e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.019629e-02, 2.490285e-02 (diagnostic only)
+  differential_abs_max[species]=5.050160e-01 (diagnostic only)
+Station iteration 29 (x=0.000000e+00 m): omega=2.186258e-01, backtracks=0, merit=1.093794e+06, passes=0/20
+  backward[F,g]=1.775606e-06, 8.823258e-07; fixed_point[F,g]=4.884999e-03, 7.535572e-03
+  raw_delta[F,g,Y]=5.780520e-03, 8.912792e-03, 1.303021e-02; accepted_delta[F,g,Y]=1.524986e-03, 2.269198e-03, 2.848741e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.614314e-16, 1.826120e-15, 0.000000e+00
+  backward[species]=4.331916e-02; fixed_point[species]=1.093794e-02 (full Y maximum: species=3, node=258)
+  damping: thermal_rejections=0, relative_temperature_change=2.300286e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.552683e-02, 1.990174e-02 (diagnostic only)
+  differential_abs_max[species]=4.075710e-01 (diagnostic only)
+Station iteration 30 (x=0.000000e+00 m): omega=2.514196e-01, backtracks=0, merit=8.941073e+05, passes=0/20
+  backward[F,g]=1.660154e-06, 7.179479e-07; fixed_point[F,g]=4.035089e-03, 6.202973e-03
+  raw_delta[F,g,Y]=4.884999e-03, 7.535572e-03, 1.093794e-02; accepted_delta[F,g,Y]=1.480025e-03, 2.209123e-03, 2.750012e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.618436e-16, 1.438403e-15, 0.000000e+00
+  backward[species]=3.827694e-02; fixed_point[species]=8.941073e-03 (full Y maximum: species=3, node=260)
+  damping: thermal_rejections=0, relative_temperature_change=2.348333e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.157414e-02, 1.553606e-02 (diagnostic only)
+  differential_abs_max[species]=3.097721e-01 (diagnostic only)
+Station iteration 31 (x=0.000000e+00 m): omega=2.514196e-01, backtracks=0, merit=7.330341e+05, passes=0/20
+  backward[F,g]=3.725580e-06, 5.910996e-07; fixed_point[F,g]=3.350143e-03, 5.112813e-03
+  raw_delta[F,g,Y]=4.035089e-03, 6.202973e-03, 8.941073e-03; accepted_delta[F,g,Y]=1.220634e-03, 1.821611e-03, 2.247961e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.079174e-16, 1.377280e-15, 0.000000e+00
+  backward[species]=3.343545e-02; fixed_point[species]=7.330341e-03 (full Y maximum: species=3, node=261)
+  damping: thermal_rejections=0, relative_temperature_change=2.019206e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.825942e-02, 1.314952e-02 (diagnostic only)
+  differential_abs_max[species]=2.474977e-01 (diagnostic only)
+Station iteration 32 (x=0.000000e+00 m): omega=2.514196e-01, backtracks=0, merit=6.025444e+05, passes=0/20
+  backward[F,g]=4.828049e-06, 4.766163e-07; fixed_point[F,g]=2.792405e-03, 4.219730e-03
+  raw_delta[F,g,Y]=3.350143e-03, 5.112813e-03, 7.330341e-03; accepted_delta[F,g,Y]=1.012075e-03, 1.504361e-03, 1.842992e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.638329e-16, 1.724892e-15, 0.000000e+00
+  backward[species]=2.884150e-02; fixed_point[species]=6.025444e-03 (full Y maximum: species=3, node=262)
+  damping: thermal_rejections=0, relative_temperature_change=1.714173e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.901435e-02, 1.119527e-02 (diagnostic only)
+  differential_abs_max[species]=1.955452e-01 (diagnostic only)
+Station iteration 33 (x=0.000000e+00 m): omega=2.514196e-01, backtracks=0, merit=4.964332e+05, passes=0/20
+  backward[F,g]=5.275285e-06, 3.799094e-07; fixed_point[F,g]=2.334075e-03, 3.486993e-03
+  raw_delta[F,g,Y]=2.792405e-03, 4.219730e-03, 6.025444e-03; accepted_delta[F,g,Y]=8.425865e-04, 1.244111e-03, 1.514915e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.772896e-16, 1.505257e-15, 0.000000e+00
+  backward[species]=2.457109e-02; fixed_point[species]=4.964332e-03 (full Y maximum: species=3, node=263)
+  damping: thermal_rejections=0, relative_temperature_change=1.440867e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.141122e-02, 9.572731e-03 (diagnostic only)
+  differential_abs_max[species]=1.463743e-01 (diagnostic only)
+Station iteration 34 (x=0.000000e+00 m): omega=2.891326e-01, backtracks=0, merit=3.968118e+05, passes=0/20
+  backward[F,g]=5.296598e-06, 3.129174e-07; fixed_point[F,g]=1.898048e-03, 2.794390e-03
+  raw_delta[F,g,Y]=2.334075e-03, 3.486993e-03, 4.964332e-03; accepted_delta[F,g,Y]=8.091385e-04, 1.184697e-03, 1.435350e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.610277e-16, 1.591540e-15, 0.000000e+00
+  backward[species]=2.000645e-02; fixed_point[species]=3.968118e-03 (full Y maximum: species=3, node=264)
+  damping: thermal_rejections=0, relative_temperature_change=1.382338e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.364156e-02, 7.028700e-03 (diagnostic only)
+  differential_abs_max[species]=1.147653e-01 (diagnostic only)
+Station iteration 35 (x=0.000000e+00 m): omega=2.891326e-01, backtracks=0, merit=3.179204e+05, passes=0/20
+  backward[F,g]=4.967884e-06, 2.573525e-07; fixed_point[F,g]=1.546153e-03, 2.242630e-03
+  raw_delta[F,g,Y]=1.898048e-03, 2.794390e-03, 3.968118e-03; accepted_delta[F,g,Y]=6.572647e-04, 9.517273e-04, 1.147312e-03
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.545411e-16, 1.205865e-15, 0.000000e+00
+  backward[species]=1.600017e-02; fixed_point[species]=3.179204e-03 (full Y maximum: species=3, node=265)
+  damping: thermal_rejections=0, relative_temperature_change=1.111494e-03, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.366356e-02, 6.325068e-03 (diagnostic only)
+  differential_abs_max[species]=9.030516e-02 (diagnostic only)
+Station iteration 36 (x=0.000000e+00 m): omega=2.891326e-01, backtracks=0, merit=2.551785e+05, passes=0/20
+  backward[F,g]=4.463424e-06, 2.191283e-07; fixed_point[F,g]=1.260455e-03, 1.802013e-03
+  raw_delta[F,g,Y]=1.546153e-03, 2.242630e-03, 3.179204e-03; accepted_delta[F,g,Y]=5.349256e-04, 7.656538e-04, 9.192115e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.660397e-16, 1.740055e-15, 0.000000e+00
+  backward[species]=1.257398e-02; fixed_point[species]=2.551785e-03 (full Y maximum: species=3, node=266)
+  damping: thermal_rejections=0, relative_temperature_change=8.883885e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.237457e-02, 6.444851e-03 (diagnostic only)
+  differential_abs_max[species]=7.126163e-02 (diagnostic only)
+Station iteration 37 (x=0.000000e+00 m): omega=2.891326e-01, backtracks=0, merit=2.051110e+05, passes=0/20
+  backward[F,g]=3.893768e-06, 2.183901e-07; fixed_point[F,g]=1.027622e-03, 1.449467e-03
+  raw_delta[F,g,Y]=1.260455e-03, 1.802013e-03, 2.551785e-03; accepted_delta[F,g,Y]=4.357616e-04, 6.166106e-04, 7.378043e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.754658e-16, 1.708759e-15, 0.000000e+00
+  backward[species]=9.720106e-03; fixed_point[species]=2.051110e-03 (full Y maximum: species=3, node=266)
+  damping: thermal_rejections=0, relative_temperature_change=7.073145e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.039148e-02, 6.411290e-03 (diagnostic only)
+  differential_abs_max[species]=5.637057e-02 (diagnostic only)
+Station iteration 38 (x=0.000000e+00 m): omega=3.325025e-01, backtracks=0, merit=1.590648e+05, passes=0/20
+  backward[F,g]=3.239981e-06, 2.045682e-07; fixed_point[F,g]=8.089512e-04, 1.124552e-03
+  raw_delta[F,g,Y]=1.027622e-03, 1.449467e-03, 2.051110e-03; accepted_delta[F,g,Y]=4.083295e-04, 5.716369e-04, 6.819993e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.712396e-16, 1.577032e-15, 0.000000e+00
+  backward[species]=7.026837e-03; fixed_point[species]=1.590648e-03 (full Y maximum: species=3, node=267)
+  damping: thermal_rejections=0, relative_temperature_change=6.461613e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.470941e-02, 6.018291e-03 (diagnostic only)
+  differential_abs_max[species]=3.919281e-02 (diagnostic only)
+Station iteration 39 (x=0.000000e+00 m): omega=3.325025e-01, backtracks=0, merit=1.234951e+05, passes=0/20
+  backward[F,g]=2.636924e-06, 1.825833e-07; fixed_point[F,g]=6.361835e-04, 8.732731e-04
+  raw_delta[F,g,Y]=8.089512e-04, 1.124552e-03, 1.590648e-03; accepted_delta[F,g,Y]=3.212654e-04, 4.445193e-04, 5.288944e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.390732e-16, 1.496122e-15, 0.000000e+00
+  backward[species]=4.985802e-03; fixed_point[species]=1.234951e-03 (full Y maximum: species=3, node=268)
+  damping: thermal_rejections=0, relative_temperature_change=4.925548e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.192356e-02, 5.403649e-03 (diagnostic only)
+  differential_abs_max[species]=2.861410e-02 (diagnostic only)
+Station iteration 40 (x=0.000000e+00 m): omega=3.325025e-01, backtracks=0, merit=9.596805e+04, passes=0/20
+  backward[F,g]=2.111767e-06, 1.576974e-07; fixed_point[F,g]=4.996924e-04, 6.785939e-04
+  raw_delta[F,g,Y]=6.361835e-04, 8.732731e-04, 1.234951e-03; accepted_delta[F,g,Y]=2.525812e-04, 3.459435e-04, 4.106242e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.045898e-16, 1.355660e-15, 0.000000e+00
+  backward[species]=3.480782e-03; fixed_point[species]=9.596805e-04 (full Y maximum: species=3, node=268)
+  damping: thermal_rejections=0, relative_temperature_change=3.751835e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.029456e-02, 4.711733e-03 (diagnostic only)
+  differential_abs_max[species]=2.204906e-02 (diagnostic only)
+Station iteration 41 (x=0.000000e+00 m): omega=3.325025e-01, backtracks=0, merit=7.460834e+04, passes=0/20
+  backward[F,g]=1.671052e-06, 1.330443e-07; fixed_point[F,g]=3.919758e-04, 5.275503e-04
+  raw_delta[F,g,Y]=4.996924e-04, 6.785939e-04, 9.596805e-04; accepted_delta[F,g,Y]=1.983715e-04, 2.693190e-04, 3.190962e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.597806e-16, 1.895268e-15, 0.000000e+00
+  backward[species]=2.399136e-03; fixed_point[species]=7.460834e-04 (full Y maximum: species=3, node=268)
+  damping: thermal_rejections=0, relative_temperature_change=2.858354e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=8.674703e-03, 4.028199e-03 (diagnostic only)
+  differential_abs_max[species]=1.699541e-02 (diagnostic only)
+Station iteration 42 (x=0.000000e+00 m): omega=3.823779e-01, backtracks=0, merit=5.554092e+04, passes=0/20
+  backward[F,g]=1.256348e-06, 1.067822e-07; fixed_point[F,g]=2.943527e-04, 3.926486e-04
+  raw_delta[F,g,Y]=3.919758e-04, 5.275503e-04, 7.460834e-04; accepted_delta[F,g,Y]=1.789525e-04, 2.411957e-04, 2.852858e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.569416e-16, 1.627491e-15, 0.000000e+00
+  backward[species]=1.521382e-03; fixed_point[species]=5.554092e-04 (full Y maximum: species=3, node=269)
+  damping: thermal_rejections=0, relative_temperature_change=2.506662e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=6.965054e-03, 3.300542e-03 (diagnostic only)
+  differential_abs_max[species]=1.252725e-02 (diagnostic only)
+Station iteration 43 (x=0.000000e+00 m): omega=3.823779e-01, backtracks=0, merit=4.135166e+04, passes=0/20
+  backward[F,g]=9.353751e-07, 8.412017e-08; fixed_point[F,g]=2.206445e-04, 2.922925e-04
+  raw_delta[F,g,Y]=2.943527e-04, 3.926486e-04, 5.554092e-04; accepted_delta[F,g,Y]=1.344057e-04, 1.798339e-04, 2.123762e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.430163e-16, 1.786294e-15, 0.000000e+00
+  backward[species]=9.558441e-04; fixed_point[species]=4.135166e-04 (full Y maximum: species=3, node=269)
+  damping: thermal_rejections=0, relative_temperature_change=1.824374e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=5.501640e-03, 2.673595e-03 (diagnostic only)
+  differential_abs_max[species]=9.251929e-03 (diagnostic only)
+Station iteration 44 (x=0.000000e+00 m): omega=3.823779e-01, backtracks=0, merit=3.078680e+04, passes=0/20
+  backward[F,g]=6.916022e-07, 6.538126e-08; fixed_point[F,g]=1.651258e-04, 2.175955e-04
+  raw_delta[F,g,Y]=2.206445e-04, 2.922925e-04, 4.135166e-04; accepted_delta[F,g,Y]=1.007814e-04, 1.340695e-04, 1.581196e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.008429e-16, 1.297626e-15, 0.000000e+00
+  backward[species]=5.967644e-04; fixed_point[species]=3.078680e-04 (full Y maximum: species=3, node=270)
+  damping: thermal_rejections=0, relative_temperature_change=1.331060e-04, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=4.302313e-03, 2.155910e-03 (diagnostic only)
+  differential_abs_max[species]=6.854401e-03 (diagnostic only)
+Station iteration 45 (x=0.000000e+00 m): omega=3.823779e-01, backtracks=0, merit=2.291912e+04, passes=0/20
+  backward[F,g]=5.088969e-07, 5.030409e-08; fixed_point[F,g]=1.234007e-04, 1.619612e-04
+  raw_delta[F,g,Y]=1.651258e-04, 2.175955e-04, 3.078680e-04; accepted_delta[F,g,Y]=7.545152e-05, 9.993443e-05, 1.177219e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=4.165854e-16, 1.722818e-15, 0.000000e+00
+  backward[species]=3.710861e-04; fixed_point[species]=2.291912e-04 (full Y maximum: species=3, node=270)
+  damping: thermal_rejections=0, relative_temperature_change=9.733585e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.347014e-03, 1.739809e-03 (diagnostic only)
+  differential_abs_max[species]=5.101169e-03 (diagnostic only)
+Station iteration 46 (x=0.000000e+00 m): omega=4.397345e-01, backtracks=0, merit=1.617750e+04, passes=0/20
+  backward[F,g]=3.528807e-07, 3.662000e-08; fixed_point[F,g]=8.741046e-05, 1.143062e-04
+  raw_delta[F,g,Y]=1.234007e-04, 1.619612e-04, 2.291912e-04; accepted_delta[F,g,Y]=6.487319e-05, 8.563095e-05, 1.007833e-04
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.699794e-16, 1.363131e-15, 0.000000e+00
+  backward[species]=2.088774e-04; fixed_point[species]=1.617750e-04 (full Y maximum: species=3, node=270)
+  damping: thermal_rejections=0, relative_temperature_change=8.198843e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=2.488958e-03, 1.362451e-03 (diagnostic only)
+  differential_abs_max[species]=3.627608e-03 (diagnostic only)
+Station iteration 47 (x=0.000000e+00 m): omega=4.397345e-01, backtracks=0, merit=1.141306e+04, passes=0/20
+  backward[F,g]=2.439306e-07, 2.642690e-08; fixed_point[F,g]=6.181893e-05, 8.064259e-05
+  raw_delta[F,g,Y]=8.741046e-05, 1.143062e-04, 1.617750e-04; accepted_delta[F,g,Y]=4.597918e-05, 6.049842e-05, 7.113807e-05
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.759603e-16, 1.259714e-15, 0.000000e+00
+  backward[species]=1.173119e-04; fixed_point[species]=1.141306e-04 (full Y maximum: species=3, node=270)
+  damping: thermal_rejections=0, relative_temperature_change=5.686671e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.857712e-03, 1.081563e-03 (diagnostic only)
+  differential_abs_max[species]=2.610413e-03 (diagnostic only)
+Station iteration 48 (x=0.000000e+00 m): omega=4.397345e-01, backtracks=0, merit=8.048411e+03, passes=0/20
+  backward[F,g]=1.683519e-07, 1.894824e-08; fixed_point[F,g]=4.366184e-05, 5.686214e-05
+  raw_delta[F,g,Y]=6.181893e-05, 8.064259e-05, 1.141306e-04; accepted_delta[F,g,Y]=3.253578e-05, 4.271882e-05, 5.018715e-05
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.206468e-16, 1.764121e-15, 0.000000e+00
+  backward[species]=6.578833e-05; fixed_point[species]=8.048411e-05 (full Y maximum: species=3, node=271)
+  damping: thermal_rejections=0, relative_temperature_change=3.951717e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.400176e-03, 8.755909e-04 (diagnostic only)
+  differential_abs_max[species]=1.908125e-03 (diagnostic only)
+Station iteration 49 (x=0.000000e+00 m): omega=4.397345e-01, backtracks=0, merit=5.672554e+03, passes=0/20
+  backward[F,g]=1.161311e-07, 1.352027e-08; fixed_point[F,g]=3.080293e-05, 4.007581e-05
+  raw_delta[F,g,Y]=4.366184e-05, 5.686214e-05, 8.048411e-05; accepted_delta[F,g,Y]=2.299333e-05, 3.014414e-05, 3.539164e-05
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.885320e-16, 1.714495e-15, 0.000000e+00
+  backward[species]=3.685626e-05; fixed_point[species]=5.672554e-05 (full Y maximum: species=3, node=271)
+  damping: thermal_rejections=0, relative_temperature_change=2.750573e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=1.071963e-03, 7.261636e-04 (diagnostic only)
+  differential_abs_max[species]=1.422968e-03 (diagnostic only)
+Station iteration 50 (x=0.000000e+00 m): omega=5.056947e-01, backtracks=0, merit=3.744336e+03, passes=0/20
+  backward[F,g]=7.472499e-08, 9.025367e-09; fixed_point[F,g]=2.034800e-05, 2.645325e-05
+  raw_delta[F,g,Y]=3.080293e-05, 4.007581e-05, 5.672554e-05; accepted_delta[F,g,Y]=1.866497e-05, 2.444528e-05, 2.868580e-05
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.275104e-16, 1.436005e-15, 0.000000e+00
+  backward[species]=1.820010e-05; fixed_point[species]=3.744336e-05 (full Y maximum: species=3, node=271)
+  damping: thermal_rejections=0, relative_temperature_change=2.204302e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=8.031727e-04, 6.024683e-04 (diagnostic only)
+  differential_abs_max[species]=1.137490e-03 (diagnostic only)
+Station iteration 51 (x=0.000000e+00 m): omega=5.056947e-01, backtracks=0, merit=2.469640e+03, passes=0/20
+  backward[F,g]=4.813281e-08, 5.999221e-09; fixed_point[F,g]=1.342575e-05, 1.744808e-05
+  raw_delta[F,g,Y]=2.034800e-05, 2.645325e-05, 3.744336e-05; accepted_delta[F,g,Y]=1.233773e-05, 1.614460e-05, 1.893491e-05
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.035696e-16, 1.458841e-15, 0.000000e+00
+  backward[species]=8.977892e-06; fixed_point[species]=2.469640e-05 (full Y maximum: species=3, node=271)
+  damping: thermal_rejections=0, relative_temperature_change=1.437553e-05, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=6.245110e-04, 5.192219e-04 (diagnostic only)
+  differential_abs_max[species]=9.504386e-04 (diagnostic only)
+Station iteration 52 (x=0.000000e+00 m): omega=5.056947e-01, backtracks=0, merit=1.627749e+03, passes=0/20
+  backward[F,g]=3.105360e-08, 3.975341e-09; fixed_point[F,g]=8.849827e-06, 1.150119e-05
+  raw_delta[F,g,Y]=1.342575e-05, 1.744808e-05, 2.469640e-05; accepted_delta[F,g,Y]=8.145038e-06, 1.065321e-05, 1.248884e-05
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.345059e-16, 1.674165e-15, 0.000000e+00
+  backward[species]=4.425070e-06; fixed_point[species]=1.627749e-05 (full Y maximum: species=3, node=271)
+  damping: thermal_rejections=0, relative_temperature_change=9.386926e-06, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=5.064197e-04, 4.635632e-04 (diagnostic only)
+  differential_abs_max[species]=8.273859e-04 (diagnostic only)
+Station iteration 53 (x=0.000000e+00 m): omega=5.056947e-01, backtracks=0, merit=1.072216e+03, passes=0/20
+  backward[F,g]=2.007172e-08, 2.628169e-09; fixed_point[F,g]=5.829077e-06, 7.576395e-06
+  raw_delta[F,g,Y]=8.849827e-06, 1.150119e-05, 1.627749e-05; accepted_delta[F,g,Y]=5.371738e-06, 7.024466e-06, 8.231440e-06
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.260545e-16, 1.874802e-15, 0.000000e+00
+  backward[species]=2.179354e-06; fixed_point[species]=1.072216e-05 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=6.135148e-06, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=4.286495e-04, 4.265235e-04 (diagnostic only)
+  differential_abs_max[species]=7.464827e-04 (diagnostic only)
+Station iteration 54 (x=0.000000e+00 m): omega=5.815489e-01, backtracks=0, merit=6.509778e+02, passes=0/20
+  backward[F,g]=1.193711e-08, 1.600483e-09; fixed_point[F,g]=3.538488e-06, 4.599933e-06
+  raw_delta[F,g,Y]=5.829077e-06, 7.576395e-06, 1.072216e-05; accepted_delta[F,g,Y]=4.070791e-06, 5.322951e-06, 6.235461e-06
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.060010e-16, 1.320911e-15, 0.000000e+00
+  backward[species]=9.073398e-07; fixed_point[species]=6.509778e-06 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=4.614586e-06, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.698899e-04, 3.982735e-04 (diagnostic only)
+  differential_abs_max[species]=6.853373e-04 (diagnostic only)
+Station iteration 55 (x=0.000000e+00 m): omega=5.815489e-01, backtracks=0, merit=3.949315e+02, passes=0/20
+  backward[F,g]=7.119678e-09, 9.726700e-10; fixed_point[F,g]=2.146373e-06, 2.790703e-06
+  raw_delta[F,g,Y]=3.538488e-06, 4.599933e-06, 6.509778e-06; accepted_delta[F,g,Y]=2.472106e-06, 3.232687e-06, 3.785755e-06
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.281768e-16, 1.846580e-15, 0.000000e+00
+  backward[species]=3.785288e-07; fixed_point[species]=3.949315e-06 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=2.780720e-06, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.343743e-04, 3.810191e-04 (diagnostic only)
+  differential_abs_max[species]=6.483100e-04 (diagnostic only)
+Station iteration 56 (x=0.000000e+00 m): omega=5.815489e-01, backtracks=0, merit=2.394449e+02, passes=0/20
+  backward[F,g]=4.257455e-09, 5.902782e-10; fixed_point[F,g]=1.301060e-06, 1.692050e-06
+  raw_delta[F,g,Y]=2.146373e-06, 2.790703e-06, 3.949315e-06; accepted_delta[F,g,Y]=1.499895e-06, 1.961639e-06, 2.296720e-06
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.598740e-16, 1.727625e-15, 0.000000e+00
+  backward[species]=1.589945e-07; fixed_point[species]=2.394449e-06 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.676945e-06, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.496768e-04, 3.705114e-04 (diagnostic only)
+  differential_abs_max[species]=6.258956e-04 (diagnostic only)
+Station iteration 57 (x=0.000000e+00 m): omega=5.815489e-01, backtracks=0, merit=1.450997e+02, passes=0/20
+  backward[F,g]=2.551619e-09, 3.578523e-10; fixed_point[F,g]=7.882434e-07, 1.025404e-06
+  raw_delta[F,g,Y]=1.301060e-06, 1.692050e-06, 2.394449e-06; accepted_delta[F,g,Y]=9.094263e-07, 1.189546e-06, 1.392489e-06
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=4.033593e-16, 1.505389e-15, 0.000000e+00
+  backward[species]=6.761568e-08; fixed_point[species]=1.450997e-06 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.011864e-06, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.625235e-04, 3.641254e-04 (diagnostic only)
+  differential_abs_max[species]=6.123306e-04 (diagnostic only)
+Station iteration 58 (x=0.000000e+00 m): omega=6.687813e-01, backtracks=0, merit=7.931003e+01, passes=0/20
+  backward[F,g]=1.379220e-09, 1.956269e-10; fixed_point[F,g]=4.307326e-07, 5.605035e-07
+  raw_delta[F,g,Y]=7.882434e-07, 1.025404e-06, 1.450997e-06; accepted_delta[F,g,Y]=6.337613e-07, 8.290885e-07, 9.703996e-07
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.919359e-16, 1.478029e-15, 0.000000e+00
+  backward[species]=2.924645e-08; fixed_point[species]=7.931003e-07 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=7.024705e-07, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.714685e-04, 3.596686e-04 (diagnostic only)
+  differential_abs_max[species]=6.028919e-04 (diagnostic only)
+Station iteration 59 (x=0.000000e+00 m): omega=6.687813e-01, backtracks=0, merit=4.332618e+01, passes=0/20
+  backward[F,g]=7.473828e-10, 1.068517e-10; fixed_point[F,g]=2.352562e-07, 3.062084e-07
+  raw_delta[F,g,Y]=4.307326e-07, 5.605035e-07, 7.931003e-07; accepted_delta[F,g,Y]=3.463942e-07, 4.532346e-07, 5.304106e-07
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.680039e-16, 1.634446e-15, 0.000000e+00
+  backward[species]=1.601313e-08; fixed_point[species]=4.332618e-07 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=3.824736e-07, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.763479e-04, 3.572300e-04 (diagnostic only)
+  differential_abs_max[species]=5.977411e-04 (diagnostic only)
+Station iteration 60 (x=0.000000e+00 m): omega=6.687813e-01, backtracks=0, merit=2.365877e+01, passes=0/20
+  backward[F,g]=4.057610e-10, 5.833061e-11; fixed_point[F,g]=1.284418e-07, 1.672135e-07
+  raw_delta[F,g,Y]=2.352562e-07, 3.062084e-07, 4.332618e-07; accepted_delta[F,g,Y]=1.892200e-07, 2.476217e-07, 2.897574e-07
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.651654e-16, 1.392883e-15, 0.000000e+00
+  backward[species]=8.766337e-09; fixed_point[species]=2.365877e-07 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=2.083374e-07, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.790069e-04, 3.558973e-04 (diagnostic only)
+  differential_abs_max[species]=5.949309e-04 (diagnostic only)
+Station iteration 61 (x=0.000000e+00 m): omega=6.687813e-01, backtracks=0, merit=1.291515e+01, passes=0/20
+  backward[F,g]=2.205949e-10, 3.183163e-11; fixed_point[F,g]=7.010524e-08, 9.128232e-08
+  raw_delta[F,g,Y]=1.284418e-07, 1.672135e-07, 2.365877e-07; accepted_delta[F,g,Y]=1.033193e-07, 1.352264e-07, 1.582254e-07
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.177829e-16, 1.110131e-15, 0.000000e+00
+  backward[species]=4.797085e-09; fixed_point[species]=1.291515e-07 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.135212e-07, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.804552e-04, 3.551694e-04 (diagnostic only)
+  differential_abs_max[species]=5.933980e-04 (diagnostic only)
+Station iteration 62 (x=0.000000e+00 m): omega=7.690985e-01, backtracks=0, merit=6.168661e+00, passes=0/20
+  backward[F,g]=1.049634e-10, 1.519716e-11; fixed_point[F,g]=3.347929e-08, 4.359997e-08
+  raw_delta[F,g,Y]=7.010524e-08, 9.128232e-08, 1.291515e-07; accepted_delta[F,g,Y]=6.485770e-08, 8.489625e-08, 9.933023e-08
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.030820e-16, 1.756313e-15, 0.000000e+00
+  backward[species]=2.298038e-09; fixed_point[species]=6.168661e-08 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=7.115246e-08, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.813625e-04, 3.547126e-04 (diagnostic only)
+  differential_abs_max[species]=5.924364e-04 (diagnostic only)
+Station iteration 63 (x=0.000000e+00 m): omega=7.690985e-01, backtracks=0, merit=2.945468e+00, passes=0/20
+  backward[F,g]=5.000477e-11, 7.253664e-12; fixed_point[F,g]=1.598423e-08, 2.081868e-08
+  raw_delta[F,g,Y]=3.347929e-08, 4.359997e-08, 6.168661e-08; accepted_delta[F,g,Y]=3.097601e-08, 4.055088e-08, 4.744308e-08
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.328518e-16, 1.487835e-15, 0.000000e+00
+  backward[species]=1.100132e-09; fixed_point[species]=2.945468e-08 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=3.393237e-08, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.817948e-04, 3.544944e-04 (diagnostic only)
+  differential_abs_max[species]=5.919776e-04 (diagnostic only)
+Station iteration 64 (x=0.000000e+00 m): omega=7.690985e-01, backtracks=0, merit=1.406149e+00, passes=0/20
+  backward[F,g]=2.383947e-11, 3.461849e-12; fixed_point[F,g]=7.630242e-09, 9.938826e-09
+  raw_delta[F,g,Y]=1.598423e-08, 2.081868e-08, 2.945468e-08; accepted_delta[F,g,Y]=1.478998e-08, 1.936314e-08, 2.265355e-08
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.104040e-16, 1.685421e-15, 0.000000e+00
+  backward[species]=5.262161e-10; fixed_point[species]=1.406149e-08 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.618619e-08, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.820008e-04, 3.543903e-04 (diagnostic only)
+  differential_abs_max[species]=5.917586e-04 (diagnostic only)
+Station iteration 65 (x=0.000000e+00 m): omega=7.690985e-01, backtracks=0, merit=6.712254e-01, passes=0/20
+  backward[F,g]=1.137044e-11, 1.651952e-12; fixed_point[F,g]=3.642081e-09, 4.744090e-09
+  raw_delta[F,g,Y]=7.630242e-09, 9.938826e-09, 1.406149e-08; accepted_delta[F,g,Y]=7.060434e-09, 9.244111e-09, 1.081467e-08
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.911872e-16, 1.330164e-15, 0.000000e+00
+  backward[species]=2.514800e-10; fixed_point[species]=6.712254e-09 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=7.722460e-09, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.820990e-04, 3.543406e-04 (diagnostic only)
+  differential_abs_max[species]=5.916541e-04 (diagnostic only)
+Station iteration 66 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=2.677116e-01, passes=0/20
+  backward[F,g]=4.532067e-12, 6.588245e-13; fixed_point[F,g]=1.452594e-09, 1.892321e-09
+  raw_delta[F,g,Y]=3.642081e-09, 4.744090e-09, 6.712254e-09; accepted_delta[F,g,Y]=3.875717e-09, 5.074443e-09, 5.936742e-09
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.125567e-16, 1.758917e-15, 0.000000e+00
+  backward[species]=1.005118e-10; fixed_point[species]=2.677116e-09 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=4.236476e-09, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821529e-04, 3.543133e-04 (diagnostic only)
+  differential_abs_max[species]=5.915968e-04 (diagnostic only)
+Station iteration 67 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=1.067947e-01, passes=0/20
+  backward[F,g]=1.807401e-12, 2.627359e-13; fixed_point[F,g]=5.793219e-10, 7.548260e-10
+  raw_delta[F,g,Y]=1.452594e-09, 1.892321e-09, 2.677116e-09; accepted_delta[F,g,Y]=1.545791e-09, 2.024044e-09, 2.367810e-09
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.614226e-16, 1.904076e-15, 0.000000e+00
+  backward[species]=4.007228e-11; fixed_point[species]=1.067947e-09 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.689951e-09, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821744e-04, 3.543024e-04 (diagnostic only)
+  differential_abs_max[species]=5.915739e-04 (diagnostic only)
+Station iteration 68 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=4.259659e-02, passes=0/20
+  backward[F,g]=7.206426e-13, 1.049380e-13; fixed_point[F,g]=2.311762e-10, 3.009755e-10
+  raw_delta[F,g,Y]=5.793219e-10, 7.548260e-10, 1.067947e-09; accepted_delta[F,g,Y]=6.165991e-10, 8.073954e-10, 9.445601e-10
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.579122e-16, 1.475247e-15, 0.000000e+00
+  backward[species]=1.599508e-11; fixed_point[species]=4.259659e-10 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=6.737608e-10, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821829e-04, 3.542981e-04 (diagnostic only)
+  differential_abs_max[species]=5.915648e-04 (diagnostic only)
+Station iteration 69 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=1.697799e-02, passes=1/20
+  backward[F,g]=2.872380e-13, 4.180445e-14; fixed_point[F,g]=9.203505e-11, 1.199928e-10
+  raw_delta[F,g,Y]=2.311762e-10, 3.009755e-10, 4.259659e-10; accepted_delta[F,g,Y]=2.459718e-10, 3.220068e-10, 3.767511e-10
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.343252e-16, 2.118460e-15, 0.000000e+00
+  backward[species]=6.390857e-12; fixed_point[species]=1.697799e-10 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=2.682670e-10, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821864e-04, 3.542964e-04 (diagnostic only)
+  differential_abs_max[species]=5.915612e-04 (diagnostic only)
+Station iteration 70 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=6.783890e-03, passes=2/20
+  backward[F,g]=1.150657e-13, 1.676504e-14; fixed_point[F,g]=3.687550e-11, 4.784872e-11
+  raw_delta[F,g,Y]=9.203505e-11, 1.199928e-10, 1.697799e-10; accepted_delta[F,g,Y]=9.797851e-11, 1.284117e-10, 1.501641e-10
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.774505e-16, 1.709313e-15, 0.000000e+00
+  backward[species]=2.523909e-12; fixed_point[species]=6.783890e-11 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.076233e-10, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821877e-04, 3.542957e-04 (diagnostic only)
+  differential_abs_max[species]=5.915597e-04 (diagnostic only)
+Station iteration 71 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=2.668205e-03, passes=3/20
+  backward[F,g]=4.542883e-14, 6.569930e-15; fixed_point[F,g]=1.449330e-11, 1.914358e-11
+  raw_delta[F,g,Y]=3.687550e-11, 4.784872e-11, 6.783890e-11; accepted_delta[F,g,Y]=3.918788e-11, 5.112466e-11, 6.000100e-11
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.560139e-16, 1.460667e-15, 0.000000e+00
+  backward[species]=1.087935e-12; fixed_point[species]=2.668205e-11 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=4.224143e-11, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821883e-04, 3.542954e-04 (diagnostic only)
+  differential_abs_max[species]=5.915591e-04 (diagnostic only)
+Station iteration 72 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=1.121170e-03, passes=4/20
+  backward[F,g]=1.841131e-14, 2.794474e-15; fixed_point[F,g]=6.053713e-12, 7.589707e-12
+  raw_delta[F,g,Y]=1.449330e-11, 1.914358e-11, 2.668205e-11; accepted_delta[F,g,Y]=1.543510e-11, 2.039924e-11, 2.359929e-11
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.389259e-16, 1.524547e-15, 0.000000e+00
+  backward[species]=4.143742e-13; fixed_point[species]=1.121170e-11 (full Y maximum: species=3, node=272)
+  damping: thermal_rejections=0, relative_temperature_change=1.760926e-11, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821885e-04, 3.542953e-04 (diagnostic only)
+  differential_abs_max[species]=5.915589e-04 (diagnostic only)
+Station iteration 73 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=3.906098e-04, passes=5/20
+  backward[F,g]=6.579091e-15, 8.595784e-16; fixed_point[F,g]=2.035039e-12, 3.068878e-12
+  raw_delta[F,g,Y]=6.053713e-12, 7.589707e-12, 1.121170e-11; accepted_delta[F,g,Y]=6.474377e-12, 8.219536e-12, 9.916290e-12
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.743119e-16, 1.469174e-15, 0.000000e+00
+  backward[species]=2.614967e-13; fixed_point[species]=3.906098e-12 (full Y maximum: species=3, node=274)
+  damping: thermal_rejections=0, relative_temperature_change=5.896138e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 74 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=2.162492e-04, passes=6/20
+  backward[F,g]=3.683293e-15, 7.823885e-16; fixed_point[F,g]=1.119660e-12, 1.234457e-12
+  raw_delta[F,g,Y]=2.035039e-12, 3.068878e-12, 3.906098e-12; accepted_delta[F,g,Y]=2.235545e-12, 3.207767e-12, 3.454848e-12
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.664661e-16, 1.842713e-15, 0.000000e+00
+  backward[species]=1.341563e-13; fixed_point[species]=2.162492e-12 (full Y maximum: species=3, node=269)
+  damping: thermal_rejections=0, relative_temperature_change=4.002716e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 75 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=5.073719e-05, passes=7/20
+  backward[F,g]=5.038987e-16, 3.028328e-16; fixed_point[F,g]=9.314771e-14, 5.073719e-13
+  raw_delta[F,g,Y]=1.119660e-12, 1.234457e-12, 2.162492e-12; accepted_delta[F,g,Y]=1.209810e-12, 1.358469e-12, 1.912581e-12
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.610547e-16, 1.394960e-15, 0.000000e+00
+  backward[species]=1.467157e-13; fixed_point[species]=2.024214e-13 (full Y maximum: species=3, node=283)
+  damping: thermal_rejections=0, relative_temperature_change=1.115239e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 76 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=7.137069e-05, passes=8/20
+  backward[F,g]=1.050647e-15, 3.788543e-16; fixed_point[F,g]=3.891332e-13, 1.398881e-13
+  raw_delta[F,g,Y]=9.314771e-14, 5.073719e-13, 2.024214e-13; accepted_delta[F,g,Y]=1.080247e-13, 4.137801e-13, 1.791067e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.828896e-16, 1.438618e-15, 0.000000e+00
+  backward[species]=1.210634e-13; fixed_point[species]=7.137069e-13 (full Y maximum: species=3, node=264)
+  damping: thermal_rejections=0, relative_temperature_change=1.674717e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 77 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=3.273493e-05, passes=9/20
+  backward[F,g]=2.636622e-16, 3.683745e-16; fixed_point[F,g]=1.371125e-13, 8.215650e-14
+  raw_delta[F,g,Y]=3.891332e-13, 1.398881e-13, 7.137069e-13; accepted_delta[F,g,Y]=4.208855e-13, 3.004264e-13, 6.312728e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.148144e-16, 1.514188e-15, 0.000000e+00
+  backward[species]=1.144893e-13; fixed_point[species]=3.273493e-13 (full Y maximum: species=3, node=249)
+  damping: thermal_rejections=0, relative_temperature_change=1.186909e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 78 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=5.445644e-05, passes=10/20
+  backward[F,g]=7.871758e-16, 3.184802e-16; fixed_point[F,g]=1.265654e-13, 5.478951e-14
+  raw_delta[F,g,Y]=1.371125e-13, 8.215650e-14, 3.273493e-13; accepted_delta[F,g,Y]=1.583178e-13, 1.011413e-13, 2.895462e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.836152e-16, 1.754623e-15, 0.000000e+00
+  backward[species]=1.182380e-13; fixed_point[species]=5.445644e-13 (full Y maximum: species=3, node=255)
+  damping: thermal_rejections=0, relative_temperature_change=1.485794e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 79 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=4.637402e-05, passes=11/20
+  backward[F,g]=1.028187e-15, 2.914159e-16; fixed_point[F,g]=2.873257e-13, 8.337775e-14
+  raw_delta[F,g,Y]=1.265654e-13, 5.478951e-14, 5.445644e-13; accepted_delta[F,g,Y]=2.725598e-13, 1.315614e-13, 4.816703e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.893041e-16, 1.595077e-15, 0.000000e+00
+  backward[species]=1.165139e-13; fixed_point[species]=4.637402e-13 (full Y maximum: species=3, node=247)
+  damping: thermal_rejections=0, relative_temperature_change=1.596453e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 80 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=3.296252e-05, passes=12/20
+  backward[F,g]=6.988210e-16, 2.735304e-16; fixed_point[F,g]=1.764144e-13, 6.838974e-14
+  raw_delta[F,g,Y]=2.873257e-13, 8.337775e-14, 4.637402e-13; accepted_delta[F,g,Y]=2.594591e-13, 1.273426e-13, 4.101164e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.343369e-16, 1.402491e-15, 0.000000e+00
+  backward[species]=8.191017e-14; fixed_point[species]=3.296252e-13 (full Y maximum: species=3, node=241)
+  damping: thermal_rejections=0, relative_temperature_change=1.386147e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 81 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=4.252709e-05, passes=13/20
+  backward[F,g]=9.316020e-16, 3.072350e-16; fixed_point[F,g]=1.637579e-13, 5.834222e-14
+  raw_delta[F,g,Y]=1.764144e-13, 6.838974e-14, 3.296252e-13; accepted_delta[F,g,Y]=1.714184e-13, 8.587575e-14, 2.915446e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.689066e-16, 1.812820e-15, 0.000000e+00
+  backward[species]=8.909270e-14; fixed_point[species]=4.252709e-13 (full Y maximum: species=3, node=248)
+  damping: thermal_rejections=0, relative_temperature_change=1.411689e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 82 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=5.358491e-05, passes=14/20
+  backward[F,g]=6.352628e-16, 3.792572e-16; fixed_point[F,g]=2.692291e-13, 4.085621e-14
+  raw_delta[F,g,Y]=1.637579e-13, 5.834222e-14, 4.252709e-13; accepted_delta[F,g,Y]=2.295941e-13, 8.815171e-14, 3.761436e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.528206e-16, 1.611783e-15, 0.000000e+00
+  backward[species]=1.254010e-13; fixed_point[species]=5.358491e-13 (full Y maximum: species=3, node=249)
+  damping: thermal_rejections=0, relative_temperature_change=1.654716e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 83 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=5.608292e-05, passes=15/20
+  backward[F,g]=9.096195e-16, 3.637969e-16; fixed_point[F,g]=2.624567e-13, 1.001976e-13
+  raw_delta[F,g,Y]=2.692291e-13, 4.085621e-14, 5.358491e-13; accepted_delta[F,g,Y]=3.448353e-13, 9.997558e-14, 4.739542e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.877879e-16, 1.934855e-15, 0.000000e+00
+  backward[species]=1.427603e-13; fixed_point[species]=5.608292e-13 (full Y maximum: species=3, node=248)
+  damping: thermal_rejections=0, relative_temperature_change=1.940619e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 84 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=6.124545e-05, passes=16/20
+  backward[F,g]=1.233039e-15, 3.651496e-16; fixed_point[F,g]=3.116396e-13, 3.058664e-14
+  raw_delta[F,g,Y]=2.624567e-13, 1.001976e-13, 5.608292e-13; accepted_delta[F,g,Y]=3.461675e-13, 1.221245e-13, 4.960476e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.413908e-16, 1.879967e-15, 0.000000e+00
+  backward[species]=1.501568e-13; fixed_point[species]=6.124545e-13 (full Y maximum: species=3, node=249)
+  damping: thermal_rejections=0, relative_temperature_change=2.187038e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 85 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=7.674417e-05, passes=17/20
+  backward[F,g]=1.109267e-15, 5.980277e-16; fixed_point[F,g]=2.782219e-13, 4.685141e-14
+  raw_delta[F,g,Y]=3.116396e-13, 3.058664e-14, 6.124545e-13; accepted_delta[F,g,Y]=3.311795e-13, 1.163514e-13, 5.416778e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.392461e-16, 1.439308e-15, 0.000000e+00
+  backward[species]=1.865829e-13; fixed_point[species]=7.674417e-13 (full Y maximum: species=3, node=251)
+  damping: thermal_rejections=0, relative_temperature_change=2.402147e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 86 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=8.256174e-05, passes=18/20
+  backward[F,g]=1.499112e-15, 3.826606e-16; fixed_point[F,g]=3.953504e-13, 2.808864e-14
+  raw_delta[F,g,Y]=2.782219e-13, 4.685141e-14, 7.674417e-13; accepted_delta[F,g,Y]=3.559375e-13, 9.403589e-14, 6.788459e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.031742e-16, 1.341654e-15, 0.000000e+00
+  backward[species]=2.020193e-13; fixed_point[species]=8.256174e-13 (full Y maximum: species=3, node=247)
+  damping: thermal_rejections=0, relative_temperature_change=2.536035e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+Station iteration 87 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=6.981082e-05, passes=19/20
+  backward[F,g]=1.125993e-15, 4.451175e-16; fixed_point[F,g]=3.513856e-13, 1.020850e-13
+  raw_delta[F,g,Y]=3.953504e-13, 2.808864e-14, 8.256174e-13; accepted_delta[F,g,Y]=4.308776e-13, 1.522116e-13, 7.302492e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=2.660984e-16, 1.903697e-15, 0.000000e+00
+  backward[species]=1.751293e-13; fixed_point[species]=6.981082e-13 (full Y maximum: species=3, node=242)
+  damping: thermal_rejections=0, relative_temperature_change=2.587822e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915587e-04 (diagnostic only)
+Station iteration 88 (x=0.000000e+00 m): omega=8.844632e-01, backtracks=0, merit=7.072121e-05, passes=20/20
+  backward[F,g]=1.225074e-15, 3.918464e-16; fixed_point[F,g]=3.012035e-13, 6.239453e-14
+  raw_delta[F,g,Y]=3.513856e-13, 1.020850e-13, 6.981082e-13; accepted_delta[F,g,Y]=4.536371e-13, 1.080802e-13, 6.175060e-13
+  EQ=unavailable; boundary=0.000000e+00; wall_balance=1.011177e-18; wall_h[J/kg]=4.013145e-11
+  diffusion_mixed_max[SM,mass,current]=3.059215e-16, 1.331571e-15, 0.000000e+00
+  backward[species]=1.584108e-13; fixed_point[species]=7.072121e-13 (full Y maximum: species=3, node=244)
+  damping: thermal_rejections=0, relative_temperature_change=2.548056e-12, oscillation_reduced=0, stagnating=0
+  differential_abs_max[F,g]=3.821886e-04, 3.542952e-04 (diagnostic only)
+  differential_abs_max[species]=5.915588e-04 (diagnostic only)
+[INFO] Station converged in 88 iterations.
+Station execution: segregated_steps=88, newton_corrections=0, convergence_checks=88, attempts=1
+Station attempt 1: method=segregated, accepted_steps=88, convergence_checks=88, consecutive_passes=20, outcome=converged
+  last_accepted_step[F,g,Y]=4.53637e-13, 1.0808e-13, 6.17506e-13
+[INFO] Saved BL results to hw5_B.h5
+[INFO] Case 'hw5_B': execution completed successfully. Output stations: 1.
+[INFO] Total execution time: 3.174 s
