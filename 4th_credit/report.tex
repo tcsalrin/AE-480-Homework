@@ -1,0 +1,197 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+
+\title{\textbf{Surface Catalytic Recombination on Silica-Based Reusable Thermal Protection System Tiles in High-Enthalpy Flows}}
+\author{AE 480 -- Hypersonic Aerothermodynamics \\ Fall 2026 -- 4th Credit Hour Assignment}
+\date{December 7, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction and Presence of Silica in TPS}
+
+During hypersonic atmospheric entry from low-Earth orbit ($\mathrm{Ma}_\infty \approx 25$, $U_\infty \approx 7.4~\text{km/s}$), a strong detached bow shock forms ahead of a blunt reentry vehicle, converting the flow's immense freestream kinetic energy into thermal and chemical energy via shock compression. Across this bow shock, static gas temperatures exceed the endothermic dissociation thresholds of molecular oxygen ($2000\text{--}4000~\text{K}$) and molecular nitrogen ($4000\text{--}9000~\text{K}$), generating a chemically reacting shock layer rich in atomic oxygen ($\mathrm{O}$) and atomic nitrogen ($\mathrm{N}$) upstream of the viscous boundary layer. When the boundary layer is chemically frozen or in thermochemical nonequilibrium---conditions characteristic of high-altitude peak laminar heating---these dissociated atoms do not recombine in the gas phase, but instead diffuse toward the cooler vehicle wall. If the surface acts as an efficient catalyst for heterogeneous recombination ($\mathrm{O} + \mathrm{O} \to \mathrm{O}_2$ and $\mathrm{N} + \mathrm{N} \to \mathrm{N}_2$), the atoms release their chemical enthalpy of formation directly at the solid interface, producing a diffusive chemical heat flux ($q_D$) alongside ordinary thermal conduction ($q_c$) that can account for one-third to two-thirds of the total stagnation-point heating load \cite{goulard1958, scott1980}. Unlike ballistic capsules that rely on single-use ablative heat shields to survive brief, intense thermal spikes, winged lifting-entry vehicles such as the Space Shuttle Orbiter endure prolonged laminar heating and require non-ablative, multi-mission Thermal Protection Systems (TPS). Silica-based High-Temperature Reusable Surface Insulation (HRSI) tiles coated with Reaction Cured Glass (RCG) achieve this capability by pairing high surface emittance for radiative cooling ($q_w = \epsilon \sigma T_w^4$) with an intrinsically low catalytic recombination efficiency ($\gamma \ll 1$) \cite{scott1980, paul2023}. By suppressing surface atom recombination, silica coatings prevent diffusing species from depositing their recombination enthalpy into the wall, reducing radiative-equilibrium surface temperatures by hundreds of Kelvin and enabling reusable orbital reentry \cite{goulard1958, scott1980}.
+
+\section*{Boundary-Layer Theory and Governing Nondimensional Parameters}
+
+\subsection*{Multicomponent Boundary-Layer Equations}
+
+In classical compressible boundary-layer theory, the slenderness of the viscous layer ($\delta_{\mathrm{BL}}/L \ll 1$) permits neglecting streamwise viscous diffusion and setting the wall-normal pressure gradient to zero ($\partial p/\partial y = 0 \implies p = p_e(x)$) \cite{goulard1958}. For a calorically perfect gas, energy transport across this layer is governed solely by Fourier conduction and viscous dissipation. In high-enthalpy hypersonic flows, however, post-shock dissociation produces a chemically reacting mixture of molecules ($\mathrm{N}_2, \mathrm{O}_2, \mathrm{NO}$), atoms ($\mathrm{N}, \mathrm{O}$), and potentially even free electrons ($e^-$) in the most extreme environments. Modeling surface catalytic heating requires augmenting the steady, laminar, axisymmetric boundary-layer equations (with surface arc length $x$, wall-normal coordinate $y$, and transverse body radius $r(x)$, where $j=0$ for planar flow and $j=1$ for axisymmetric bodies) with individual species continuity equations \cite{goulard1958}:
+\begin{align}
+    \frac{\partial (r^j \rho u)}{\partial x} + \frac{\partial (r^j \rho v)}{\partial y} &= 0 \label{eq:continuity} \\
+    \rho u \frac{\partial u}{\partial x} + \rho v \frac{\partial u}{\partial y} &= -\frac{dp_e}{dx} + \frac{\partial}{\partial y}\left(\mu \frac{\partial u}{\partial y}\right) \label{eq:momentum} \\
+    \rho u \frac{\partial c_i}{\partial x} + \rho v \frac{\partial c_i}{\partial y} &= -\frac{\partial j_{i,y}}{\partial y} + \dot{w}_i \label{eq:species} \\
+    \rho u \frac{\partial h}{\partial x} + \rho v \frac{\partial h}{\partial y} &= u \frac{dp_e}{dx} + \mu \left(\frac{\partial u}{\partial y}\right)^2 - \frac{\partial q_y}{\partial y} \label{eq:energy}
+\end{align}
+where $c_i = \rho_i/\rho$ is the mass fraction of species $i$, $\dot{w}_i$ is its net volumetric gas-phase chemical production rate, and $h = \sum_i c_i h_i(T)$ is the total mixture static enthalpy, with each species enthalpy $h_i(T) = \int_{T_{\mathrm{ref}}}^T c_{p,i}\,dT + h_i^0$ explicitly incorporating its chemical enthalpy of formation $h_i^0$. Neglecting thermal diffusion, the wall-normal diffusive mass flux obeys Fick's law, $j_{i,y} = -\rho D_i (\partial c_i/\partial y)$, which splits the total heat-flux vector into ordinary thermal conduction and diffusive chemical enthalpy transport:
+\begin{equation}
+    q_y = -k \frac{\partial T}{\partial y} + \sum_i h_i j_{i,y} = -k \frac{\partial T}{\partial y} - \sum_i \rho D_i h_i \frac{\partial c_i}{\partial y}
+    \label{eq:heatflux_vector}
+\end{equation}
+
+At an impermeable solid wall ($y=0$, $u=v=0$), steady-state mass conservation requires that the diffusive flux of dissociated atoms arriving at the surface balances their heterogeneous catalytic recombination rate \cite{goulard1958}:
+\begin{equation}
+    -j_{A,w} = \left(\rho D_A \frac{\partial c_A}{\partial y}\right)_w = k_w (\rho_w c_{A,w})^m
+    \label{eq:cat_bc}
+\end{equation}
+where $k_w$ is the catalytic recombination rate constant and $m$ is the reaction order ($m = 1$ for first-order recombination on silica). Equating this net reaction flux to the Maxwellian gas-kinetic wall impingement flux scaled by the dimensionless recombination efficiency $\gamma$ links continuum transport to surface kinetics:
+\begin{equation}
+    k_w = \gamma \sqrt{\frac{R_u T_w}{2\pi M_A}}
+    \label{eq:kw_gamma}
+\end{equation}
+where $R_u$ is the universal gas constant and $M_A$ is the atomic molar mass \cite{goulard1958}.
+
+\section{Boundary-Layer Theory and Governing Nondimensional Parameters}
+
+\subsection{Multicomponent Boundary-Layer Equations}
+
+In classical compressible boundary-layer theory, which we explored extensively in Module 3 and 4 of the course, the slenderness of the viscous layer ($\delta_{\mathrm{BL}}/L \ll 1$) permits neglecting streamwise viscous diffusion and setting the wall-normal pressure gradient to zero ($\partial p/\partial y = 0 \implies p = p_e(x)$) \cite{goulard1958}. For a calorically perfect gas, energy transport across this layer is governed solely by Fourier conduction and viscous dissipation. In high-enthalpy hypersonic flows, however, post-shock dissociation produces a chemically reacting mixture of molecules ($\mathrm{N}_2, \mathrm{O}_2, \mathrm{NO}$) and atoms ($\mathrm{N}, \mathrm{O}$). Modeling surface catalytic heating requires augmenting the steady, laminar, axisymmetric boundary-layer equations (with surface arc length $x$, wall-normal coordinate $y$, and transverse body radius $r(x)$, where $j=0$ for planar flow and $j=1$ for axisymmetric bodies) with individual species continuity equations \cite{goulard1958}:
+\begin{align}
+    \frac{\partial (r^j \rho u)}{\partial x} + \frac{\partial (r^j \rho v)}{\partial y} &= 0 \label{eq:continuity} \\
+    \rho u \frac{\partial u}{\partial x} + \rho v \frac{\partial u}{\partial y} &= -\frac{dp_e}{dx} + \frac{\partial}{\partial y}\left(\mu \frac{\partial u}{\partial y}\right) \label{eq:momentum} \\
+    \rho u \frac{\partial c_i}{\partial x} + \rho v \frac{\partial c_i}{\partial y} &= -\frac{\partial j_{i,y}}{\partial y} + \dot{w}_i \label{eq:species} \\
+    \rho u \frac{\partial h}{\partial x} + \rho v \frac{\partial h}{\partial y} &= u \frac{dp_e}{dx} + \mu \left(\frac{\partial u}{\partial y}\right)^2 - \frac{\partial q_y}{\partial y} \label{eq:energy}
+\end{align}
+where $c_i = \rho_i/\rho$ is the mass fraction of species $i$, $\dot{w}_i$ is its net volumetric gas-phase chemical production rate, and $h = \sum_i c_i h_i(T)$ is the total mixture static enthalpy, with each species enthalpy $h_i(T) = \int_{T_{\mathrm{ref}}}^T c_{p,i}\,dT + h_i^0$ explicitly incorporating its chemical enthalpy of formation $h_i^0$. Neglecting thermal diffusion, the wall-normal diffusive mass flux obeys Fick's law, $j_{i,y} = -\rho D_i (\partial c_i/\partial y)$, which splits the total heat-flux vector into ordinary thermal conduction and diffusive chemical enthalpy transport:
+\begin{equation}
+    q_y = -k \frac{\partial T}{\partial y} + \sum_i h_i j_{i,y} = -k \frac{\partial T}{\partial y} - \sum_i \rho D_i h_i \frac{\partial c_i}{\partial y}
+    \label{eq:heatflux_vector}
+\end{equation}
+
+At an impermeable solid wall ($y=0$, $u=v=0$), steady-state mass conservation requires that the diffusive flux of dissociated atoms arriving at the surface balances their heterogeneous catalytic recombination rate \cite{goulard1958}:
+\begin{equation}
+    -j_{A,w} = \left(\rho D_A \frac{\partial c_A}{\partial y}\right)_w = k_w (\rho_w c_{A,w})^m
+    \label{eq:cat_bc}
+\end{equation}
+where $k_w$ is the catalytic recombination rate constant and $m$ is the reaction order ($m = 1$ for first-order recombination on silica). Equating this net reaction flux to the gas-kinetic wall impingement flux scaled by the dimensionless recombination efficiency $\gamma$ links continuum transport to surface kinetics:
+\begin{equation}
+    k_w = \gamma \sqrt{\frac{R_u T_w}{2\pi M_A}}
+    \label{eq:kw_gamma}
+\end{equation}
+where $R_u$ is the universal gas constant and $M_A$ is the atomic molar mass \cite{goulard1958}.
+
+\subsection{Governing Nondimensional Parameters}
+
+The competition between convective residence, molecular diffusion, and gas-phase versus surface chemistry is governed by three dimensionless groups:
+\begin{itemize}
+    \item \textbf{Damköhler Number ($Da$):} Defined as the ratio of the characteristic boundary-layer diffusion timescale to the gas-phase chemical relaxation timescale, $Da = \tau_{\mathrm{diff}} / \tau_{\mathrm{chem}}$. We have explored the impact of this dimensionless number thoroughly during Module 4 of the course. At low altitudes and high ambient densities, $Da \gg 1$ and three-body gas-phase recombination maintains local thermochemical equilibrium throughout the boundary layer. During high-altitude reentry, however, low ambient density suppresses three-body gas-phase collisions ($\tau_{\mathrm{chem}} \propto \rho^{-2}$), yielding $Da \ll 1$. In this \emph{chemically frozen} boundary layer ($\dot{w}_i \approx 0$), atoms traverse the boundary layer intact, making surface catalyticity ($k_w$) the only controlling factor on recombination heat release \cite{goulard1958}.
+    \item \textbf{Lewis Number ($Le$):} Defined as the ratio of thermal diffusivity to binary mass diffusivity,
+    \begin{equation}
+        Le = \frac{\alpha}{D} = \frac{\rho D \bar{c}_p}{k} = \frac{Pr}{Sc}
+    \end{equation}
+    comparing conductive heat transport to diffusive chemical enthalpy transport. In high-temperature dissociated air ($T < 9000~\mathrm{K}$), $Le \approx 1.4 > 1$, indicating that light $\mathrm{O}$ and $\mathrm{N}$ atoms diffuse toward the surface faster than thermal energy conducts away, amplifying stagnation heating on catalytic walls by a factor of $Le^{2/3} \approx 1.25$ \cite{goulard1958}.
+    \item \textbf{Schmidt Number ($Sc$):} Defined as the ratio of momentum diffusivity (kinematic viscosity) to mass diffusivity,
+    \begin{equation}
+        Sc = \frac{\nu}{D} = \frac{\mu}{\rho D}
+    \end{equation}
+    governing the relative thickness of the hydrodynamic velocity boundary layer compared to the species concentration boundary layer. In dissociated air, $Sc \approx 0.485$, meaning atomic diffusion extends across a slightly thicker region than viscous momentum shear \cite{goulard1958}.
+\end{itemize}
+
+\subsection{Historical Development, Self-Similarity Breakdown, and Stagnation Heat Flux}
+
+Classical reacting boundary-layer formulations by Lees (1956) and Fay and Riddell (1958) applied the Dorodnitsyn--Lees coordinate transformation,
+\begin{equation}
+    \xi(x) = \int_0^x \rho_w \mu_w u_e r^{2j}\,dx, \qquad \eta(x,y) = \frac{u_e r^j}{\sqrt{2\xi}} \int_0^y \rho\,dy
+    \label{eq:dorodnitsyn}
+\end{equation}
+to analyze stagnation-point heating in the limiting regimes of thermochemical equilibrium or a frozen boundary layer bounded by either a noncatalytic ($\gamma = 0$) or fully catalytic ($\gamma = 1$) wall. Goulard (1958) bridged these two extremes by incorporating the finite-rate catalytic boundary condition (Eq.~\ref{eq:cat_bc}) into a chemically frozen laminar boundary layer \cite{goulard1958}.
+
+Applying Eq.~\eqref{eq:dorodnitsyn} to Eq.~\eqref{eq:cat_bc} introduces a dimensionless wall reaction parameter proportional to $\sqrt{2\xi}/(r^j \rho_w \mu_w u_e) \cdot k_w \rho_w c_{A,w}$. At an axisymmetric stagnation point ($j = 1$, $r \approx x$, and $u_e \approx \beta x$, where $\beta = (du_e/dx)_s$ is the constant stagnation velocity gradient), $\xi \propto x^4$ so that $\sqrt{2\xi}/(r u_e)$ becomes independent of $x$. For a first-order catalytic reaction ($m = 1$) at uniform wall temperature, all streamwise dependence cancels out, preserving \emph{exact mathematical self-similarity} at the stagnation point \cite{goulard1958}. Downstream of the nose, however, $u_e(x)$ and $r(x)$ no longer vary linearly with $x$, causing $\sqrt{2\xi}/(r^j u_e)$ to grow with downstream distance. Consequently, the effective surface Damköhler number increases along the body—making a finite-rate coating act progressively closer to a fully catalytic wall downstream—which breaks exact boundary-layer similarity and requires nonsimilar marching methods or full reacting Navier--Stokes solvers.
+
+At the stagnation point, Goulard obtained a closed-form expression for total wall heat flux in a frozen dissociated boundary layer \cite{goulard1958}:
+\begin{equation}
+    q_w = 0.664 (\beta \rho_{es} \mu_{es})^{1/2} Pr^{-2/3} h_{se} \left[ 1 + \left(Le^{2/3}\varphi - 1\right)\frac{h_R c_{Ae}}{h_{se}} \right]
+    \label{eq:goulard_qw}
+\end{equation}
+where $h_R c_{Ae}/h_{se} \equiv \alpha_D$ is the fraction of total stagnation enthalpy stored in chemical dissociation at the boundary-layer edge, and $\varphi \in [0,1]$ is \emph{Goulard's catalytic correction factor}:
+\begin{equation}
+    \varphi = \frac{1}{1 + \dfrac{S}{k_w}}, \qquad S = 0.47\,Sc^{-2/3} (2\beta \mu_{es} \rho_{es})^{1/2} \rho_w^{-1}
+    \label{eq:goulard_phi}
+\end{equation}
+Here, $S$ represents the boundary-layer diffusive conductance (in $\mathrm{m/s}$), so $k_w/S$ functions as a surface Damköhler number comparing heterogeneous reaction speed against gas-phase diffusion speed \cite{goulard1958}. Normalizing Eq.~\eqref{eq:goulard_qw} by the fully catalytic limit ($k_w \to \infty$, $\varphi = 1$) yields the reduced stagnation heat-flux ratio $\bar{q} = q_w / q_{w,\mathrm{FC}}$:
+\begin{equation}
+    \bar{q} = \frac{q_w}{q_{w,\mathrm{FC}}} = \frac{1 + \left(Le^{2/3}\varphi - 1\right)\alpha_D}{1 + \left(Le^{2/3} - 1\right)\alpha_D}
+    \label{eq:q_bar}
+\end{equation}
+
+Figure~\ref{fig:goulard_reentry} reproduces $\bar{q}$ across reentry altitudes ($65\text{--}85~\mathrm{km}$) and wall temperatures ($T_w = 900\text{--}1700~\mathrm{K}$) for a blunt nose ($R_n = 0.30~\mathrm{m}$, $U_\infty = 7.0~\mathrm{km/s}$) by coupling Eqs.~\eqref{eq:kw_gamma}--\eqref{eq:q_bar} with Scott's (1980) Arrhenius recombination efficiency for oxygen on Reaction Cured Glass (RCG), $\gamma_O(T_w) = 16\exp(-10271/T_w)$ \cite{goulard1958, scott1980}. Below $T_w \approx 1100~\mathrm{K}$, RCG behaves nearly as a noncatalytic wall ($\varphi \ll 1$), reducing stagnation heating by roughly $45\%\text{--}55\%$ relative to a catalytic metal surface. As $T_w$ approaches $1400\text{--}1650~\mathrm{K}$, the exponential rise in $\gamma_O(T_w)$ drives $\bar{q}$ into the finite-rate transition regime ($\bar{q} \approx 0.70\text{--}0.88$). Furthermore, increasing altitude lowers freestream density $\rho_\infty$ and diffusive conductance $S$, shifting the catalytic transition toward lower wall temperatures because a slower diffusive flux allows even modest surface reaction rates to recombine a larger fraction of impinging atoms \cite{goulard1958}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{goulard_stagnation_flux.png}
+    \caption{Reduced stagnation-point heat flux $\bar{q} = q_w / q_{w,\mathrm{FC}}$ versus wall temperature $T_w$ across reentry altitudes ($U_\infty = 7.0~\mathrm{km/s}$, $R_n = 0.30~\mathrm{m}$, $Le = 1.4$, $Sc = 0.485$, $\alpha_D = 0.50$), computed from Goulard's stagnation model \cite{goulard1958} using Scott's RCG oxygen catalytic efficiency \cite{scott1980}.}
+    \label{fig:goulard_reentry}
+\end{figure}
+
+\section{Physical Chemistry of Surface Catalysis and Ground-Testing Limitations}
+
+% Complete this section:
+% 1. Compare adsorption pathways in the Langmuir-Hinshelwood model vs. the Eley-Rideal model.
+% 2. Address how incomplete chemical accommodation causes discrepancies with both models, leading to an overprediction of heat flux.
+% 3. Review 1980s testing on Space Shuttle RCG coatings in NASA arc-jet tests and the resulting Arrhenius model for N and O.
+% 4. Compare with other literature proposing a wide range of catalytic coefficients, transitioning into ground-testing challenges.
+
+\subsection{Adsorption Pathways and Incomplete Chemical Accommodation}
+\textit{[Contrast Langmuir-Hinshelwood and Eley-Rideal mechanisms, and explain how incomplete chemical accommodation leads to heat-flux overprediction.]}
+
+\subsection{Shuttle RCG Testing and Catalytic Recombination Models}
+\textit{[Review Scott (1980) arc-jet testing on Reaction Cured Glass (RCG) coatings, present the Arrhenius model for atomic nitrogen and oxygen, and compare with the spread of catalytic coefficients reported in Paul et al. (2023).]}
+
+\subsection{Challenges and Limitations in Ground Testing}
+\begin{itemize}
+    \item \textbf{Chemical Freezing in Ground Facilities:} \textit{[Discuss the reality of chemical freezing in ground-testing flows.]}
+    \item \textbf{Reference Calorimeter Catalysis Uncertainty:} \textit{[Discuss uncertainties introduced by reference standard calorimeter surface catalysis.]}
+    \item \textbf{Plasma Ionic Environment:} \textit{[Contrast ionic bombardment in ground arc-jet plasma flows versus flight environments.]}
+    \item \textbf{High-Temperature Non-Arrhenius Behavior:} \textit{[Discuss deviations from standard Arrhenius behavior at elevated surface temperatures.]}
+    \item \textbf{Wall Partial Pressure Dependence:} \textit{[Discuss how catalytic recombination efficiency depends on wall partial pressure, referencing Yang et al. (2021).]}
+\end{itemize}
+
+\section{State-to-State and Ab Initio Modeling Approaches}
+
+% Complete this section:
+% 1. Contrast Park's two-temperature model with Andrienko (2024), who departs from the two-temperature framework using a 44-state master equation generated from CFD and ab initio calculations for SiO2.
+% 2. Discuss how this study predicts non-thermal desorption raising near-wall temperature, lowering vibrational conduction, and steepening translational conduction.
+
+\subsection{Departure from the Two-Temperature Model}
+\textit{[Contrast Park's two-temperature nonequilibrium model with Andrienko's (2024) 44-state master equation approach derived from CFD and ab initio calculations for $\mathrm{SiO}_2$.]}
+
+\subsection{Non-Thermal Desorption and Near-Wall Heat Conduction}
+\textit{[Explain how non-thermal desorption alters the near-wall energy balance by raising near-wall gas temperature, lowering vibrational heat conduction, and steepening translational heat conduction.]}
+
+\section{Conclusion}
+
+% Complete this section:
+% Summarize key findings connecting surface catalytic recombination on silica TPS to AE 480 concepts (shock waves, high-temperature gas effects, aerodynamic heating, and nonequilibrium phenomena).
+
+\textit{[Insert concluding synthesis of the physical mechanisms, modeling challenges, and relevance to hypersonic aerothermodynamics.]}
+
+% Note: Per the AE 480 assignment guidelines, if you use AI tools to support your work, specifically acknowledge which tools you used and describe how you used them here or in an acknowledgment note.
+
+\begin{thebibliography}{9}
+
+\bibitem{scott1980}
+Scott, C. D., ``Catalytic Recombination of Nitrogen and Oxygen on High-Temperature Reusable Surface Insulation,'' \textit{AIAA 15th Thermophysics Conference}, Snowmass, CO, 1980, AIAA Paper 1980-1477. \url{https://doi.org/10.2514/6.1980-1477}
+
+\bibitem{paul2023}
+Paul, D., Mozetic, M., Zaplotnik, R., Primc, G., \DJ{}onlagi\'{c}, D., and Vesel, A., ``A Review of Recombination Coefficients of Neutral Oxygen Atoms for Various Materials,'' \textit{Materials}, Vol. 16, No. 5, 2023, p. 1774. \url{https://doi.org/10.3390/ma16051774}
+
+\bibitem{yang2021}
+Yang, Y., Lee, S., Park, S.-H., Park, G., Kim, J. G., and Kim, I., ``Analysis of Wall Partial Pressure-Dependence on Oxygen Surface Catalytic Recombination with Shock-Heated Flow,'' \textit{Case Studies in Thermal Engineering}, Vol. 28, 2021, 101600. \url{https://doi.org/10.1016/j.csite.2021.101600}
+
+\bibitem{andrienko2024}
+Andrienko, D., ``Recombination of Oxygen in the Vicinity of a Silica Surface,'' \textit{AIAA SCITECH 2024 Forum}, Orlando, FL, 2024, AIAA Paper 2024-0223. \url{https://doi.org/10.2514/6.2024-0223}
+
+\bibitem{goulard1958}
+Goulard, R., ``On Catalytic Recombination Rates in Hypersonic Stagnation Heat Transfer,'' \textit{Journal of Jet Propulsion}, Vol. 28, No. 11, 1958, pp. 737--745. \url{https://doi.org/10.2514/8.7444}
+
+\end{thebibliography}
+
+\end{document}
