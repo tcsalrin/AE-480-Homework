@@ -78,9 +78,9 @@ where $k_w$ is the catalytic recombination rate constant and $m$ is the reaction
 \end{equation}
 where $R_u$ is the universal gas constant and $M_A$ is the atomic molar mass \cite{goulard1958}.
 
-\subsection{Governing Nondimensional Parameters}
+\subsection*{Governing Nondimensional Parameters}
 
-The competition between convective residence, molecular diffusion, and gas-phase versus surface chemistry is governed by three dimensionless groups:
+The competition between convective residence, molecular diffusion, and gas-phase versus surface chemistry is governed by three dimensionless groups: 
 \begin{itemize}
     \item \textbf{Damköhler Number ($Da$):} Defined as the ratio of the characteristic boundary-layer diffusion timescale to the gas-phase chemical relaxation timescale, $Da = \tau_{\mathrm{diff}} / \tau_{\mathrm{chem}}$. We have explored the impact of this dimensionless number thoroughly during Module 4 of the course. At low altitudes and high ambient densities, $Da \gg 1$ and three-body gas-phase recombination maintains local thermochemical equilibrium throughout the boundary layer. During high-altitude reentry, however, low ambient density suppresses three-body gas-phase collisions ($\tau_{\mathrm{chem}} \propto \rho^{-2}$), yielding $Da \ll 1$. In this \emph{chemically frozen} boundary layer ($\dot{w}_i \approx 0$), atoms traverse the boundary layer intact, making surface catalyticity ($k_w$) the only controlling factor on recombination heat release \cite{goulard1958}.
     \item \textbf{Lewis Number ($Le$):} Defined as the ratio of thermal diffusivity to binary mass diffusivity,
@@ -95,7 +95,7 @@ The competition between convective residence, molecular diffusion, and gas-phase
     governing the relative thickness of the hydrodynamic velocity boundary layer compared to the species concentration boundary layer. In dissociated air, $Sc \approx 0.485$, meaning atomic diffusion extends across a slightly thicker region than viscous momentum shear \cite{goulard1958}.
 \end{itemize}
 
-\subsection{Historical Development, Self-Similarity Breakdown, and Stagnation Heat Flux}
+\subsection*{Historical Development, Self-Similarity Breakdown, and Stagnation Heat Flux}
 
 Classical reacting boundary-layer formulations by Lees (1956) and Fay and Riddell (1958) applied the Dorodnitsyn--Lees coordinate transformation,
 \begin{equation}
@@ -131,49 +131,80 @@ Figure~\ref{fig:goulard_reentry} reproduces $\bar{q}$ across reentry altitudes (
     \label{fig:goulard_reentry}
 \end{figure}
 
-\section{Physical Chemistry of Surface Catalysis and Ground-Testing Limitations}
+\section*{Physical Chemistry of Surface Catalysis and Ground-Testing Limitations}
 
-% Complete this section:
-% 1. Compare adsorption pathways in the Langmuir-Hinshelwood model vs. the Eley-Rideal model.
-% 2. Address how incomplete chemical accommodation causes discrepancies with both models, leading to an overprediction of heat flux.
-% 3. Review 1980s testing on Space Shuttle RCG coatings in NASA arc-jet tests and the resulting Arrhenius model for N and O.
-% 4. Compare with other literature proposing a wide range of catalytic coefficients, transitioning into ground-testing challenges.
+\subsection*{Adsorption Pathways and Incomplete Chemical Accommodation}
 
-\subsection{Adsorption Pathways and Incomplete Chemical Accommodation}
-\textit{[Contrast Langmuir-Hinshelwood and Eley-Rideal mechanisms, and explain how incomplete chemical accommodation leads to heat-flux overprediction.]}
-
-\subsection{Shuttle RCG Testing and Catalytic Recombination Models}
-\textit{[Review Scott (1980) arc-jet testing on Reaction Cured Glass (RCG) coatings, present the Arrhenius model for atomic nitrogen and oxygen, and compare with the spread of catalytic coefficients reported in Paul et al. (2023).]}
-
-\subsection{Challenges and Limitations in Ground Testing}
+While continuum boundary-layer models collapse surface reactivity into a single phenomenological efficiency $\gamma$, heterogeneous recombination on amorphous silica ($\mathrm{SiO}_2$) proceeds through two competing microscopic elementary mechanisms \cite{paul2023}:
 \begin{itemize}
-    \item \textbf{Chemical Freezing in Ground Facilities:} \textit{[Discuss the reality of chemical freezing in ground-testing flows.]}
-    \item \textbf{Reference Calorimeter Catalysis Uncertainty:} \textit{[Discuss uncertainties introduced by reference standard calorimeter surface catalysis.]}
-    \item \textbf{Plasma Ionic Environment:} \textit{[Contrast ionic bombardment in ground arc-jet plasma flows versus flight environments.]}
-    \item \textbf{High-Temperature Non-Arrhenius Behavior:} \textit{[Discuss deviations from standard Arrhenius behavior at elevated surface temperatures.]}
-    \item \textbf{Wall Partial Pressure Dependence:} \textit{[Discuss how catalytic recombination efficiency depends on wall partial pressure, referencing Yang et al. (2021).]}
+    \item \textbf{Langmuir--Hinshelwood (LH) Mechanism:} Incident gas-phase atoms first chemisorb onto active surface sites (such as undercoordinated silicon atoms or non-bridging oxygen defects), migrate across the surface via thermally activated phonon-assisted diffusion, and recombine upon encountering a neighboring adatom ($A(\mathrm{s}) + A(\mathrm{s}) \to A_2(\mathrm{g}) + 2\mathrm{s}$) \cite{paul2023}. Because LH recombination requires surface mobility, its rate increases with wall temperature until thermal desorption begins depleting the adatom population.
+    \item \textbf{Eley--Rideal (ER) Mechanism:} An impinging gas-phase atom collides directly with a previously chemisorbed adatom and abstracts it into the gas phase without prior thermal equilibration on the surface ($A(\mathrm{g}) + A(\mathrm{s}) \to A_2(\mathrm{g}) + \mathrm{s}$) \cite{paul2023}. Because ER abstraction depends primarily on gas-phase impingement flux and fractional site coverage ($\theta_A$) rather than adatom surface diffusion, it possesses a low activation barrier and dominates at lower wall temperatures.
 \end{itemize}
 
-\section{State-to-State and Ab Initio Modeling Approaches}
+A critical physical distinction separates the \emph{atom recombination probability} $\gamma'$ (the fraction of impinging atoms converted into molecules, measured directly via mass spectrometry or laser-induced fluorescence in flow reactors) from the \emph{effective energy-transfer catalytic coefficient} $\gamma$ inferred from surface heat-flux calorimetry \cite{scott1980}:
+\begin{equation}
+    \gamma = \gamma' \beta
+    \label{eq:accommodation}
+\end{equation}
+where $\beta \in [0, 1]$ is the \emph{chemical energy accommodation coefficient}, representing the fraction of the molecular bond dissociation energy deposited into the solid substrate. During rapid Eley--Rideal abstraction, nascent $\mathrm{O}_2$ or $\mathrm{N}_2$ molecules frequently desorb before thermalizing with the silica lattice, carrying away a substantial fraction of the exothermic reaction enthalpy as internal vibrational and rotational excitation ($\beta < 1$) \cite{scott1980, andrienko2024}. Consequently, continuum CFD solvers that assume complete thermal accommodation ($\beta = 1$, so $\gamma = \gamma'$) systematically overpredict diffusive surface heating whenever atom-loss measurements ($\gamma'$) are applied directly to reentry flow simulations \cite{scott1980}.
 
-% Complete this section:
-% 1. Contrast Park's two-temperature model with Andrienko (2024), who departs from the two-temperature framework using a 44-state master equation generated from CFD and ab initio calculations for SiO2.
-% 2. Discuss how this study predicts non-thermal desorption raising near-wall temperature, lowering vibrational conduction, and steepening translational conduction.
+\subsection{Shuttle RCG Testing and Catalytic Recombination Models}
 
-\subsection{Departure from the Two-Temperature Model}
-\textit{[Contrast Park's two-temperature nonequilibrium model with Andrienko's (2024) 44-state master equation approach derived from CFD and ab initio calculations for $\mathrm{SiO}_2$.]}
+To determine flight-representative energy-transfer coefficients ($\gamma$) for Space Shuttle High-Temperature Reusable Surface Insulation (HRSI) tiles, Scott (1980) tested Reaction Cured Glass (RCG) coated samples in NASA Johnson Space Center's $5~\mathrm{MW}$ and $10~\mathrm{MW}$ arc-jet facilities \cite{scott1980}. By measuring radiative-equilibrium surface temperatures on RCG tiles alongside stagnation-point heat flux on a highly catalytic nickel slug calorimeter in dissociated nitrogen and air streams, Scott mapped the experimental heat-flux ratios ($q_w / q_{w,\mathrm{FC}}$) onto Goulard's stagnation-point theory \cite{goulard1958, scott1980}. This yielded the widely adopted Arrhenius correlations for RCG across Space Shuttle reentry wall temperatures \cite{scott1980}:
+\begin{align}
+    \gamma_N(T_w) &= 0.0714 \exp\!\left(-\frac{2219}{T_w}\right) \qquad (950~\mathrm{K} \le T_w \le 1670~\mathrm{K}) \label{eq:scott_gammaN} \\
+    \gamma_O(T_w) &= 16 \exp\!\left(-\frac{10271}{T_w}\right) \qquad\;\;\; (1400~\mathrm{K} \le T_w \le 1650~\mathrm{K}) \label{eq:scott_gammaO}
+\end{align}
+Applying Eqs.~\eqref{eq:scott_gammaN}--\eqref{eq:scott_gammaO} to Orbiter reentry trajectories reduces predicted peak stagnation heating to roughly $79\%\text{--}90\%$ of the fully catalytic limit, confirming the thermal benefit of RCG coatings \cite{scott1980}.
 
-\subsection{Non-Thermal Desorption and Near-Wall Heat Conduction}
-\textit{[Explain how non-thermal desorption alters the near-wall energy balance by raising near-wall gas temperature, lowering vibrational heat conduction, and steepening translational heat conduction.]}
+In contrast to these clean single-material fits, the comprehensive cross-facility review by Paul et al.\ (2023) demonstrates that published neutral oxygen recombination coefficients ($\gamma_O$) for silica, quartz, Pyrex, and RCG span \emph{four orders of magnitude} ($8 \times 10^{-6}$ to $0.3$) across DC, RF/ICP, microwave, shock-tube, and arc-jet experiments \cite{paul2023}. Although amorphous silica consistently falls within the low-catalyticity regime ($\gamma < 0.01$) relative to catalytic metals ($\gamma > 0.1$) and semi-catalytic oxides ($0.01 < \gamma < 0.1$), this wide dispersion shows that $\gamma$ is an effective system parameter governed by facility environment and surface state rather than an invariant material constant \cite{paul2023}.
 
-\section{Conclusion}
+\subsection*{Challenges and Limitations in Ground Testing}
 
-% Complete this section:
-% Summarize key findings connecting surface catalytic recombination on silica TPS to AE 480 concepts (shock waves, high-temperature gas effects, aerodynamic heating, and nonequilibrium phenomena).
+Extrapolating laboratory catalytic recombination measurements to hypersonic flight trajectories remains challenging due to five primary experimental and physical-chemistry limitations:
+\begin{itemize}
+    \item \textbf{Chemical Freezing in Ground Facilities:} In high-enthalpy arc-jet wind tunnels, high-pressure gas heated in the arc column expands rapidly through a converging--diverging nozzle. Because three-body gas-phase recombination lags behind the rapid expansion, the freestream flow freezes out of thermochemical equilibrium, arriving at the model with elevated atom mass fractions and excited internal energy modes that differ from post-bow-shock flight conditions \cite{scott1980}.
+    \item \textbf{Reference Calorimeter Catalysis Uncertainty:} Because arc-jet facilities rarely possess direct measurements of local freestream enthalpy and atomic species concentrations, silica catalytic efficiencies are typically inferred relative to a high-catalyticity reference calorimeter (such as nickel or copper) \cite{scott1980}. Uncertainties in the reference gauge's true catalytic efficiency---arising from surface oxidation, thermal history, or incomplete energy accommodation---propagate directly into the deduced $\gamma$ values for RCG \cite{scott1980, yang2021}.
+    \item \textbf{Plasma Ionic Environment:} Ground-based plasma wind tunnels and inductively coupled plasma (ICP) torches expose test samples to energetic ion bombardment ($\sim 10~\mathrm{eV}$) and vacuum ultraviolet (VUV) radiation inside active plasma discharges \cite{paul2023}. Ion impacts and VUV photons cleave surface $\mathrm{Si\text{--}O}$ bonds and generate active radical defect sites, inflating measured quartz recombination coefficients to $\gamma_O \approx 0.03\text{--}0.04$ inside active plasma glows compared to $\sim 10^{-4}$ in ion-free afterglows \cite{paul2023}.
+    \item \textbf{High-Temperature Non-Arrhenius Behavior:} Extrapolating monotonic Arrhenius expressions beyond calibrated temperature bounds fails at elevated wall temperatures ($T_w > 1000\text{--}1600~\mathrm{K}$), where $\gamma_O$ on silica typically peaks and then declines sharply as rapid thermal desorption depletes surface adatoms prior to recombination \cite{paul2023}. High-temperature devitrification of amorphous silica into crystalline $\beta$-cristobalite, competitive site poisoning by trace species ($\mathrm{NO}$, $\mathrm{CO}$, or moisture-derived silanol $\mathrm{Si\text{--}OH}$ groups), and nanoscale surface porosity that traps incoming atoms across multiple wall bounces (artificially driving apparent $\gamma \to 1$) introduce further non-Arrhenius deviations \cite{paul2023}.
+    \item \textbf{Wall Partial Pressure Dependence:} Standard silica catalysis models assume first-order kinetics ($m=1$) with a pressure-independent recombination efficiency. However, shock-tube end-wall experiments by Yang et al.\ (2021)---which utilized a nearly noncatalytic $1000~\mathrm{nm}$ $\mathrm{SiO}_2$ coating to isolate conductive heat flux from diffusive catalytic heating---revealed a strong inverse dependence on atomic oxygen wall partial pressure ($p_{O,w}$) \cite{yang2021}. Decreasing $p_{O,w}$ from $25.62~\mathrm{kPa}$ to $13.41~\mathrm{kPa}$ increased $\gamma_O$ on copper nearly tenfold (from $2.17 \times 10^{-3}$ to $2.13 \times 10^{-2}$) due to site-saturation and surface oxidation effects, illustrating the difficulty of extrapolating low-pressure plasma-reactor data ($1\text{--}100~\mathrm{Pa}$) to high-enthalpy flight stagnation pressures ($1\text{--}50~\mathrm{kPa}$) \cite{yang2021, paul2023}.
+\end{itemize}
 
-\textit{[Insert concluding synthesis of the physical mechanisms, modeling challenges, and relevance to hypersonic aerothermodynamics.]}
+\section*{State-to-State and Ab Initio Modeling Approaches}
 
-% Note: Per the AE 480 assignment guidelines, if you use AI tools to support your work, specifically acknowledge which tools you used and describe how you used them here or in an acknowledgment note.
+\subsection*{Departure from the Two-Temperature Model}
+
+In standard hypersonic nonequilibrium modeling covered in AE~480, vibrational excitation and dissociation--recombination coupling are formulated macroscopically using the Landau--Teller relaxation equation and Park's two-temperature model. That framework assumes that all molecular vibrational energy levels remain populated according to a single Boltzmann distribution characterized by one macroscopic vibrational temperature ($T_{\mathrm{vib}}$), while governing dissociation rates through an empirical geometric-average controlling temperature, $T_a = \sqrt{T_{\mathrm{vib}} T}$. Although computationally efficient for full-vehicle simulations, a single-$T_{\mathrm{vib}}$ formulation inherently enforces a Boltzmann distribution at the surface and cannot capture non-thermal chemical energy accommodation ($\beta < 1$) when nascent molecules desorb from a silica tile in highly excited internal states \cite{scott1980, andrienko2024}.
+
+To resolve this limitation, Andrienko (2024) replaced the macroscopic vibrational energy equation with a vibrationally state-resolved (state-to-state) master equation coupled directly to a two-dimensional reacting Navier--Stokes CFD solver over a $\mathrm{SiO}_2$ leading edge (RAMC-II geometry, nose radius $R = 1~\mathrm{cm}$, at $\mathrm{Ma}_\infty = 20$ and $60~\mathrm{km}$ altitude) \cite{andrienko2024}. Rather than lumping vibrational energy into a single temperature, the master equation solves individual species continuity equations for atomic oxygen ($\mathrm{O}$) and all $44$ bound vibrational quantum levels of molecular oxygen, $\mathrm{O}_2(v)$ ($v = 0, 1, \dots, 43$):
+\begin{equation}
+    \frac{\partial \rho_v}{\partial t} + \nabla \cdot (\rho_v \mathbf{u} + \mathbf{J}_v) = \dot{\omega}_v^{\mathrm{VV}} + \dot{\omega}_v^{\mathrm{VT}} + \dot{\omega}_v^{\mathrm{diss/rec}}, \qquad v = 0, 1, \dots, 43
+    \label{eq:master_eq}
+\end{equation}
+where $\dot{\omega}_v^{\mathrm{VV}}$, $\dot{\omega}_v^{\mathrm{VT}}$, and $\dot{\omega}_v^{\mathrm{diss/rec}}$ represent net volumetric production rates from vibration--vibration exchange, vibration--translation relaxation, and state-specific dissociation/recombination, respectively \cite{andrienko2024}. Every gas-phase rate coefficient in Eq.~\eqref{eq:master_eq} is computed from first-principles \emph{ab initio} Potential Energy Surfaces (PESs) using the Quasi-Classical Trajectory (QCT) method, eliminating empirical Arrhenius and Landau--Teller approximations in the gas phase \cite{andrienko2024}.
+
+At the silica wall ($T_w = 1000~\mathrm{K}$), Andrienko prescribes state-specific Eley--Rideal recombination probabilities $\gamma_v$ derived from first-principles molecular dynamics (MD) trajectories of $\mathrm{O}$ atoms impinging on $\mathrm{SiO}_2$ \cite{andrienko2024}. Whereas thermalized desorption at $T_w = 1000~\mathrm{K}$ places roughly $90\%$ of desorbing $\mathrm{O}_2$ in the vibrational ground state ($v = 0$), the MD trajectories show that Eley--Rideal abstraction releases nascent $\mathrm{O}_2(v)$ predominantly into excited intermediate levels peaking near $v = 8$ \cite{andrienko2024}. To keep the two-dimensional coupled flowfield tractable, the wall boundary condition normalizes these MD probabilities to a conservative macroscopic total efficiency ($\sum_{v=0}^{43} \gamma_v = \gamma = 0.01$), applies linear interpolation with an assumed $10^{-4}$ floor for high-$v$ states near the dissociation limit, and models diffusion-limited atomic supply at an isothermal wall \cite{andrienko2024}.
+
+\subsection*{Non-Thermal Desorption and Near-Wall Heat Conduction}
+
+Comparing non-thermal Eley--Rideal desorption against a conventional thermally accommodated wall condition ($\mathrm{O}_2$ desorbing in a Boltzmann distribution at $T_w = 1000~\mathrm{K}$) at $\mathrm{Ma}_\infty = 20$ demonstrates a strong two-way feedback between heterogeneous surface kinetics and near-wall boundary-layer heat transfer \cite{andrienko2024}. Because Eley--Rideal recombination injects vibrationally hot $\mathrm{O}_2(v \approx 5\text{--}10)$ directly back into the boundary layer, the effective near-wall vibrational temperature increases by approximately $1600~\mathrm{K}$---rising from $\sim 4000~\mathrm{K}$ under thermal desorption to $\sim 5600~\mathrm{K}$ under non-thermal desorption \cite{andrienko2024}.
+
+This non-Boltzmann vibrational overpopulation redistributes the total wall heat flux ($q_w = q_{\mathrm{cond,tr}} + q_{\mathrm{cond,vib}} + q_{\mathrm{diff}}$) through two competing physical mechanisms \cite{andrienko2024}:
+\begin{itemize}
+    \item \textbf{Reduced Vibrational Conduction:} Because nascent $\mathrm{O}_2(v)$ molecules carry a substantial fraction of the exothermic bond-formation energy away from the surface in excited vibrational modes ($\beta < 1$), less chemical enthalpy is deposited directly into the solid lattice. Consequently, non-thermal desorption flattens the near-wall vibrational energy gradient and lowers the vibrational conductive heat flux into the silica surface by roughly $20~\mathrm{W/cm}^2$ \cite{andrienko2024}.
+    \item \textbf{Steepened Translational Conduction:} Once these vibrationally excited $\mathrm{O}_2(v)$ molecules enter the dense near-wall boundary layer, rapid gas-phase vibration--translation ($\mathrm{V\text{--}T}$) relaxation collisions transfer their excess vibrational energy into random translational kinetic energy just above the wall. This local gas-phase energy release steepens the near-wall translational temperature gradient ($\partial T_{\mathrm{tr}}/\partial n|_w$), increasing translational conductive heat transfer back into the surface and partially offsetting the initial energy savings from incomplete surface accommodation \cite{andrienko2024}.
+\end{itemize}
+This finding highlights a critical limitation of macroscopic TPS design models: simply reducing an empirical catalytic coefficient $\gamma$ to account for incomplete energy accommodation ($\beta < 1$) ignores the secondary gas-phase $\mathrm{V\text{--}T}$ relaxation heating triggered by non-thermal desorption, underscoring the need to couple state-resolved gas--surface kinetics with radiative-equilibrium wall energy balances \cite{scott1980, andrienko2024}.
+
+\section*{Conclusion}
+
+Surface catalytic recombination on silica-based reusable Thermal Protection System (TPS) tiles sits at the intersection of continuum hypersonic boundary-layer theory, surface physical chemistry, and quantum-level thermochemical nonequilibrium. Extending the calorically perfect boundary-layer and Fay--Riddell frameworks of AE~480 to include multicomponent species diffusion and finite-rate wall reactions demonstrates why low catalytic efficiency is essential during high-altitude atmospheric entry \cite{goulard1958}. When low ambient density suppresses three-body gas-phase recombination ($Da \ll 1$), dissociated oxygen and nitrogen atoms generated behind the bow shock diffuse intact across a chemically frozen boundary layer, making the heterogeneous reaction rate at the surface the primary gatekeeper of chemical heat release \cite{goulard1958}. By pairing a low catalytic recombination efficiency ($\gamma \ll 1$) with high surface emittance ($q_w = \epsilon \sigma T_w^4$), Reaction Cured Glass (RCG) coated silica tiles suppress diffusive recombination heating and lower radiative-equilibrium wall temperatures enough to survive multi-mission reentry without ablating \cite{goulard1958, scott1980}.
+
+At the same time, bridging macroscopic boundary-layer models with realistic surface kinetics exposes major experimental and computational challenges. While Goulard's catalytic correction factor ($\varphi$) preserves mathematical self-similarity at the stagnation point for a first-order reaction, finite-rate catalysis breaks boundary-layer similarity downstream and depends sensitively on local wall temperature, partial pressure, and surface defect state \cite{goulard1958, yang2021, paul2023}. Ground-based arc-jet and plasma wind-tunnel measurements span orders of magnitude due to reservoir chemical freezing, reference calorimeter uncertainties, ion and vacuum-ultraviolet site activation, and high-temperature thermal desorption turnover \cite{scott1980, paul2023}. Furthermore, moving beyond Park's macroscopic two-temperature model to \emph{ab initio} state-to-state master equations shows that incomplete chemical energy accommodation ($\gamma = \gamma'\beta$, with $\beta < 1$) during Eley--Rideal recombination injects vibrationally excited $\mathrm{O}_2(v)$ back into the boundary layer, shifting energy transfer from direct vibrational conduction into near-wall gas-phase $\mathrm{V\text{--}T}$ relaxation heating \cite{scott1980, andrienko2024}. Accurate aerothermal design of next-generation reusable TPS therefore requires coupling state-resolved gas--surface kinetics directly with transient solid-phase radiative and conductive energy balances.
+
+\subsection*{AI Tool Acknowledgment}
+
+In accordance with AE~480 course guidelines, Google Gemini was used as a supporting research and writing aid during the preparation of this essay. Specifically, the tool was utilized to help identify and synthesize relevant peer-reviewed literature, organize the narrative outline connecting the topic to AE~480 course modules, refine the LaTeX formatting and mathematical exposition, and assist in writing the Python script used to generate Figure~\ref{fig:goulard_reentry}. All equations, numerical calculations, literature interpretations, and final text were independently reviewed and verified by the author, who assumes full responsibility for the technical accuracy and originality of the submitted work.
 
 \begin{thebibliography}{9}
 
